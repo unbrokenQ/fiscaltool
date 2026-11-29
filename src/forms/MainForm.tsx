@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import rawSpec from "@/gen/MainForm.json";
 import { FormBody, FormModel, display, type FormSpec, type Handlers, type Spec } from "@/ui/form";
 import { RequestHelper, makeRequest } from "@/lib/api";
@@ -23,9 +24,11 @@ import { TemplateEditorDialog } from "./dialogs/TemplateEditorDialog";
 import { IntegrationsEditorDialog } from "./dialogs/IntegrationsEditorDialog";
 import { AddPaymentSystemDialog } from "./dialogs/AddPaymentSystemDialog";
 import { saveTextFile } from "@/lib/files";
+import { at } from "@/ui/kit";
 
 const spec = rawSpec as unknown as FormSpec;
 const tabControl = spec.controls.find((c) => c.type === "TabControl")!;
+const tabList = spec.controls.find((control) => control.name === "lstTabs")!;
 const TAB_X = tabControl.x + 4, TAB_Y = tabControl.y + 5;
 
 export const isWindowsOrLinux = (p: string) => p === "windows" || p === "linux";
@@ -888,16 +891,33 @@ export function MainFormView({ form }: { form: MainForm }) {
   const f = form.f;
   React.useSyncExternalStore(f.subscribe, f.snapshot);
   React.useEffect(() => { form.load().catch((e) => showError(e)); return () => form.dispose(); }, [form]);
-  const page = form.pages.find((p) => p.name === form.selectedTab);
+  const navigation = f.c.lstTabs;
   return (
     <>
-      <FormBody f={f} controls={spec.controls.filter((c) => c.type !== "TabControl")} />
-      {page && (
-        <div key={page.name} role="tabpanel" aria-label={display(page.text)}
-          style={{ position: "absolute", left: TAB_X, top: TAB_Y, width: page.w, height: page.h }}>
-          <FormBody f={f} controls={page.children} />
-        </div>
-      )}
+      <FormBody f={f} controls={spec.controls.filter((c) => c !== tabControl && c !== tabList)} />
+      <Tabs orientation="vertical" activation="manual" value={form.selectedTab}
+        onValueChange={(value) => {
+          const index = form.pages.findIndex((page) => page.name === value);
+          if (index >= 0 && index < navigation.items.length) navigation.selectedIndex = index;
+        }}>
+        <TabsList aria-label="Разделы конфигуратора" style={at(tabList)}
+          className="flex-col gap-1 overflow-y-auto border-(--ui-border) pr-2">
+          {form.pages.map((page, index) => (
+            <TabsTab key={page.name} value={page.name} disabled={index >= navigation.items.length}
+              className="section-tab relative m-0 h-auto min-h-8 shrink-0 justify-start rounded-md border-0 px-3 py-1.5 text-left text-(--ui-foreground) hover:bg-(--app-hover) data-[selected]:bg-(--ui-muted) data-[selected]:font-semibold data-[selected]:before:absolute data-[selected]:before:inset-y-1.5 data-[selected]:before:left-0 data-[selected]:before:w-[3px] data-[selected]:before:rounded-full data-[selected]:before:bg-(--app-accent-fg)">
+              {display(page.text)}
+            </TabsTab>
+          ))}
+        </TabsList>
+        {form.pages.map((page) => (
+          <TabsPanel key={page.name} value={page.name} className="p-0"
+            style={at({ x: TAB_X, y: TAB_Y, w: page.w, h: page.h })}>
+            {page.name === form.selectedTab && <FormBody f={f} controls={page.children?.map((control) =>
+              control.name === "txtStatus" ? { ...control, type: "JsonView" } : control
+            )} />}
+          </TabsPanel>
+        ))}
+      </Tabs>
     </>
   );
 }

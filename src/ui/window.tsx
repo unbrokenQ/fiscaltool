@@ -2,10 +2,15 @@ import * as React from "react";
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
 import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@ui-sdk/react/alert-dialog";
 import { CircleAlert, CircleHelp, CircleX, Info, X } from "lucide-react";
-import { NestedDialogs, openDialog } from "./host";
+import { DialogState, NestedDialogs, openDialog } from "./host";
 import { devlog } from "@/lib/devlog";
 
 const titleBar = "flex h-8 shrink-0 items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-bg)] pl-3 text-[12px]";
+/** Появление и исчезновение окна: прозрачность + лёгкое масштабирование, фон — только прозрачность. */
+/** Затемняет только нижнее окно стека: MessageBox поверх диалога не добавляет второй слой. */
+const backdrop = (nested: boolean) => (nested ? "bg-transparent " : "bg-[var(--ui-overlay)] ") + backdropCls;
+const backdropCls = "fixed inset-0 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none";
+const contentAnim = "transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0 motion-reduce:transition-none";
 const closeBtn = "grid h-8 w-10 place-items-center text-[var(--ui-muted-foreground)] hover:bg-[#e81123] hover:text-white";
 
 /** Модальная форма WinForms: заголовок, клиентская область width×height, AcceptButton (Enter) и CancelButton (Esc / ✕). */
@@ -18,11 +23,14 @@ export function Win(props: {
   children: React.ReactNode;
 }) {
   const { title, width, height, onClose, onAccept, children } = props;
+  const state = React.useContext(DialogState);
   return (
-    <Dialog open closeOnOutsidePress={false} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogBackdrop className="fixed inset-0 bg-[var(--ui-overlay)]" />
+    <Dialog open={state.open} closeOnOutsidePress={false}
+      onOpenChange={(open) => { if (!open) onClose(); }}
+      onOpenChangeComplete={(open) => { if (!open) state.onClosed(); }}>
+      <DialogBackdrop className={backdrop(state.nested)} />
       <DialogContent
-        className="m-auto overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl"
+        className={contentAnim + " m-auto overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl"}
         style={{ width }}
         onKeyDown={(e) => {
           if (e.key !== "Enter" || !onAccept) return;
@@ -52,13 +60,24 @@ const icons: Record<Icon, React.ReactNode> = {
   question: <CircleHelp className="size-8 shrink-0 text-[var(--ui-primary)]" />,
 };
 
+function MessageBoxFrame({ onClose, children }: { onClose: (answer: Answer | undefined) => void; children: React.ReactNode }) {
+  const state = React.useContext(DialogState);
+  return (
+    <AlertDialog open={state.open}
+      onOpenChange={(open, d) => { if (!open) onClose(d.returnValue as Answer | undefined); }}
+      onOpenChangeComplete={(open) => { if (!open) state.onClosed(); }}>
+      <AlertDialogBackdrop className={backdrop(state.nested)} />
+      {children}
+    </AlertDialog>
+  );
+}
+
 /** MessageBox.Show(owner, text, caption, buttons, icon). */
 export function messageBox(text: string, caption: string, buttons: "ok" | "yesno", icon: Icon): Promise<Answer> {
   devlog.message(caption, text, icon);
   return openDialog<Answer>((close) => (
-    <AlertDialog open onOpenChange={(open, d) => { if (!open) close((d.returnValue as Answer) || (buttons === "ok" ? "ok" : "no")); }}>
-      <AlertDialogBackdrop className="fixed inset-0 bg-[var(--ui-overlay)]" />
-      <AlertDialogContent className="m-auto w-[420px] overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl">
+    <MessageBoxFrame onClose={(a) => close(a || (buttons === "ok" ? "ok" : "no"))}>
+      <AlertDialogContent className={contentAnim + " m-auto w-[420px] overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl"}>
         <div className={titleBar}><AlertDialogTitle className="m-0 text-[12px] font-normal">{caption}</AlertDialogTitle></div>
         <div className="flex gap-3 px-4 py-4">
           {icons[icon]}
@@ -76,7 +95,7 @@ export function messageBox(text: string, caption: string, buttons: "ok" | "yesno
         </div>
         <NestedDialogs />
       </AlertDialogContent>
-    </AlertDialog>
+    </MessageBoxFrame>
   )).then((a) => a ?? (buttons === "ok" ? "ok" : "no"));
 }
 

@@ -1,26 +1,48 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type Entry = { id: number; node: React.ReactNode };
+type Entry = { id: number; node: React.ReactNode; closing: boolean; finish: () => void };
 
 const listeners = new Set<() => void>();
 let entries: Entry[] = [];
 let seq = 0;
 const emit = () => listeners.forEach((l) => l());
 
-/** Открывает модальную форму. Аналог `form.ShowDialog()`: промис разрешается при закрытии. */
+/** Запас на случай, если onOpenChangeComplete не придёт (анимации отключены и т.п.). */
+const EXIT_FALLBACK_MS = 400;
+
+/**
+ * Состояние окна стека для Win/MessageBox: `open=false` запускает анимацию закрытия (data-ending-style),
+ * `onClosed` вызывается по её окончании — тогда окно убирается из стека. `nested` — окно поверх другого окна.
+ */
+export const DialogState = React.createContext<{ open: boolean; nested: boolean; onClosed: () => void }>({ open: true, nested: false, onClosed() {} });
+
+/**
+ * Открывает модальную форму. Аналог `form.ShowDialog()`: промис разрешается при закрытии,
+ * после анимации исчезновения (как ShowDialog возвращает управление, когда окно уже скрыто).
+ */
 export function openDialog<T>(render: (close: (value: T | null) => void) => React.ReactNode): Promise<T | null> {
   return new Promise<T | null>((resolve) => {
     const id = ++seq;
     let done = false;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      entries = entries.filter((e) => e.id !== id);
+      emit();
+      resolve(result);
+    };
+    let result: T | null = null;
     const close = (value: T | null) => {
       if (done) return;
       done = true;
-      entries = entries.filter((e) => e.id !== id);
+      result = value;
+      entries = entries.map((e) => (e.id === id ? { ...e, closing: true } : e));
       emit();
-      resolve(value);
+      setTimeout(finish, EXIT_FALLBACK_MS);
     };
-    entries = [...entries, { id, node: render(close) }];
+    entries = [...entries, { id, node: render(close), closing: false, finish }];
     emit();
   });
 }
@@ -38,7 +60,9 @@ function Layer({ list, index }: { list: Entry[]; index: number }) {
   if (index >= list.length) return null;
   return (
     <NestedSlot.Provider value={<Layer list={list} index={index + 1} />}>
-      <React.Fragment key={list[index].id}>{list[index].node}</React.Fragment>
+      <DialogState.Provider key={list[index].id} value={{ open: !list[index].closing, nested: index > 0, onClosed: list[index].finish }}>
+        {list[index].node}
+      </DialogState.Provider>
     </NestedSlot.Provider>
   );
 }

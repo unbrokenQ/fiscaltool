@@ -78,4 +78,18 @@ input, textarea { user-select: text; }
 }
 [data-slot="select-trigger"] { justify-content: space-between; }
 [data-slot="textarea"] { min-height: 0; resize: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-tab[data-selected]::before {
+    animation: section-tab-enter 110ms ease-out;
+  }
+
+  /* Окна и затемнение анимируются transition'ами в src/ui/window.tsx (data-starting-style / data-ending-style).
+     Keyframe-анимации здесь не нужны: вместе с transition они дают двойной «толчок» прозрачности. */
+}
+
+@keyframes section-tab-enter {
+  from { scale: 1 0.65; }
+}
+
 [data-slot="select-content"], [data-slot="autocomplete-content"] { max-height: min(320px, var(--available-height)); overflow-y: auto; }

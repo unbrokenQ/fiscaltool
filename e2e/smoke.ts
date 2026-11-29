@@ -27,7 +27,8 @@ page.on("response", (r) => { if (r.status() >= 400) fail(`HTTP ${r.status()} ${r
 await page.addInitScript(() => localStorage.setItem("devlog", "debug"));
 
 const url = () => page.locator('[aria-label="cmbUrl"]').first();
-const tabsVisible = () => page.getByRole("listbox", { name: "lstTabs" }).isVisible().catch(() => false);
+const tabList = () => page.getByRole("tablist", { name: "Разделы конфигуратора" });
+const tabsVisible = () => tabList().isVisible().catch(() => false);
 const pause = (ms = 700) => page.waitForTimeout(ms);
 const check = (ok: boolean, what: string) => ok ? console.log(`   ✓ ${what}`) : fail(what);
 
@@ -70,12 +71,20 @@ await drain(page, "connect");
 check(await tabsVisible(), `Enter (AcceptButton) подключает к ${CORE}`);
 if (!(await tabsVisible())) { await browser.close(); process.exit(1); }
 
-const tabs = page.getByRole("listbox", { name: "lstTabs" }).getByRole("option");
+const tabs = tabList().getByRole("tab");
 const names = (await tabs.allInnerTexts()).map((t) => t.trim());
 console.log(`▶ Вкладки: ${names.join(" | ")}`);
+if (names.length > 1) {
+  await tabs.first().focus();
+  await tabs.first().press("ArrowDown");
+  check(await tabs.nth(1).evaluate((tab) => tab === document.activeElement), "стрелка вниз переводит фокус");
+  await page.keyboard.press("Enter");
+  check(await tabs.nth(1).getAttribute("aria-selected") === "true", "Enter активирует вкладку");
+}
 for (let i = 0; i < names.length; i++) {
   console.log(`▶ ${names[i]}`);
   await tabs.nth(i).click(); await pause(1200);
+  check(await tabs.nth(i).getAttribute("aria-selected") === "true", `выбрана вкладка «${names[i]}»`);
   await drain(page, names[i]);
   for (const l of await layoutIssues(page, names[i])) fail(l);
   await page.screenshot({ path: `${OUT}${String(i + 1).padStart(2, "0")}-${names[i].replace(/[^\p{L}\d]+/gu, "_")}.png` });

@@ -3,6 +3,7 @@ import { Btn, Check, ContextMenuArea, DateBox, DropDown, EditCombo, Grid, GroupB
 import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import { cn } from "@/lib/utils";
 import { devlog } from "@/lib/devlog";
+import { JsonView } from "./JsonView";
 
 /* ------------------------------------------------------------------------------------------------
  * Модель формы WinForms. Разметка (src/gen/*.json) извлечена из InitializeComponent() оригинала,
@@ -311,6 +312,8 @@ function ControlInner({ f, s, noMenu, zeroTop, parentDis }: { f: FormModel; s: S
           onClick={() => f.fire(s.name, "Click")}>
           <span style={fontStyle(s)}>{c.text}</span>
         </Btn></span>;
+    case "JsonView":
+      return <JsonView text={c.text} style={at(box)} controlId={`${f.id}:${s.name}`} />;
     case "TextBox": {
       const fill = s.dock === 5;
       const caret = (e: React.SyntheticEvent<HTMLElement>) => {
