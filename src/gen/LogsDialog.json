@@ -1,0 +1,48 @@
+{
+ "name": "LogsDialog",
+ "title": "Логи",
+ "width": 889,
+ "height": 402,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "LogsDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "txtLogs",
+   "type": "TextBox",
+   "x": 0,
+   "y": 46,
+   "w": 889,
+   "h": 356,
+   "dock": 5,
+   "multiline": true,
+   "readOnly": true,
+   "scrollBars": 3
+  },
+  {
+   "name": "panel1",
+   "type": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 889,
+   "h": 46,
+   "dock": 1,
+   "children": [
+    {
+     "name": "btnRefresh",
+     "type": "Button",
+     "x": 12,
+     "y": 12,
+     "w": 75,
+     "h": 23,
+     "text": "Обновить",
+     "events": {
+      "Click": "btnRefresh_Click"
+     }
+    }
+   ]
+  }
+ ]
+}

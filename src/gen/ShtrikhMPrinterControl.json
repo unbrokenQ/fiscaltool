@@ -1,0 +1,179 @@
+{
+ "name": "ShtrikhMPrinterControl",
+ "title": "",
+ "width": 310,
+ "height": 249,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "chkQrGraphicMode",
+   "type": "CheckBox",
+   "x": 108,
+   "y": 208,
+   "w": 141,
+   "h": 19,
+   "text": "Печать QR графикой"
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 48,
+   "y": 181,
+   "w": 51,
+   "h": 15,
+   "text": "Отрезка"
+  },
+  {
+   "name": "cmbCutMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 178,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Нет",
+    "Частичная",
+    "Полная"
+   ]
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 13,
+   "y": 151,
+   "w": 86,
+   "h": 15,
+   "text": "Промотка, лн:"
+  },
+  {
+   "name": "nmbPaperFeed",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 149,
+   "w": 74,
+   "h": 23,
+   "increment": 5.0,
+   "maximum": 50.0,
+   "value": 10.0
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 51,
+   "y": 64,
+   "w": 48,
+   "h": 15,
+   "text": "Режим:"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 2,
+   "y": 35,
+   "w": 97,
+   "h": 15,
+   "text": "Скорость порта:"
+  },
+  {
+   "name": "cmbMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 61,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Текстовый",
+    "Графический"
+   ]
+  },
+  {
+   "name": "cmbBaudRate",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 32,
+   "w": 190,
+   "h": 23,
+   "items": [
+    "2400",
+    "4800",
+    "9600",
+    "19200",
+    "38400",
+    "57600",
+    "115200",
+    "230400",
+    "460800",
+    "921600 "
+   ]
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 30,
+   "y": 93,
+   "w": 69,
+   "h": 15,
+   "text": "Кодировка:"
+  },
+  {
+   "name": "cmbCharset",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 90,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "win-1251"
+   ]
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 1,
+   "y": 121,
+   "w": 98,
+   "h": 15,
+   "text": "Ширина бумаги:"
+  },
+  {
+   "name": "cmbPaperWidth",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 119,
+   "w": 74,
+   "h": 23,
+   "items": [
+    "78мм",
+    "75мм",
+    "72мм",
+    "68мм",
+    "65мм",
+    "58мм",
+    "48мм"
+   ]
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 30,
+   "y": 6,
+   "w": 69,
+   "h": 15,
+   "text": "Имя порта:"
+  },
+  {
+   "name": "cmbPortName",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 3,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2
+  }
+ ]
+}

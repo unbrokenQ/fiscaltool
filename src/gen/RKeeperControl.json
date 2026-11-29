@@ -1,0 +1,95 @@
+{
+ "name": "RKeeperControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "chkForceOrderClose",
+   "type": "CheckBox",
+   "x": 106,
+   "y": 124,
+   "w": 210,
+   "h": 19,
+   "text": "Принудительное закрытие заказа"
+  },
+  {
+   "name": "txtHttpPort",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 95,
+   "w": 64,
+   "h": 23,
+   "maximum": 10000.0,
+   "minimum": 1000.0,
+   "value": 5001.0
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 10,
+   "y": 97,
+   "w": 90,
+   "h": 15,
+   "text": "Порт адаптера:"
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 106,
+   "y": 66,
+   "w": 203,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 48,
+   "y": 69,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtUrl",
+   "type": "TextBox",
+   "x": 106,
+   "y": 8,
+   "w": 274,
+   "h": 23,
+   "text": "https://127.0.0.1:5324/rk7api/v0/xmlinterface.xml"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 23,
+   "y": 11,
+   "w": 77,
+   "h": 15,
+   "text": "URL RKeeper:"
+  },
+  {
+   "name": "txtUsername",
+   "type": "TextBox",
+   "x": 106,
+   "y": 37,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 56,
+   "y": 40,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  }
+ ]
+}

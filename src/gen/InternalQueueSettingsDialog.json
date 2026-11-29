@@ -1,0 +1,67 @@
+{
+ "name": "InternalQueueSettingsDialog",
+ "title": "Параметры внутренней очереди чеков",
+ "width": 361,
+ "height": 74,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {
+  "Load": "PasswordDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "btnClear",
+   "type": "Button",
+   "x": 12,
+   "y": 40,
+   "w": 155,
+   "h": 23,
+   "text": "Очистить очередь",
+   "events": {
+    "Click": "btnClear_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 193,
+   "y": 40,
+   "w": 75,
+   "h": 23,
+   "text": "ОК",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 274,
+   "y": 40,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 12,
+   "y": 14,
+   "w": 50,
+   "h": 15,
+   "text": "Сервер:"
+  },
+  {
+   "name": "txtUrl",
+   "type": "TextBox",
+   "x": 70,
+   "y": 11,
+   "w": 279,
+   "h": 23,
+   "maxLength": 100
+  }
+ ]
+}

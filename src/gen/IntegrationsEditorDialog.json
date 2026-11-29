@@ -1,0 +1,102 @@
+{
+ "name": "IntegrationsEditorDialog",
+ "title": "Редактор интеграций",
+ "width": 760,
+ "height": 387,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "DocumentEditorDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "pnlPaymentSystem",
+   "type": "Panel",
+   "x": 237,
+   "y": 39,
+   "w": 515,
+   "h": 339,
+   "borderStyle": 1,
+   "children": [
+    {
+     "name": "pnlContainer",
+     "type": "Panel",
+     "x": 1,
+     "y": 40,
+     "w": 513,
+     "h": 296
+    },
+    {
+     "name": "chkEnabled",
+     "type": "CheckBox",
+     "x": 15,
+     "y": 15,
+     "w": 83,
+     "h": 19,
+     "text": "Включено"
+    }
+   ]
+  },
+  {
+   "name": "btnLoad",
+   "type": "Button",
+   "x": 673,
+   "y": 9,
+   "w": 79,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnLoad_Click"
+   }
+  },
+  {
+   "name": "btnSet",
+   "type": "Button",
+   "x": 588,
+   "y": 9,
+   "w": 79,
+   "h": 23,
+   "text": "Установить",
+   "events": {
+    "Click": "btnSet_Click"
+   }
+  },
+  {
+   "name": "btnDelete",
+   "type": "Button",
+   "x": 93,
+   "y": 9,
+   "w": 75,
+   "h": 23,
+   "text": "Удалить",
+   "events": {
+    "Click": "btnDelete_Click"
+   }
+  },
+  {
+   "name": "btnAdd",
+   "type": "Button",
+   "x": 12,
+   "y": 9,
+   "w": 75,
+   "h": 23,
+   "text": "Добавить",
+   "events": {
+    "Click": "btnAdd_Click"
+   }
+  },
+  {
+   "name": "lstIntegrations",
+   "type": "ListBox",
+   "x": 12,
+   "y": 39,
+   "w": 219,
+   "h": 334,
+   "displayMember": "Id",
+   "valueMember": "Id",
+   "events": {
+    "SelectedIndexChanged": "lstIntegrations_SelectedIndexChanged"
+   }
+  }
+ ]
+}

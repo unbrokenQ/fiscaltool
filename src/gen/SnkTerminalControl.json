@@ -1,0 +1,86 @@
+{
+ "name": "SnkTerminalControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "cmbIntegrationId",
+   "type": "ComboBox",
+   "x": 97,
+   "y": 121,
+   "w": 221,
+   "h": 23,
+   "items": [
+    "SNK_MPA",
+    "SNK"
+   ]
+  },
+  {
+   "name": "txtPumpId",
+   "type": "TextBox",
+   "x": 16,
+   "y": 58,
+   "w": 302,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 16,
+   "y": 40,
+   "w": 156,
+   "h": 15,
+   "text": "ID колонок, через запятую:"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 16,
+   "y": 124,
+   "w": 75,
+   "h": 15,
+   "text": "Интеграция:"
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 97,
+   "y": 92,
+   "w": 221,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 39,
+   "y": 95,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtStationId",
+   "type": "TextBox",
+   "x": 68,
+   "y": 8,
+   "w": 250,
+   "h": 23
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 17,
+   "y": 11,
+   "w": 47,
+   "h": 15,
+   "text": "ID АЗС:"
+  }
+ ]
+}

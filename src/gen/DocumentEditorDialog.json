@@ -1,0 +1,113 @@
+{
+ "name": "DocumentEditorDialog",
+ "title": "Редактор документов",
+ "width": 1008,
+ "height": 450,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "DocumentEditorDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 11,
+   "y": 14,
+   "w": 27,
+   "h": 15,
+   "text": "ФМ"
+  },
+  {
+   "name": "cmbFmNumber",
+   "type": "ComboBox",
+   "x": 44,
+   "y": 11,
+   "w": 170,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "cmbFmNumber_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "btnDelete",
+   "type": "Button",
+   "x": 464,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Удалить",
+   "events": {
+    "Click": "btnDelete_Click"
+   }
+  },
+  {
+   "name": "btnExport",
+   "type": "Button",
+   "x": 545,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Экспорт",
+   "events": {
+    "Click": "btnExport_Click"
+   }
+  },
+  {
+   "name": "btnSave",
+   "type": "Button",
+   "x": 383,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Сохранить",
+   "events": {
+    "Click": "btnSave_Click"
+   }
+  },
+  {
+   "name": "btnRefreshDocuments",
+   "type": "Button",
+   "x": 221,
+   "y": 11,
+   "w": 75,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnRefreshDocuments_Click"
+   }
+  },
+  {
+   "name": "btnReset",
+   "type": "Button",
+   "x": 302,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Сбросить",
+   "events": {
+    "Click": "btnReset_Click"
+   }
+  },
+  {
+   "name": "pnlDocument",
+   "type": "Panel",
+   "x": 302,
+   "y": 40,
+   "w": 694,
+   "h": 394
+  },
+  {
+   "name": "lstDocuments",
+   "type": "ListBox",
+   "x": 12,
+   "y": 40,
+   "w": 284,
+   "h": 394,
+   "events": {
+    "SelectedIndexChanged": "lstDocuments_SelectedIndexChanged"
+   }
+  }
+ ]
+}

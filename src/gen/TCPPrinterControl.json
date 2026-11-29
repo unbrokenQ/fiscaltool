@@ -1,0 +1,148 @@
+{
+ "name": "TCPPrinterControl",
+ "title": "",
+ "width": 334,
+ "height": 222,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtPrinterAddress",
+   "type": "TextBox",
+   "x": 105,
+   "y": 7,
+   "w": 190,
+   "h": 23,
+   "text": "192.168.1.95"
+  },
+  {
+   "name": "nmbPrinterPort",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 36,
+   "w": 74,
+   "h": 23,
+   "increment": 5.0,
+   "maximum": 65535.0,
+   "minimum": 1.0,
+   "value": 9100.0
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 9,
+   "y": 154,
+   "w": 90,
+   "h": 15,
+   "text": "Промотка, мм:"
+  },
+  {
+   "name": "nmbPaperFeed",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 152,
+   "w": 74,
+   "h": 23,
+   "increment": 5.0,
+   "maximum": 50.0,
+   "value": 10.0
+  },
+  {
+   "name": "chkCutPaper",
+   "type": "CheckBox",
+   "x": 105,
+   "y": 181,
+   "w": 103,
+   "h": 19,
+   "text": "Резать бумагу"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 51,
+   "y": 63,
+   "w": 48,
+   "h": 15,
+   "text": "Режим:"
+  },
+  {
+   "name": "cmbMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 63,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Графический",
+    "Текстовый"
+   ]
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 30,
+   "y": 96,
+   "w": 69,
+   "h": 15,
+   "text": "Кодировка:"
+  },
+  {
+   "name": "cmbCharset",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 93,
+   "w": 190,
+   "h": 23,
+   "items": [
+    "win-1251",
+    "Cp866"
+   ]
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 1,
+   "y": 124,
+   "w": 98,
+   "h": 15,
+   "text": "Ширина бумаги:"
+  },
+  {
+   "name": "cmbPaperWidth",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 122,
+   "w": 74,
+   "h": 23,
+   "items": [
+    "78мм",
+    "75мм",
+    "72мм",
+    "68мм",
+    "65мм",
+    "58мм",
+    "48мм"
+   ]
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 10,
+   "y": 38,
+   "w": 93,
+   "h": 15,
+   "text": "Порт принтера:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 8,
+   "y": 12,
+   "w": 98,
+   "h": 15,
+   "text": "Адрес принтера:"
+  }
+ ]
+}

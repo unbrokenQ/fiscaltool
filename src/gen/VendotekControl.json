@@ -1,0 +1,50 @@
+{
+ "name": "VendotekControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtPort",
+   "type": "TextBox",
+   "x": 127,
+   "y": 43,
+   "w": 69,
+   "h": 23,
+   "maxLength": 5,
+   "text": "62801"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 86,
+   "y": 47,
+   "w": 35,
+   "h": 15,
+   "text": "Порт"
+  },
+  {
+   "name": "txtHost",
+   "type": "TextBox",
+   "x": 127,
+   "y": 14,
+   "w": 203,
+   "h": 23,
+   "text": "192.168.1.100"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 17,
+   "w": 103,
+   "h": 15,
+   "text": "Адрес терминала"
+  }
+ ]
+}

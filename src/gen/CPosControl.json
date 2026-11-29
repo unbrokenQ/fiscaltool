@@ -1,0 +1,37 @@
+{
+ "name": "CPosControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtCustomConfigFolder",
+   "type": "TextBox",
+   "x": 25,
+   "y": 50,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 12,
+   "y": 32,
+   "w": 179,
+   "h": 15,
+   "text": "Кастомная папка с конфигами:"
+  },
+  {
+   "name": "chkUsePayouts",
+   "type": "CheckBox",
+   "x": 25,
+   "y": 10,
+   "w": 155,
+   "h": 19,
+   "text": "Использовать выплаты"
+  }
+ ]
+}

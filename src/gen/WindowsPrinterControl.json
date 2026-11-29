@@ -1,0 +1,106 @@
+{
+ "name": "WindowsPrinterControl",
+ "title": "",
+ "width": 334,
+ "height": 150,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "nmbEndDelay",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 113,
+   "w": 120,
+   "h": 23,
+   "increment": 100.0,
+   "maximum": 10000.0,
+   "value": 400.0
+  },
+  {
+   "name": "chkUseEscPos",
+   "type": "CheckBox",
+   "x": 106,
+   "y": 92,
+   "w": 171,
+   "h": 19,
+   "text": "Печать в режиме ESC/POS"
+  },
+  {
+   "name": "txtContrast",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 61,
+   "w": 83,
+   "h": 23,
+   "decimalPlaces": 1,
+   "increment": 0.1,
+   "maximum": 3.0,
+   "value": 1.0
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 4,
+   "y": 115,
+   "w": 95,
+   "h": 15,
+   "text": "Задержка ножа:"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 39,
+   "y": 63,
+   "w": 60,
+   "h": 15,
+   "text": "Контраст:"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 1,
+   "y": 34,
+   "w": 98,
+   "h": 15,
+   "text": "Ширина бумаги:"
+  },
+  {
+   "name": "cmbPaperWidth",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 32,
+   "w": 190,
+   "h": 23,
+   "items": [
+    "(по умолчанию)",
+    "78мм",
+    "75мм",
+    "72мм",
+    "68мм",
+    "65мм",
+    "58мм",
+    "48мм"
+   ]
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 10,
+   "y": 6,
+   "w": 89,
+   "h": 15,
+   "text": "Имя принтера:"
+  },
+  {
+   "name": "cmbPrinterName",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 3,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2
+  }
+ ]
+}

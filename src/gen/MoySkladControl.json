@@ -1,0 +1,78 @@
+{
+ "name": "MoySkladControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "chkDisablePrintReceipts",
+   "type": "CheckBox",
+   "x": 106,
+   "y": 99,
+   "w": 121,
+   "h": 19,
+   "text": "Не печатать чеки"
+  },
+  {
+   "name": "txtStoreId",
+   "type": "TextBox",
+   "x": 106,
+   "y": 70,
+   "w": 257,
+   "h": 23
+  },
+  {
+   "name": "nmbSt",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 42,
+   "w": 64,
+   "h": 23,
+   "decimalPlaces": 2,
+   "increment": 0.1
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 43,
+   "y": 73,
+   "w": 57,
+   "h": 15,
+   "text": "ID кассы:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 24,
+   "y": 45,
+   "w": 76,
+   "h": 15,
+   "text": "Ставка НСП:"
+  },
+  {
+   "name": "txtHttpPort",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 13,
+   "w": 64,
+   "h": 23,
+   "maximum": 10000.0,
+   "minimum": 1000.0,
+   "value": 5010.0
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 10,
+   "y": 15,
+   "w": 90,
+   "h": 15,
+   "text": "Порт адаптера:"
+  }
+ ]
+}

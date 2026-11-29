@@ -1,0 +1,40 @@
+{
+ "name": "KicbControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "chkPrintSlips",
+   "type": "CheckBox",
+   "x": 106,
+   "y": 37,
+   "w": 108,
+   "h": 19,
+   "text": "Печать слипов"
+  },
+  {
+   "name": "txtVendorId",
+   "type": "TextBox",
+   "x": 106,
+   "y": 8,
+   "w": 203,
+   "h": 23,
+   "text": "Goodoo-2024"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 39,
+   "y": 11,
+   "w": 61,
+   "h": 15,
+   "text": "Vendor ID:"
+  }
+ ]
+}

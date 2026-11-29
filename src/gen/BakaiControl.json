@@ -1,0 +1,40 @@
+{
+ "name": "BakaiControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "chkPrintSlips",
+   "type": "CheckBox",
+   "x": 106,
+   "y": 37,
+   "w": 108,
+   "h": 19,
+   "text": "Печать слипов"
+  },
+  {
+   "name": "txtUrl",
+   "type": "TextBox",
+   "x": 106,
+   "y": 8,
+   "w": 203,
+   "h": 23,
+   "text": "http://192.168.1.100:54345"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 69,
+   "y": 12,
+   "w": 31,
+   "h": 15,
+   "text": "URL:"
+  }
+ ]
+}

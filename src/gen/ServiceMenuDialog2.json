@@ -1,0 +1,59 @@
+{
+ "name": "ServiceMenuDialog2",
+ "title": "Сервисное меню",
+ "width": 298,
+ "height": 131,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "btnTestPinCode",
+   "type": "Button",
+   "x": 12,
+   "y": 99,
+   "w": 274,
+   "h": 23,
+   "text": "Вызов пин-кода",
+   "events": {
+    "Click": "btnTestPinCode_Click"
+   }
+  },
+  {
+   "name": "btnLocalQueues",
+   "type": "Button",
+   "x": 12,
+   "y": 70,
+   "w": 274,
+   "h": 23,
+   "text": "Локальные очереди",
+   "events": {
+    "Click": "btnLocalQueues_Click"
+   }
+  },
+  {
+   "name": "btnQueueSettings",
+   "type": "Button",
+   "x": 12,
+   "y": 41,
+   "w": 274,
+   "h": 23,
+   "text": "Очереди отправки",
+   "events": {
+    "Click": "btnQueueSettings_Click"
+   }
+  },
+  {
+   "name": "btnDocumentEditor",
+   "type": "Button",
+   "x": 12,
+   "y": 12,
+   "w": 274,
+   "h": 23,
+   "text": "Редактор документов",
+   "events": {
+    "Click": "btnDocumentEditor_Click"
+   }
+  }
+ ]
+}

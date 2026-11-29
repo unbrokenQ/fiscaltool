@@ -1,0 +1,49 @@
+{
+ "name": "GoodooControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtIntegrationUrl",
+   "type": "TextBox",
+   "x": 95,
+   "y": 211,
+   "w": 285,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 14,
+   "y": 214,
+   "w": 76,
+   "h": 15,
+   "text": "Custom URL:"
+  },
+  {
+   "name": "txtClientId",
+   "type": "TextBox",
+   "x": 16,
+   "y": 29,
+   "w": 360,
+   "h": 176,
+   "multiline": true,
+   "scrollBars": 2
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 16,
+   "y": 11,
+   "w": 242,
+   "h": 15,
+   "text": "ID клиента;ID терминала (по 1 на строчку):"
+  }
+ ]
+}

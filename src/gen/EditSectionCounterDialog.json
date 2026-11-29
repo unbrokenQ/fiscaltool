@@ -1,0 +1,126 @@
+{
+ "name": "EditSectionCounterDialog",
+ "title": "Редактирование счётчика",
+ "width": 310,
+ "height": 191,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtCashlessMap",
+   "type": "TextBox",
+   "x": 140,
+   "y": 127,
+   "w": 161,
+   "h": 23,
+   "maxLength": 10
+  },
+  {
+   "name": "txtCashMap",
+   "type": "TextBox",
+   "x": 140,
+   "y": 98,
+   "w": 161,
+   "h": 23,
+   "maxLength": 10
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 5,
+   "y": 130,
+   "w": 129,
+   "h": 15,
+   "text": "Подмена для безнала:"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 23,
+   "y": 101,
+   "w": 111,
+   "h": 15,
+   "text": "Подмена для нала:"
+  },
+  {
+   "name": "txtID",
+   "type": "NumericUpDown",
+   "x": 140,
+   "y": 10,
+   "w": 161,
+   "h": 23,
+   "maximum": 10000.0
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 226,
+   "y": 158,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 140,
+   "y": 158,
+   "w": 80,
+   "h": 23,
+   "text": "Применить",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "lblSmartCardReader",
+   "type": "Label",
+   "x": 55,
+   "y": 72,
+   "w": 79,
+   "h": 15,
+   "text": "Тип платежа:"
+  },
+  {
+   "name": "cmbPaymentType",
+   "type": "ComboBox",
+   "x": 140,
+   "y": 69,
+   "w": 161,
+   "h": 23,
+   "displayMember": "Value",
+   "dropDownStyle": 2,
+   "valueMember": "Key"
+  },
+  {
+   "name": "txtName",
+   "type": "TextBox",
+   "x": 140,
+   "y": 40,
+   "w": 161,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 41,
+   "y": 43,
+   "w": 93,
+   "h": 15,
+   "text": "Наименование:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 37,
+   "y": 12,
+   "w": 97,
+   "h": 15,
+   "text": "Идентификатор:"
+  }
+ ]
+}

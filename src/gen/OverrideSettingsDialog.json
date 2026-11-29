@@ -1,0 +1,164 @@
+{
+ "name": "OverrideSettingsDialog",
+ "title": "KFC",
+ "width": 384,
+ "height": 294,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Dialog_Load"
+ },
+ "controls": [
+  {
+   "name": "groupBox1",
+   "type": "GroupBox",
+   "x": 13,
+   "y": 50,
+   "w": 362,
+   "h": 208,
+   "text": "Налоги",
+   "children": [
+    {
+     "name": "label4",
+     "type": "Label",
+     "x": 40,
+     "y": 168,
+     "w": 73,
+     "h": 15,
+     "text": "НСП услуги"
+    },
+    {
+     "name": "label3",
+     "type": "Label",
+     "x": 40,
+     "y": 139,
+     "w": 72,
+     "h": 15,
+     "text": "НДС услуги"
+    },
+    {
+     "name": "label2",
+     "type": "Label",
+     "x": 40,
+     "y": 97,
+     "w": 73,
+     "h": 15,
+     "text": "НСП товара"
+    },
+    {
+     "name": "label1",
+     "type": "Label",
+     "x": 40,
+     "y": 68,
+     "w": 72,
+     "h": 15,
+     "text": "НДС товара"
+    },
+    {
+     "name": "cmbStService",
+     "type": "ComboBox",
+     "x": 118,
+     "y": 165,
+     "w": 121,
+     "h": 23,
+     "displayMember": "Name",
+     "dropDownStyle": 2,
+     "valueMember": "Code"
+    },
+    {
+     "name": "cmbVatService",
+     "type": "ComboBox",
+     "x": 118,
+     "y": 136,
+     "w": 121,
+     "h": 23,
+     "displayMember": "Name",
+     "dropDownStyle": 2,
+     "valueMember": "Code"
+    },
+    {
+     "name": "cmbStGoods",
+     "type": "ComboBox",
+     "x": 118,
+     "y": 94,
+     "w": 121,
+     "h": 23,
+     "displayMember": "Name",
+     "dropDownStyle": 2,
+     "valueMember": "Code"
+    },
+    {
+     "name": "cmbVatGoods",
+     "type": "ComboBox",
+     "x": 118,
+     "y": 65,
+     "w": 121,
+     "h": 23,
+     "displayMember": "Name",
+     "dropDownStyle": 2,
+     "valueMember": "Code"
+    },
+    {
+     "name": "chkOverrideTaxes",
+     "type": "CheckBox",
+     "x": 16,
+     "y": 30,
+     "w": 130,
+     "h": 19,
+     "text": "Кастомные налоги"
+    }
+   ]
+  },
+  {
+   "name": "btnSave",
+   "type": "Button",
+   "x": 300,
+   "y": 11,
+   "w": 75,
+   "h": 23,
+   "text": "Сохранить",
+   "events": {
+    "Click": "btnSave_Click"
+   }
+  },
+  {
+   "name": "btnRefresh",
+   "type": "Button",
+   "x": 219,
+   "y": 11,
+   "w": 75,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnRefresh_Click"
+   }
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 10,
+   "y": 15,
+   "w": 27,
+   "h": 15,
+   "text": "ФМ"
+  },
+  {
+   "name": "cmbFmNumber",
+   "type": "ComboBox",
+   "x": 43,
+   "y": 12,
+   "w": 170,
+   "h": 23,
+   "dropDownStyle": 2
+  },
+  {
+   "name": "chkUseLastOperationState",
+   "type": "CheckBox",
+   "x": 13,
+   "y": 264,
+   "w": 259,
+   "h": 19,
+   "text": "Использовать статус последней операции"
+  }
+ ]
+}

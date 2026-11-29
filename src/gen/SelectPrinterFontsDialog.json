@@ -1,0 +1,116 @@
+{
+ "name": "SelectPrinterFontsDialog",
+ "title": "Выбор шрифтов принтера",
+ "width": 351,
+ "height": 149,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {},
+ "controls": [
+  {
+   "name": "nmbLineSpacing",
+   "type": "NumericUpDown",
+   "x": 221,
+   "y": 86,
+   "w": 120,
+   "h": 23,
+   "maximum": 250.0,
+   "value": 100.0,
+   "events": {
+    "ValueChanged": "nmbFontSize_ValueChanged"
+   }
+  },
+  {
+   "name": "nmbFontSize",
+   "type": "NumericUpDown",
+   "x": 221,
+   "y": 35,
+   "w": 120,
+   "h": 23,
+   "decimalPlaces": 1,
+   "maximum": 50.0,
+   "minimum": 4.0,
+   "value": 4.0,
+   "events": {
+    "ValueChanged": "nmbFontSize_ValueChanged"
+   }
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 181,
+   "y": 64,
+   "w": 158,
+   "h": 15,
+   "text": "Межстрочный интервал, %"
+  },
+  {
+   "name": "cmbFontFace",
+   "type": "ComboBox",
+   "x": 67,
+   "y": 6,
+   "w": 274,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "cmbFontFace_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 166,
+   "y": 37,
+   "w": 50,
+   "h": 15,
+   "text": "Размер:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 12,
+   "y": 9,
+   "w": 49,
+   "h": 15,
+   "text": "Шрифт:"
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 185,
+   "y": 117,
+   "w": 75,
+   "h": 23,
+   "text": "ОК",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 266,
+   "y": 117,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "lblSample",
+   "type": "Label",
+   "x": 12,
+   "y": 39,
+   "w": 44,
+   "h": 34,
+   "borderStyle": 1,
+   "font": {
+    "size": 6.75,
+    "bold": false
+   },
+   "text": "ЧЕК"
+  }
+ ]
+}

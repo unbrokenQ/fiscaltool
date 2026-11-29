@@ -1,0 +1,531 @@
+{
+ "name": "RegistrationStep2Dialog",
+ "title": "Регистрация: шаг 2",
+ "width": 833,
+ "height": 483,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {
+  "Load": "RegistrationStep2Dialog_Load",
+  "Leave": "textBox_Leave"
+ },
+ "controls": [
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 781,
+   "y": 341,
+   "w": 40,
+   "h": 15,
+   "text": "Бренд"
+  },
+  {
+   "name": "cmbBranding",
+   "type": "ComboBox",
+   "x": 701,
+   "y": 359,
+   "w": 120,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "(нет)",
+    "newcas",
+    "demir",
+    "optima",
+    "m807"
+   ],
+   "events": {
+    "SelectedIndexChanged": "comboBox_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 126,
+   "y": 41,
+   "w": 268,
+   "h": 23,
+   "passwordChar": "*",
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "label20",
+   "type": "Label",
+   "x": 68,
+   "y": 45,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtUsername",
+   "type": "TextBox",
+   "x": 126,
+   "y": 12,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 76,
+   "y": 16,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  },
+  {
+   "name": "pnlSmartCard",
+   "type": "Panel",
+   "x": 409,
+   "y": 330,
+   "w": 286,
+   "h": 53,
+   "children": [
+    {
+     "name": "lblSmartCardReader",
+     "type": "Label",
+     "x": 3,
+     "y": 7,
+     "w": 67,
+     "h": 15,
+     "text": "Ридер карт"
+    },
+    {
+     "name": "cmbSmartCardReader",
+     "type": "ComboBox",
+     "x": 73,
+     "y": 3,
+     "w": 191,
+     "h": 23,
+     "dropDownStyle": 2,
+     "events": {
+      "SelectedIndexChanged": "comboBox_SelectedIndexChanged"
+     }
+    },
+    {
+     "name": "txtCvc",
+     "type": "TextBox",
+     "x": 190,
+     "y": 29,
+     "w": 60,
+     "h": 23,
+     "events": {
+      "Leave": "textBox_Leave"
+     }
+    },
+    {
+     "name": "label18",
+     "type": "Label",
+     "x": 151,
+     "y": 32,
+     "w": 33,
+     "h": 15,
+     "text": "CVC:"
+    },
+    {
+     "name": "txtPinCode",
+     "type": "TextBox",
+     "x": 73,
+     "y": 29,
+     "w": 60,
+     "h": 23,
+     "events": {
+      "Leave": "textBox_Leave"
+     }
+    },
+    {
+     "name": "label19",
+     "type": "Label",
+     "x": 12,
+     "y": 32,
+     "w": 55,
+     "h": 15,
+     "text": "Пин код:"
+    }
+   ]
+  },
+  {
+   "name": "label12",
+   "type": "Label",
+   "x": 243,
+   "y": 306,
+   "w": 40,
+   "h": 15,
+   "text": "Долг.:"
+  },
+  {
+   "name": "label17",
+   "type": "Label",
+   "x": 36,
+   "y": 421,
+   "w": 85,
+   "h": 15,
+   "text": "Деятельность:"
+  },
+  {
+   "name": "label16",
+   "type": "Label",
+   "x": 38,
+   "y": 392,
+   "w": 83,
+   "h": 15,
+   "text": "Предприятие:"
+  },
+  {
+   "name": "label15",
+   "type": "Label",
+   "x": 81,
+   "y": 364,
+   "w": 40,
+   "h": 15,
+   "text": "УГНС:"
+  },
+  {
+   "name": "label14",
+   "type": "Label",
+   "x": 76,
+   "y": 335,
+   "w": 45,
+   "h": 15,
+   "text": "Место:"
+  },
+  {
+   "name": "label13",
+   "type": "Label",
+   "x": 9,
+   "y": 306,
+   "w": 112,
+   "h": 15,
+   "text": "Координаты, Шир.:"
+  },
+  {
+   "name": "label11",
+   "type": "Label",
+   "x": 42,
+   "y": 276,
+   "w": 79,
+   "h": 15,
+   "text": "Номер дома:"
+  },
+  {
+   "name": "label10",
+   "type": "Label",
+   "x": 77,
+   "y": 248,
+   "w": 44,
+   "h": 15,
+   "text": "Улица:"
+  },
+  {
+   "name": "label9",
+   "type": "Label",
+   "x": 77,
+   "y": 219,
+   "w": 44,
+   "h": 15,
+   "text": "Район:"
+  },
+  {
+   "name": "label8",
+   "type": "Label",
+   "x": 47,
+   "y": 190,
+   "w": 74,
+   "h": 15,
+   "text": "Город/село:"
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 72,
+   "y": 160,
+   "w": 49,
+   "h": 15,
+   "text": "Регион:"
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 13,
+   "y": 131,
+   "w": 108,
+   "h": 15,
+   "text": "Почтовый индекс:"
+  },
+  {
+   "name": "lblUpdateReasons",
+   "type": "Label",
+   "x": 419,
+   "y": 225,
+   "w": 159,
+   "h": 15,
+   "text": "Причины перерегистрации"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 419,
+   "y": 127,
+   "w": 110,
+   "h": 15,
+   "text": "Предметы расчёта"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 419,
+   "y": 12,
+   "w": 162,
+   "h": 15,
+   "text": "Системы налогообложения"
+  },
+  {
+   "name": "lstUpdateReasons",
+   "type": "CheckedListBox",
+   "x": 419,
+   "y": 243,
+   "w": 402,
+   "h": 76,
+   "events": {
+    "SelectedIndexChanged": "lstCheckboxes_SelectedIndexChanged",
+    "MouseLeave": "listBox_MouseLeave",
+    "MouseMove": "listBox_MouseMove"
+   }
+  },
+  {
+   "name": "lstCalcTypes",
+   "type": "CheckedListBox",
+   "x": 419,
+   "y": 148,
+   "w": 402,
+   "h": 76,
+   "events": {
+    "SelectedIndexChanged": "lstCheckboxes_SelectedIndexChanged",
+    "MouseLeave": "listBox_MouseLeave",
+    "MouseMove": "listBox_MouseMove"
+   }
+  },
+  {
+   "name": "cmbServiceType",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 418,
+   "w": 695,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "comboBox_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "cmBusinessType",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 389,
+   "w": 695,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "comboBox_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "cmbTaxDepartment",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 360,
+   "w": 268,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "comboBox_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "chkVat",
+   "type": "CheckBox",
+   "x": 419,
+   "y": 108,
+   "w": 124,
+   "h": 19,
+   "text": "Плательщик НДС"
+  },
+  {
+   "name": "lstTaxSystems",
+   "type": "CheckedListBox",
+   "x": 419,
+   "y": 30,
+   "w": 402,
+   "h": 76,
+   "events": {
+    "SelectedIndexChanged": "lstCheckboxes_SelectedIndexChanged",
+    "MouseLeave": "listBox_MouseLeave",
+    "MouseMove": "listBox_MouseMove"
+   }
+  },
+  {
+   "name": "txtPlace",
+   "type": "TextBox",
+   "x": 126,
+   "y": 331,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtLongitude",
+   "type": "TextBox",
+   "x": 289,
+   "y": 302,
+   "w": 105,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtLatitude",
+   "type": "TextBox",
+   "x": 126,
+   "y": 302,
+   "w": 99,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtStreetNumber",
+   "type": "TextBox",
+   "x": 126,
+   "y": 273,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtRoute",
+   "type": "TextBox",
+   "x": 126,
+   "y": 244,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtAdministrativeArea2",
+   "type": "TextBox",
+   "x": 126,
+   "y": 215,
+   "w": 268,
+   "h": 23
+  },
+  {
+   "name": "txtAdministrativeArea1",
+   "type": "TextBox",
+   "x": 126,
+   "y": 186,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "txtLocality",
+   "type": "TextBox",
+   "x": 126,
+   "y": 157,
+   "w": 268,
+   "h": 23
+  },
+  {
+   "name": "txtPostalCode",
+   "type": "TextBox",
+   "x": 126,
+   "y": 128,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 746,
+   "y": 447,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 638,
+   "y": 447,
+   "w": 102,
+   "h": 23,
+   "text": "Регистрация",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "txtCashierName",
+   "type": "TextBox",
+   "x": 126,
+   "y": 99,
+   "w": 268,
+   "h": 23,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 40,
+   "y": 102,
+   "w": 81,
+   "h": 15,
+   "text": "Имя кассира:"
+  },
+  {
+   "name": "txtSerialNumber",
+   "type": "TextBox",
+   "x": 126,
+   "y": 70,
+   "w": 268,
+   "h": 23,
+   "maxLength": 16,
+   "events": {
+    "Leave": "textBox_Leave"
+   }
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 14,
+   "y": 74,
+   "w": 107,
+   "h": 15,
+   "text": "Серийный номер:"
+  }
+ ]
+}

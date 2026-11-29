@@ -1,0 +1,88 @@
+{
+ "name": "LocalQueueSettingsDialog",
+ "title": "Настройки локальной очереди",
+ "width": 384,
+ "height": 166,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Dialog_Load"
+ },
+ "controls": [
+  {
+   "name": "btnClearLocalQueue",
+   "type": "Button",
+   "x": 10,
+   "y": 66,
+   "w": 363,
+   "h": 23,
+   "text": "Очистка локальной очереди",
+   "events": {
+    "Click": "btnClearLocalQueue_Click"
+   }
+  },
+  {
+   "name": "btnTestLoad",
+   "type": "Button",
+   "x": 10,
+   "y": 131,
+   "w": 363,
+   "h": 23,
+   "text": "Нагрузочное тестирование",
+   "events": {
+    "Click": "btnTestLoad_Click"
+   }
+  },
+  {
+   "name": "btnSave",
+   "type": "Button",
+   "x": 300,
+   "y": 11,
+   "w": 75,
+   "h": 23,
+   "text": "Сохранить",
+   "events": {
+    "Click": "btnSave_Click"
+   }
+  },
+  {
+   "name": "btnRefresh",
+   "type": "Button",
+   "x": 219,
+   "y": 11,
+   "w": 75,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnRefresh_Click"
+   }
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 10,
+   "y": 15,
+   "w": 27,
+   "h": 15,
+   "text": "ФМ"
+  },
+  {
+   "name": "cmbFmNumber",
+   "type": "ComboBox",
+   "x": 43,
+   "y": 12,
+   "w": 170,
+   "h": 23,
+   "dropDownStyle": 2
+  },
+  {
+   "name": "chkUseLocalQueue",
+   "type": "CheckBox",
+   "x": 10,
+   "y": 41,
+   "w": 216,
+   "h": 19,
+   "text": "Использовать локальную очередь"
+  }
+ ]
+}

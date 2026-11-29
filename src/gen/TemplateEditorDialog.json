@@ -1,0 +1,138 @@
+{
+ "name": "TemplateEditorDialog",
+ "title": "Редактор шаблонов",
+ "width": 1008,
+ "height": 465,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "FormClosing": "TemplateEditorDialog_FormClosing",
+  "Load": "DocumentEditorDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "statusStrip1",
+   "type": "StatusStrip",
+   "x": 0,
+   "y": 443,
+   "w": 1008,
+   "h": 22,
+   "text": "..."
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 11,
+   "y": 14,
+   "w": 63,
+   "h": 15,
+   "text": "Категория"
+  },
+  {
+   "name": "cmbCategory",
+   "type": "ComboBox",
+   "x": 80,
+   "y": 12,
+   "w": 155,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "receipts",
+    "commons"
+   ],
+   "events": {
+    "SelectedIndexChanged": "cmbCategory_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "btnDelete",
+   "type": "Button",
+   "x": 474,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Удалить",
+   "events": {
+    "Click": "btnDelete_Click"
+   }
+  },
+  {
+   "name": "btnCreate",
+   "type": "Button",
+   "x": 318,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Создать",
+   "events": {
+    "Click": "btnCreate_Click"
+   }
+  },
+  {
+   "name": "btnSave",
+   "type": "Button",
+   "x": 396,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Сохранить",
+   "events": {
+    "Click": "btnSave_Click"
+   }
+  },
+  {
+   "name": "btnRefresh",
+   "type": "Button",
+   "x": 241,
+   "y": 13,
+   "w": 75,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnRefreshTemplates_Click"
+   }
+  },
+  {
+   "name": "pnlDocument",
+   "type": "Panel",
+   "x": 241,
+   "y": 40,
+   "w": 755,
+   "h": 394,
+   "children": [
+    {
+     "name": "txtTemplate",
+     "type": "TextBox",
+     "x": 0,
+     "y": 0,
+     "w": 755,
+     "h": 394,
+     "dock": 5,
+     "multiline": true,
+     "scrollBars": 3,
+     "events": {
+      "TextChanged": "txtTemplate_TextChanged",
+      "KeyDown": "txtTemplate_KeyDown",
+      "KeyUp": "txtTemplate_KeyUp",
+      "MouseDown": "txtTemplate_MouseDown",
+      "MouseMove": "txtTemplate_MouseMove",
+      "MouseUp": "txtTemplate_MouseUp",
+      "PreviewKeyDown": "txtTemplate_PreviewKeyDown"
+     }
+    }
+   ]
+  },
+  {
+   "name": "lstTemplates",
+   "type": "ListBox",
+   "x": 12,
+   "y": 40,
+   "w": 223,
+   "h": 394,
+   "displayMember": "Id",
+   "events": {
+    "SelectedIndexChanged": "lstTemplates_SelectedIndexChanged"
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "RegistrationStep1Dialog",
+ "title": "Регистрация: шаг 1",
+ "width": 294,
+ "height": 104,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {},
+ "controls": [
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 207,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 126,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Начать",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 67,
+   "y": 41,
+   "w": 215,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 9,
+   "y": 44,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtUsername",
+   "type": "TextBox",
+   "x": 67,
+   "y": 12,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 17,
+   "y": 14,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "name": "RegistrationEsepDialog",
+ "title": "Регистрация",
+ "width": 306,
+ "height": 245,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {},
+ "controls": [
+  {
+   "name": "chkVatFlag",
+   "type": "CheckBox",
+   "x": 79,
+   "y": 189,
+   "w": 124,
+   "h": 19,
+   "text": "Плательщик НДС"
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 219,
+   "y": 214,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 120,
+   "y": 214,
+   "w": 93,
+   "h": 23,
+   "text": "Регистрация",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "txtPIN",
+   "type": "TextBox",
+   "x": 79,
+   "y": 159,
+   "w": 215,
+   "h": 23,
+   "maxLength": 10,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 43,
+   "y": 165,
+   "w": 30,
+   "h": 15,
+   "text": "Пин"
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 79,
+   "y": 71,
+   "w": 215,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 24,
+   "y": 74,
+   "w": 49,
+   "h": 15,
+   "text": "Пароль"
+  },
+  {
+   "name": "txtServiceUrl",
+   "type": "TextBox",
+   "x": 79,
+   "y": 13,
+   "w": 215,
+   "h": 23,
+   "text": "http://localhost:8080/driver/"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 26,
+   "y": 16,
+   "w": 47,
+   "h": 15,
+   "text": "Сервер"
+  },
+  {
+   "name": "txtSerialNumber",
+   "type": "TextBox",
+   "x": 79,
+   "y": 129,
+   "w": 215,
+   "h": 23,
+   "maxLength": 32
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 39,
+   "y": 133,
+   "w": 34,
+   "h": 15,
+   "text": "ЗНМ"
+  },
+  {
+   "name": "txtRNM",
+   "type": "TextBox",
+   "x": 79,
+   "y": 100,
+   "w": 215,
+   "h": 23,
+   "maxLength": 20
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 39,
+   "y": 104,
+   "w": 34,
+   "h": 15,
+   "text": "РНМ"
+  },
+  {
+   "name": "txtLogin",
+   "type": "TextBox",
+   "x": 79,
+   "y": 42,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 32,
+   "y": 45,
+   "w": 41,
+   "h": 15,
+   "text": "Логин"
+  }
+ ]
+}

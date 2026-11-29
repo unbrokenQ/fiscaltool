@@ -1,0 +1,123 @@
+{
+ "name": "ConnectForm",
+ "title": "Соединение к сервису",
+ "width": 391,
+ "height": 215,
+ "accept": "btnConnect",
+ "cancel": null,
+ "events": {
+  "FormClosing": "ConnectForm_FormClosing",
+  "Load": "ConnectForm_Load"
+ },
+ "controls": [
+  {
+   "name": "cmbUrl",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 42,
+   "w": 257,
+   "h": 23,
+   "displayMember": "Value",
+   "valueMember": "Key",
+   "events": {
+    "DropDown": "cmbUrl_DropDown"
+   }
+  },
+  {
+   "name": "optUSB",
+   "type": "RadioButton",
+   "x": 15,
+   "y": 72,
+   "w": 65,
+   "h": 19,
+   "text": "По USB"
+  },
+  {
+   "name": "optNetwork",
+   "type": "RadioButton",
+   "x": 15,
+   "y": 14,
+   "w": 68,
+   "h": 19,
+   "text": "По сети"
+  },
+  {
+   "name": "cmbUsbMode",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 150,
+   "w": 257,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "CLOUD",
+    "SOFTWARE_FISCAL",
+    "SMART_CARD",
+    "BLANK",
+    "ESEP"
+   ]
+  },
+  {
+   "name": "cmbUsbDevice",
+   "type": "ComboBox",
+   "x": 126,
+   "y": 90,
+   "w": 257,
+   "h": 23,
+   "displayMember": "Value",
+   "dropDownStyle": 2,
+   "valueMember": "Key"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 83,
+   "y": 153,
+   "w": 37,
+   "h": 15,
+   "text": "Ядро:"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 47,
+   "y": 94,
+   "w": 73,
+   "h": 15,
+   "text": "Устройство:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 30,
+   "y": 44,
+   "w": 90,
+   "h": 15,
+   "text": "Адрес сервера:"
+  },
+  {
+   "name": "btnRefreshUsb",
+   "type": "Button",
+   "x": 271,
+   "y": 119,
+   "w": 112,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnRefreshUsb_Click"
+   }
+  },
+  {
+   "name": "btnConnect",
+   "type": "Button",
+   "x": 271,
+   "y": 183,
+   "w": 112,
+   "h": 23,
+   "text": "Соединение",
+   "events": {
+    "Click": "btnConnect_Click"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "name": "SlkPaymentControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtAccountId",
+   "type": "TextBox",
+   "x": 86,
+   "y": 8,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 55,
+   "y": 11,
+   "w": 25,
+   "h": 15,
+   "text": "ЛК:"
+  },
+  {
+   "name": "txtBank",
+   "type": "TextBox",
+   "x": 86,
+   "y": 37,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 44,
+   "y": 42,
+   "w": 36,
+   "h": 15,
+   "text": "Банк:"
+  }
+ ]
+}

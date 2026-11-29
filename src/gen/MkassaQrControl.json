@@ -1,0 +1,101 @@
+{
+ "name": "MkassaQrControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtCashier",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 124,
+   "w": 120,
+   "h": 23,
+   "maximum": 2000000000.0
+  },
+  {
+   "name": "txtBranch",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 95,
+   "w": 120,
+   "h": 23,
+   "maximum": 2000000000.0
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 51,
+   "y": 126,
+   "w": 49,
+   "h": 15,
+   "text": "Кассир:"
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 106,
+   "y": 66,
+   "w": 203,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 21,
+   "y": 98,
+   "w": 83,
+   "h": 15,
+   "text": "Номер точки:"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 48,
+   "y": 69,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtApiKey",
+   "type": "TextBox",
+   "x": 106,
+   "y": 8,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 37,
+   "y": 12,
+   "w": 63,
+   "h": 15,
+   "text": "Токен API:"
+  },
+  {
+   "name": "txtLogin",
+   "type": "TextBox",
+   "x": 106,
+   "y": 37,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 56,
+   "y": 40,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  }
+ ]
+}

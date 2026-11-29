@@ -1,0 +1,75 @@
+{
+ "name": "AddIntegrationDialog",
+ "title": "Добавить интеграцию",
+ "width": 326,
+ "height": 98,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {
+  "Load": "Dialog_Load"
+ },
+ "controls": [
+  {
+   "name": "txtName",
+   "type": "TextBox",
+   "x": 70,
+   "y": 41,
+   "w": 245,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 30,
+   "y": 44,
+   "w": 34,
+   "h": 15,
+   "text": "Имя:"
+  },
+  {
+   "name": "cmbIntegrationType",
+   "type": "ComboBox",
+   "x": 70,
+   "y": 11,
+   "w": 244,
+   "h": 23,
+   "dropDownStyle": 2,
+   "events": {
+    "SelectedIndexChanged": "CmbIntegrationTypeSelectedIndexChanged"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 159,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "ОК",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 240,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 34,
+   "y": 14,
+   "w": 30,
+   "h": 15,
+   "text": "Тип:"
+  }
+ ]
+}

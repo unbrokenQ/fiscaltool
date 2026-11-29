@@ -1,0 +1,169 @@
+{
+ "name": "QueueSettingsDialog",
+ "title": "Настройки очередей",
+ "width": 503,
+ "height": 320,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Dialog_Load"
+ },
+ "controls": [
+  {
+   "name": "btnClearBillQueue",
+   "type": "Button",
+   "x": 22,
+   "y": 275,
+   "w": 199,
+   "h": 23,
+   "text": "Очистить очередь чеков",
+   "events": {
+    "Click": "btnClearBillQueue_Click"
+   }
+  },
+  {
+   "name": "grpWindowsDocumentSettings",
+   "type": "GroupBox",
+   "x": 22,
+   "y": 155,
+   "w": 476,
+   "h": 109,
+   "children": [
+    {
+     "name": "cmbFmBillServerUrl",
+     "type": "ComboBox",
+     "x": 105,
+     "y": 72,
+     "w": 346,
+     "h": 23
+    },
+    {
+     "name": "chkFmBillQueueSettings",
+     "type": "CheckBox",
+     "x": 17,
+     "y": 22,
+     "w": 193,
+     "h": 19,
+     "text": "Отдельные настройки для ФМ",
+     "events": {
+      "CheckedChanged": "chkFmBillQueueSettings_CheckedChanged"
+     }
+    },
+    {
+     "name": "label18",
+     "type": "Label",
+     "x": 17,
+     "y": 75,
+     "w": 82,
+     "h": 15,
+     "text": "Сервер чеков"
+    },
+    {
+     "name": "chkFmUploadBills",
+     "type": "CheckBox",
+     "x": 17,
+     "y": 47,
+     "w": 176,
+     "h": 19,
+     "text": "Отправлять чеки на сервер"
+    }
+   ]
+  },
+  {
+   "name": "label17",
+   "type": "Label",
+   "x": 19,
+   "y": 129,
+   "w": 82,
+   "h": 15,
+   "text": "Сервер чеков"
+  },
+  {
+   "name": "cmbGlobalBillServerUrl",
+   "type": "ComboBox",
+   "x": 106,
+   "y": 126,
+   "w": 346,
+   "h": 23
+  },
+  {
+   "name": "chkGlobalUploadBills",
+   "type": "CheckBox",
+   "x": 22,
+   "y": 103,
+   "w": 176,
+   "h": 19,
+   "text": "Отправлять чеки на сервер"
+  },
+  {
+   "name": "chkLogTransportData",
+   "type": "CheckBox",
+   "x": 22,
+   "y": 66,
+   "w": 231,
+   "h": 19,
+   "text": "Логировать документы при отправке"
+  },
+  {
+   "name": "chkLogDocumentData",
+   "type": "CheckBox",
+   "x": 22,
+   "y": 41,
+   "w": 167,
+   "h": 19,
+   "text": "Писать документы в логи"
+  },
+  {
+   "name": "chkUseTotalCounters",
+   "type": "CheckBox",
+   "x": 264,
+   "y": 275,
+   "w": 232,
+   "h": 19,
+   "text": "Использовать общий счётчик итогов",
+   "visible": false
+  },
+  {
+   "name": "btnResetDocumentSettings",
+   "type": "Button",
+   "x": 373,
+   "y": 11,
+   "w": 79,
+   "h": 23,
+   "text": "Обновить",
+   "events": {
+    "Click": "btnResetDocumentSettings_Click"
+   }
+  },
+  {
+   "name": "btnSetDocumentSettings",
+   "type": "Button",
+   "x": 288,
+   "y": 11,
+   "w": 79,
+   "h": 23,
+   "text": "Установить",
+   "events": {
+    "Click": "btnSetDocumentSettings_Click"
+   }
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 10,
+   "y": 15,
+   "w": 27,
+   "h": 15,
+   "text": "ФМ"
+  },
+  {
+   "name": "cmbFmNumber",
+   "type": "ComboBox",
+   "x": 43,
+   "y": 12,
+   "w": 239,
+   "h": 23,
+   "dropDownStyle": 2
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "name": "AndroidPosSoftControl",
+ "title": "",
+ "width": 378,
+ "height": 89,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "label20",
+   "type": "Label",
+   "x": 36,
+   "y": 48,
+   "w": 39,
+   "h": 15,
+   "text": "Пакет"
+  },
+  {
+   "name": "cmbPackage",
+   "type": "ComboBox",
+   "x": 81,
+   "y": 45,
+   "w": 200,
+   "h": 23,
+   "items": [
+    "com.possoft.psapos"
+   ]
+  },
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 28,
+   "y": 19,
+   "w": 47,
+   "h": 15,
+   "text": "Сервис"
+  },
+  {
+   "name": "cmbService",
+   "type": "ComboBox",
+   "x": 81,
+   "y": 16,
+   "w": 200,
+   "h": 23,
+   "items": [
+    "com.possoft.baseapp.ecr.LAUNCH"
+   ]
+  }
+ ]
+}

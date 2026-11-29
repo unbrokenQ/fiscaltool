@@ -1,0 +1,85 @@
+{
+ "name": "AndroidPayMobControl",
+ "title": "",
+ "width": 369,
+ "height": 163,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "chkFullRefunds",
+   "type": "CheckBox",
+   "x": 164,
+   "y": 101,
+   "w": 165,
+   "h": 19,
+   "text": "Только полные возвраты"
+  },
+  {
+   "name": "label20",
+   "type": "Label",
+   "x": 20,
+   "y": 75,
+   "w": 141,
+   "h": 15,
+   "text": "Идентификатор сервера"
+  },
+  {
+   "name": "cmbServerId",
+   "type": "ComboBox",
+   "x": 164,
+   "y": 72,
+   "w": 182,
+   "h": 23,
+   "items": [
+    "(по умолчанию)",
+    "ru.m4bank.cct.cbt",
+    "ru.m4bank.cct.dos",
+    "alga.odengi",
+    "halyk.odengi",
+    "core.obank"
+   ]
+  },
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 66,
+   "y": 47,
+   "w": 94,
+   "h": 15,
+   "text": "Сервис PayMob"
+  },
+  {
+   "name": "cmbService",
+   "type": "ComboBox",
+   "x": 164,
+   "y": 43,
+   "w": 182,
+   "h": 23,
+   "items": [
+    "ru.m4bank.cct",
+    "ru.m4bank.kg",
+    "ru.m4bank.softpos.dos"
+   ]
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 164,
+   "y": 14,
+   "w": 182,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label25",
+   "type": "Label",
+   "x": 64,
+   "y": 17,
+   "w": 96,
+   "h": 15,
+   "text": "Пароль PayMob"
+  }
+ ]
+}

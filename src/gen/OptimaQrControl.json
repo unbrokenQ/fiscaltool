@@ -1,0 +1,47 @@
+{
+ "name": "OptimaQrControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtApiKey",
+   "type": "TextBox",
+   "x": 100,
+   "y": 42,
+   "w": 264,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 32,
+   "y": 45,
+   "w": 61,
+   "h": 15,
+   "text": "API ключ:"
+  },
+  {
+   "name": "txtAccountId",
+   "type": "TextBox",
+   "x": 99,
+   "y": 13,
+   "w": 265,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 16,
+   "w": 72,
+   "h": 15,
+   "text": "ID аккаунта:"
+  }
+ ]
+}

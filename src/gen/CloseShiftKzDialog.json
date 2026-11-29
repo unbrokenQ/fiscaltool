@@ -1,0 +1,81 @@
+{
+ "name": "CloseShiftKzDialog",
+ "title": "Закрытие смены",
+ "width": 294,
+ "height": 119,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {},
+ "controls": [
+  {
+   "name": "txtPin",
+   "type": "TextBox",
+   "x": 68,
+   "y": 39,
+   "w": 215,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 25,
+   "y": 42,
+   "w": 37,
+   "h": 15,
+   "text": "ПИН:"
+  },
+  {
+   "name": "pnlButtons",
+   "type": "Panel",
+   "x": 83,
+   "y": 68,
+   "w": 200,
+   "h": 41,
+   "children": [
+    {
+     "name": "btnCancel",
+     "type": "Button",
+     "x": 120,
+     "y": 10,
+     "w": 75,
+     "h": 23,
+     "text": "Отмена",
+     "events": {
+      "Click": "btnCancel_Click"
+     }
+    },
+    {
+     "name": "btnOk",
+     "type": "Button",
+     "x": 39,
+     "y": 10,
+     "w": 75,
+     "h": 23,
+     "text": "Начать",
+     "events": {
+      "Click": "btnOk_Click"
+     }
+    }
+   ]
+  },
+  {
+   "name": "txtFmNumber",
+   "type": "TextBox",
+   "x": 68,
+   "y": 11,
+   "w": 215,
+   "h": 23,
+   "readOnly": true
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 32,
+   "y": 14,
+   "w": 30,
+   "h": 15,
+   "text": "ФМ:"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "EldikQrControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtApiKey",
+   "type": "TextBox",
+   "x": 98,
+   "y": 15,
+   "w": 264,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 30,
+   "y": 18,
+   "w": 61,
+   "h": 15,
+   "text": "API ключ:"
+  }
+ ]
+}

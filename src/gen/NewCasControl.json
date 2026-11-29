@@ -1,0 +1,48 @@
+{
+ "name": "NewCasControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtPaymentType",
+   "type": "TextBox",
+   "x": 103,
+   "y": 42,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 26,
+   "y": 45,
+   "w": 71,
+   "h": 15,
+   "text": "Тип оплаты"
+  },
+  {
+   "name": "txtUrl",
+   "type": "TextBox",
+   "x": 103,
+   "y": 13,
+   "w": 203,
+   "h": 23,
+   "text": "http://192.168.1.100:4445"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 16,
+   "w": 76,
+   "h": 15,
+   "text": "Адрес кассы"
+  }
+ ]
+}

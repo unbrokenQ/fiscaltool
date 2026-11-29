@@ -1,0 +1,23 @@
+{
+ "name": "ProgressDialog",
+ "title": "ProgressDialog",
+ "width": 107,
+ "height": 31,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Activated": "ProgressDialog_Activated",
+  "FormClosed": "ProgressDialog_FormClosed"
+ },
+ "controls": [
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 12,
+   "y": 9,
+   "w": 86,
+   "h": 15,
+   "text": "Выполнение..."
+  }
+ ]
+}

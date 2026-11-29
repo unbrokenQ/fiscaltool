@@ -1,0 +1,65 @@
+{
+ "name": "MinuQrControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 130,
+   "y": 47,
+   "w": 203,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 15,
+   "y": 81,
+   "w": 111,
+   "h": 15,
+   "text": "Номер терминала:"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 72,
+   "y": 51,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtTerminalNo",
+   "type": "TextBox",
+   "x": 130,
+   "y": 77,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "txtUsername",
+   "type": "TextBox",
+   "x": 130,
+   "y": 18,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 80,
+   "y": 22,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  }
+ ]
+}

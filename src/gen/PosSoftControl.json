@@ -1,0 +1,51 @@
+{
+ "name": "PosSoftControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "PosSoftControl_Load"
+ },
+ "controls": [
+  {
+   "name": "txtPort",
+   "type": "NumericUpDown",
+   "x": 103,
+   "y": 44,
+   "w": 120,
+   "h": 23,
+   "maximum": 65535.0,
+   "minimum": 1.0,
+   "value": 31171.0
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 26,
+   "y": 46,
+   "w": 71,
+   "h": 15,
+   "text": "Порт кассы"
+  },
+  {
+   "name": "txtHost",
+   "type": "TextBox",
+   "x": 103,
+   "y": 13,
+   "w": 203,
+   "h": 23,
+   "text": "192.168.1.100"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 16,
+   "w": 76,
+   "h": 15,
+   "text": "Адрес кассы"
+  }
+ ]
+}

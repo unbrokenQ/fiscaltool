@@ -1,0 +1,50 @@
+# ── Зависимости ───────────────────────────────────────────────
+node_modules/
+
+# ── Сборка фронтенда ──────────────────────────────────────────
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+
+# ── Tauri / Rust ──────────────────────────────────────────────
+src-tauri/target/
+src-tauri/gen/schemas/
+# сертификаты подписи (Authenticode) и ключи обновлений — никогда в репозиторий
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem
+src-tauri/*.key
+src-tauri/*.key.pub
+
+# ── Dev-инструменты проекта ───────────────────────────────────
+.devlog/
+e2e/.out/
+# graphify: храним граф и отчёт, кэш и служебное состояние пересобираются `graphify update .`
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/manifest.json
+graphify-out/graph.html
+
+# ── Окружение и секреты ───────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Логи ──────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# ── ОС и редакторы ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.suo

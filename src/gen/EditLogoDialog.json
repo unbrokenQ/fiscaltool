@@ -1,0 +1,103 @@
+{
+ "name": "EditLogoDialog",
+ "title": "Редактирование логотипа",
+ "width": 422,
+ "height": 360,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "FormClosing": "EditLogoDialog_FormClosing",
+  "Load": "EditLogoDialog_Load"
+ },
+ "controls": [
+  {
+   "name": "pnlControls",
+   "type": "Panel",
+   "x": -1,
+   "y": 264,
+   "w": 504,
+   "h": 96,
+   "children": [
+    {
+     "name": "btnReset",
+     "type": "Button",
+     "x": 13,
+     "y": 7,
+     "w": 87,
+     "h": 23,
+     "text": "Сбросить",
+     "events": {
+      "Click": "btnReset_Click"
+     }
+    },
+    {
+     "name": "btnClear",
+     "type": "Button",
+     "x": 13,
+     "y": 65,
+     "w": 400,
+     "h": 23,
+     "text": "Удалить лого",
+     "events": {
+      "Click": "btnClear_Click"
+     }
+    },
+    {
+     "name": "btnUpload",
+     "type": "Button",
+     "x": 13,
+     "y": 36,
+     "w": 400,
+     "h": 23,
+     "text": "Установить",
+     "events": {
+      "Click": "btnUpload_Click"
+     }
+    },
+    {
+     "name": "btnLoadFile",
+     "type": "Button",
+     "x": 275,
+     "y": 7,
+     "w": 138,
+     "h": 23,
+     "text": "Загрузить из файла",
+     "events": {
+      "Click": "btnLoadFile_Click"
+     }
+    },
+    {
+     "name": "btnLoadDefault",
+     "type": "Button",
+     "x": 104,
+     "y": 7,
+     "w": 165,
+     "h": 23,
+     "text": "Использовать дефолтный",
+     "events": {
+      "Click": "btnLoadDefault_Click"
+     }
+    }
+   ]
+  },
+  {
+   "name": "pnlPreview",
+   "type": "Panel",
+   "x": -4,
+   "y": -1,
+   "w": 430,
+   "h": 266,
+   "children": [
+    {
+     "name": "pctPreview",
+     "type": "PictureBox",
+     "x": 15,
+     "y": 8,
+     "w": 400,
+     "h": 250,
+     "borderStyle": 1
+    }
+   ]
+  }
+ ]
+}

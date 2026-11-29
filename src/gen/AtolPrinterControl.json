@@ -1,0 +1,66 @@
+{
+ "name": "AtolPrinterControl",
+ "title": "",
+ "width": 322,
+ "height": 129,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "chkQrOverlay",
+   "type": "CheckBox",
+   "x": 61,
+   "y": 63,
+   "w": 151,
+   "h": 19,
+   "text": "Обтекание QR текстом"
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 8,
+   "y": 37,
+   "w": 48,
+   "h": 15,
+   "text": "Режим:"
+  },
+  {
+   "name": "cmbMode",
+   "type": "ComboBox",
+   "x": 62,
+   "y": 34,
+   "w": 231,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Текстовый",
+    "Графический"
+   ]
+  },
+  {
+   "name": "btnDeleteHeaders",
+   "type": "Button",
+   "x": 7,
+   "y": 88,
+   "w": 286,
+   "h": 23,
+   "text": "Удалить заголовок чека",
+   "events": {
+    "Click": "btnDeleteHeaders_Click"
+   }
+  },
+  {
+   "name": "btnConfigureAtol",
+   "type": "Button",
+   "x": 7,
+   "y": 5,
+   "w": 286,
+   "h": 23,
+   "text": "Параметры Атол",
+   "events": {
+    "Click": "btnConfigureAtol_Click"
+   }
+  }
+ ]
+}

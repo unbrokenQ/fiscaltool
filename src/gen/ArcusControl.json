@@ -1,0 +1,68 @@
+{
+ "name": "ArcusControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtArcusId",
+   "type": "TextBox",
+   "x": 149,
+   "y": 71,
+   "w": 203,
+   "h": 23,
+   "maxLength": 32
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 82,
+   "y": 74,
+   "w": 61,
+   "h": 15,
+   "text": "ARCUS ID:"
+  },
+  {
+   "name": "txtCurrencyCode",
+   "type": "TextBox",
+   "x": 149,
+   "y": 42,
+   "w": 203,
+   "h": 23,
+   "maxLength": 5,
+   "text": "417"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 92,
+   "y": 45,
+   "w": 51,
+   "h": 15,
+   "text": "Валюта:"
+  },
+  {
+   "name": "txtArcusPath",
+   "type": "TextBox",
+   "x": 149,
+   "y": 13,
+   "w": 203,
+   "h": 23,
+   "text": "C:\\Arcus2"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 16,
+   "w": 122,
+   "h": 15,
+   "text": "Путь к библиотекам:"
+  }
+ ]
+}

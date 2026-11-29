@@ -1,0 +1,81 @@
+{
+ "name": "OptimaQr2Control",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "txtApiKey",
+   "type": "TextBox",
+   "x": 98,
+   "y": 100,
+   "w": 264,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 30,
+   "y": 103,
+   "w": 61,
+   "h": 15,
+   "text": "API ключ:"
+  },
+  {
+   "name": "txtCashCode",
+   "type": "TextBox",
+   "x": 98,
+   "y": 71,
+   "w": 265,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 40,
+   "y": 74,
+   "w": 49,
+   "h": 15,
+   "text": "ID ККМ:"
+  },
+  {
+   "name": "txtSalePointCode",
+   "type": "TextBox",
+   "x": 98,
+   "y": 42,
+   "w": 265,
+   "h": 23
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 35,
+   "y": 45,
+   "w": 56,
+   "h": 15,
+   "text": "ID точки:"
+  },
+  {
+   "name": "txtLegalPartyId",
+   "type": "TextBox",
+   "x": 99,
+   "y": 13,
+   "w": 265,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 23,
+   "y": 16,
+   "w": 68,
+   "h": 15,
+   "text": "ID юрлица:"
+  }
+ ]
+}

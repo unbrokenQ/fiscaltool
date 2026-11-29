@@ -1,0 +1,49 @@
+{
+ "name": "KozenControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "chkIsApp2App",
+   "type": "CheckBox",
+   "x": 103,
+   "y": 67,
+   "w": 152,
+   "h": 19,
+   "text": "Использовать app2app"
+  },
+  {
+   "name": "chkPrintReceipts",
+   "type": "CheckBox",
+   "x": 103,
+   "y": 42,
+   "w": 149,
+   "h": 19,
+   "text": "Печатать чеки оплаты"
+  },
+  {
+   "name": "txtServiceUrl",
+   "type": "TextBox",
+   "x": 103,
+   "y": 13,
+   "w": 203,
+   "h": 23,
+   "text": "http://localhost:8090"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 21,
+   "y": 16,
+   "w": 76,
+   "h": 15,
+   "text": "Адрес кассы"
+  }
+ ]
+}

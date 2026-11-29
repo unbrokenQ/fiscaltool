@@ -1,0 +1,63 @@
+{
+ "name": "ForcedCloseFNKzDialog",
+ "title": "Принудительное закрытие ФН",
+ "width": 279,
+ "height": 102,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtRNM",
+   "type": "TextBox",
+   "x": 59,
+   "y": 12,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 16,
+   "y": 15,
+   "w": 37,
+   "h": 15,
+   "text": "РНМ:"
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 199,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена"
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 118,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Начать"
+  },
+  {
+   "name": "txtServiceCode",
+   "type": "TextBox",
+   "x": 59,
+   "y": 41,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 22,
+   "y": 44,
+   "w": 30,
+   "h": 15,
+   "text": "Код:"
+  }
+ ]
+}

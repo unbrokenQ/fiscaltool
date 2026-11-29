@@ -1,0 +1,151 @@
+{
+ "name": "DemirQrControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "Control_Load"
+ },
+ "controls": [
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 35,
+   "y": 127,
+   "w": 65,
+   "h": 15,
+   "text": "Протокол:"
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 29,
+   "y": 156,
+   "w": 71,
+   "h": 15,
+   "text": "Провайдер:"
+  },
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 22,
+   "y": 185,
+   "w": 78,
+   "h": 15,
+   "text": "URL сервиса:",
+   "visible": false
+  },
+  {
+   "name": "cmbApiVersion",
+   "type": "ComboBox",
+   "x": 106,
+   "y": 124,
+   "w": 73,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "2",
+    "1"
+   ]
+  },
+  {
+   "name": "cmbMerchantProvider",
+   "type": "ComboBox",
+   "x": 106,
+   "y": 153,
+   "w": 250,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "qr.demirbank.kg",
+    "pay.finca.kg"
+   ]
+  },
+  {
+   "name": "cmbUrl",
+   "type": "ComboBox",
+   "x": 106,
+   "y": 182,
+   "w": 250,
+   "h": 23,
+   "dropDownStyle": 2,
+   "visible": false,
+   "items": [
+    "https://idm.ctechnology.kg/",
+    "https://qrpaymentapp.demirbank.kg/",
+    "https://apigatewaytest.demirbank.kg/",
+    "https://apigateway.demirbank.kg/"
+   ]
+  },
+  {
+   "name": "txtMerchantName",
+   "type": "TextBox",
+   "x": 106,
+   "y": 95,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 6,
+   "y": 98,
+   "w": 94,
+   "h": 15,
+   "text": "Merchant name:"
+  },
+  {
+   "name": "txtMerchantId",
+   "type": "TextBox",
+   "x": 106,
+   "y": 66,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 29,
+   "y": 69,
+   "w": 75,
+   "h": 15,
+   "text": "Merchant ID:"
+  },
+  {
+   "name": "txtIBAN",
+   "type": "TextBox",
+   "x": 106,
+   "y": 8,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 67,
+   "y": 11,
+   "w": 37,
+   "h": 15,
+   "text": "IBAN:"
+  },
+  {
+   "name": "txtMCC",
+   "type": "TextBox",
+   "x": 106,
+   "y": 37,
+   "w": 203,
+   "h": 23
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 67,
+   "y": 40,
+   "w": 37,
+   "h": 15,
+   "text": "MCC:"
+  }
+ ]
+}

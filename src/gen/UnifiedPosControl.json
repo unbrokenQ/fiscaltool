@@ -1,0 +1,32 @@
+{
+ "name": "UnifiedPosControl",
+ "title": "",
+ "width": 369,
+ "height": 337,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 39,
+   "y": 28,
+   "w": 47,
+   "h": 15,
+   "text": "Сервис"
+  },
+  {
+   "name": "cmbService",
+   "type": "ComboBox",
+   "x": 92,
+   "y": 25,
+   "w": 220,
+   "h": 23,
+   "items": [
+    "com.pax.psptieto",
+    "com.pax.pspn"
+   ]
+  }
+ ]
+}

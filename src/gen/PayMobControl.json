@@ -1,0 +1,162 @@
+{
+ "name": "PayMobControl",
+ "title": "",
+ "width": 369,
+ "height": 337,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtRequestTimeoutInSeconds",
+   "type": "NumericUpDown",
+   "x": 164,
+   "y": 222,
+   "w": 120,
+   "h": 23,
+   "maximum": 600.0,
+   "minimum": 1.0,
+   "value": 60.0
+  },
+  {
+   "name": "chkWindowsPayMobFullRefunds",
+   "type": "CheckBox",
+   "x": 119,
+   "y": 284,
+   "w": 165,
+   "h": 19,
+   "text": "Только полные возвраты"
+  },
+  {
+   "name": "chkUseWeb",
+   "type": "CheckBox",
+   "x": 20,
+   "y": 160,
+   "w": 144,
+   "h": 19,
+   "text": "Использовать сервер"
+  },
+  {
+   "name": "chkUseUSB",
+   "type": "CheckBox",
+   "x": 17,
+   "y": 101,
+   "w": 192,
+   "h": 19,
+   "text": "Использовать USB устройство"
+  },
+  {
+   "name": "label20",
+   "type": "Label",
+   "x": 17,
+   "y": 75,
+   "w": 141,
+   "h": 15,
+   "text": "Идентификатор сервера"
+  },
+  {
+   "name": "cmbServerId",
+   "type": "ComboBox",
+   "x": 164,
+   "y": 72,
+   "w": 182,
+   "h": 23,
+   "items": [
+    "(по умолчанию)",
+    "ru.m4bank.cct.cbt",
+    "ru.m4bank.cct.dos",
+    "alga.odengi",
+    "halyk.odengi",
+    "core.obank",
+    "core.finca"
+   ]
+  },
+  {
+   "name": "label23",
+   "type": "Label",
+   "x": 60,
+   "y": 128,
+   "w": 70,
+   "h": 15,
+   "text": "Устройство"
+  },
+  {
+   "name": "label21",
+   "type": "Label",
+   "x": 80,
+   "y": 46,
+   "w": 78,
+   "h": 15,
+   "text": "Имя сервиса"
+  },
+  {
+   "name": "cmbUsbDevice",
+   "type": "ComboBox",
+   "x": 136,
+   "y": 125,
+   "w": 210,
+   "h": 23,
+   "displayMember": "Value",
+   "dropDownStyle": 2,
+   "valueMember": "Key"
+  },
+  {
+   "name": "cmbService",
+   "type": "ComboBox",
+   "x": 164,
+   "y": 43,
+   "w": 182,
+   "h": 23,
+   "items": [
+    "ru.m4bank.cct",
+    "ru.m4bank.kg",
+    "ru.m4bank.softpos.dos",
+    "ru.m4bank.softpos.fincabank"
+   ]
+  },
+  {
+   "name": "txtWebAddress",
+   "type": "TextBox",
+   "x": 136,
+   "y": 184,
+   "w": 210,
+   "h": 23
+  },
+  {
+   "name": "label24",
+   "type": "Label",
+   "x": 44,
+   "y": 188,
+   "w": 87,
+   "h": 15,
+   "text": "Адрес сервера"
+  },
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 164,
+   "y": 14,
+   "w": 182,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label25",
+   "type": "Label",
+   "x": 65,
+   "y": 17,
+   "w": 96,
+   "h": 15,
+   "text": "Пароль сервиса"
+  },
+  {
+   "name": "label22",
+   "type": "Label",
+   "x": 30,
+   "y": 226,
+   "w": 131,
+   "h": 15,
+   "text": "Таймаут устройства, с."
+  }
+ ]
+}

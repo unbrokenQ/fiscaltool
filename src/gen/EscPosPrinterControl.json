@@ -1,0 +1,234 @@
+{
+ "name": "EscPosPrinterControl",
+ "title": "",
+ "width": 310,
+ "height": 331,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtPort",
+   "type": "NumericUpDown",
+   "x": 106,
+   "y": 130,
+   "w": 120,
+   "h": 23,
+   "maximum": 65535.0,
+   "minimum": 1.0,
+   "value": 9100.0
+  },
+  {
+   "name": "txtHost",
+   "type": "TextBox",
+   "x": 105,
+   "y": 103,
+   "w": 190,
+   "h": 23,
+   "text": "192.168.1.100"
+  },
+  {
+   "name": "optLocal",
+   "type": "RadioButton",
+   "x": 13,
+   "y": 6,
+   "w": 137,
+   "h": 19,
+   "checked": true,
+   "text": "Локальный принтер",
+   "events": {
+    "CheckedChanged": "optLocal_CheckedChanged"
+   }
+  },
+  {
+   "name": "optNetwork",
+   "type": "RadioButton",
+   "x": 13,
+   "y": 81,
+   "w": 119,
+   "h": 19,
+   "text": "Сетевой принтер",
+   "events": {
+    "CheckedChanged": "optNetwork_CheckedChanged"
+   }
+  },
+  {
+   "name": "label7",
+   "type": "Label",
+   "x": 48,
+   "y": 279,
+   "w": 51,
+   "h": 15,
+   "text": "Отрезка"
+  },
+  {
+   "name": "cmbCutMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 276,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Нет",
+    "Частичная",
+    "Полная"
+   ]
+  },
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 13,
+   "y": 249,
+   "w": 86,
+   "h": 15,
+   "text": "Промотка, лн:"
+  },
+  {
+   "name": "nmbPaperFeed",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 247,
+   "w": 74,
+   "h": 23,
+   "increment": 5.0,
+   "maximum": 50.0,
+   "value": 10.0
+  },
+  {
+   "name": "label6",
+   "type": "Label",
+   "x": 51,
+   "y": 162,
+   "w": 48,
+   "h": 15,
+   "text": "Режим:"
+  },
+  {
+   "name": "label9",
+   "type": "Label",
+   "x": 62,
+   "y": 132,
+   "w": 38,
+   "h": 15,
+   "text": "Порт:"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 37,
+   "y": 63,
+   "w": 62,
+   "h": 15,
+   "text": "Скорость:"
+  },
+  {
+   "name": "cmbMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 159,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Текстовый",
+    "Графический"
+   ]
+  },
+  {
+   "name": "cmbBaudRate",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 58,
+   "w": 190,
+   "h": 23,
+   "items": [
+    "2400",
+    "4800",
+    "9600",
+    "19200",
+    "38400",
+    "57600",
+    "115200",
+    "230400",
+    "460800",
+    "921600 "
+   ]
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 30,
+   "y": 191,
+   "w": 69,
+   "h": 15,
+   "text": "Кодировка:"
+  },
+  {
+   "name": "cmbCharset",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 188,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "win-1251",
+    "cp866"
+   ]
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 1,
+   "y": 219,
+   "w": 98,
+   "h": 15,
+   "text": "Ширина бумаги:"
+  },
+  {
+   "name": "cmbPaperWidth",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 217,
+   "w": 74,
+   "h": 23,
+   "items": [
+    "78мм",
+    "75мм",
+    "72мм",
+    "68мм",
+    "65мм",
+    "58мм",
+    "48мм"
+   ]
+  },
+  {
+   "name": "label8",
+   "type": "Label",
+   "x": 57,
+   "y": 106,
+   "w": 43,
+   "h": 15,
+   "text": "Адрес:"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 30,
+   "y": 32,
+   "w": 69,
+   "h": 15,
+   "text": "Имя порта:"
+  },
+  {
+   "name": "cmbPortName",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 29,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2
+  }
+ ]
+}

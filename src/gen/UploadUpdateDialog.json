@@ -1,0 +1,78 @@
+{
+ "name": "UploadUpdateDialog",
+ "title": "Загрузка обновления",
+ "width": 355,
+ "height": 131,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "FormClosed": "UploadUpdateDialog_FormClosed",
+  "Load": "Dialog_Load",
+  "DragDrop": "UploadUpdateDialog_DragDrop",
+  "DragEnter": "UploadUpdateDialog_DragEnter"
+ },
+ "controls": [
+  {
+   "name": "statusStrip1",
+   "type": "StatusStrip",
+   "x": 0,
+   "y": 109,
+   "w": 355,
+   "h": 22,
+   "text": "Выберите или перетащите файл"
+  },
+  {
+   "name": "progressBar",
+   "type": "ProgressBar",
+   "x": 12,
+   "y": 40,
+   "w": 328,
+   "h": 23
+  },
+  {
+   "name": "btnBrowse",
+   "type": "Button",
+   "x": 314,
+   "y": 11,
+   "w": 26,
+   "h": 23,
+   "text": "...",
+   "events": {
+    "Click": "btnBrowse_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 187,
+   "y": 69,
+   "w": 153,
+   "h": 23,
+   "text": "Загрузить и установить",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 12,
+   "y": 14,
+   "w": 39,
+   "h": 15,
+   "text": "Файл:"
+  },
+  {
+   "name": "txtFile",
+   "type": "TextBox",
+   "x": 57,
+   "y": 11,
+   "w": 258,
+   "h": 23,
+   "maxLength": 100,
+   "events": {
+    "TextChanged": "txtFile_TextChanged"
+   }
+  }
+ ]
+}

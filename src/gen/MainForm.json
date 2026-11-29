@@ -1,0 +1,2058 @@
+{
+ "name": "MainForm",
+ "title": "Конфигуратор фискального сервиса",
+ "width": 964,
+ "height": 575,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "FormClosed": "MainForm_FormClosed",
+  "Load": "MainForm_Load"
+ },
+ "controls": [
+  {
+   "name": "lstTabs",
+   "type": "ListBox",
+   "x": 14,
+   "y": 40,
+   "w": 181,
+   "h": 529,
+   "events": {
+    "SelectedIndexChanged": "lstTabs_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "btnChangeCore",
+   "type": "Button",
+   "x": 868,
+   "y": 10,
+   "w": 90,
+   "h": 23,
+   "text": "Сменить",
+   "events": {
+    "Click": "btnChangeCore_Click"
+   }
+  },
+  {
+   "name": "lblStatus",
+   "type": "Label",
+   "x": 14,
+   "y": 9,
+   "w": 22,
+   "h": 15,
+   "text": "---"
+  },
+  {
+   "name": "tabMain",
+   "type": "TabControl",
+   "x": 197,
+   "y": 35,
+   "w": 761,
+   "h": 534,
+   "events": {
+    "SelectedIndexChanged": "tabMain_SelectedIndexChanged"
+   },
+   "children": [
+    {
+     "name": "tabService",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Сервис",
+     "children": [
+      {
+       "name": "btnGetShiftState",
+       "type": "Button",
+       "x": 6,
+       "y": 210,
+       "w": 295,
+       "h": 23,
+       "text": "Получить состояние смены",
+       "events": {
+        "Click": "btnGetShiftState_Click",
+        "MouseDown": "btnGetShiftState_MouseDown",
+        "MouseLeave": "btnGetShiftState_MouseLeave"
+       }
+      },
+      {
+       "name": "btnCloseShift",
+       "type": "Button",
+       "x": 6,
+       "y": 238,
+       "w": 295,
+       "h": 23,
+       "text": "Закрыть смену",
+       "events": {
+        "Click": "btnCloseShift_Click"
+       }
+      },
+      {
+       "name": "btnRefreshFM",
+       "type": "Button",
+       "x": 234,
+       "y": 35,
+       "w": 67,
+       "h": 23,
+       "font": {
+        "size": 7.0,
+        "bold": false
+       },
+       "text": "Обновить",
+       "events": {
+        "Click": "btnRefreshFM_Click"
+       }
+      },
+      {
+       "name": "label7",
+       "type": "Label",
+       "x": 6,
+       "y": 38,
+       "w": 27,
+       "h": 15,
+       "text": "ФМ"
+      },
+      {
+       "name": "cmbFmNumber",
+       "type": "ComboBox",
+       "x": 39,
+       "y": 35,
+       "w": 189,
+       "h": 23,
+       "dropDownStyle": 2,
+       "events": {
+        "SelectedIndexChanged": "cmbFmNumber_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "btnSetOFDServer",
+       "type": "Button",
+       "x": 204,
+       "y": 182,
+       "w": 97,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetOFDServer_Click"
+       }
+      },
+      {
+       "name": "label4",
+       "type": "Label",
+       "x": 6,
+       "y": 185,
+       "w": 76,
+       "h": 15,
+       "text": "Сервер ОФД"
+      },
+      {
+       "name": "cmbOFDServer",
+       "type": "ComboBox",
+       "x": 88,
+       "y": 182,
+       "w": 110,
+       "h": 23,
+       "dropDownStyle": 2,
+       "items": [
+        "pool.ntp.org",
+        "time.nist.gov",
+        "time.google.com",
+        "time.windows.com"
+       ]
+      },
+      {
+       "name": "btnGetNetworkInfo",
+       "type": "Button",
+       "x": 6,
+       "y": 153,
+       "w": 295,
+       "h": 23,
+       "text": "Получить сетевые настройки",
+       "events": {
+        "Click": "btnGetNetworkInfo_Click"
+       }
+      },
+      {
+       "name": "btnCheckLicense",
+       "type": "Button",
+       "x": 6,
+       "y": 124,
+       "w": 295,
+       "h": 23,
+       "text": "Получить состояние лицензии",
+       "events": {
+        "Click": "btnCheckLicense_Click"
+       }
+      },
+      {
+       "name": "btnReceiveRegistrationStatus",
+       "type": "Button",
+       "x": 6,
+       "y": 95,
+       "w": 295,
+       "h": 23,
+       "text": "Получить состояние регистрации",
+       "events": {
+        "Click": "btnReceiveRegistrationStatus_Click"
+       }
+      },
+      {
+       "name": "txtStatus",
+       "type": "TextBox",
+       "x": 307,
+       "y": 6,
+       "w": 440,
+       "h": 501,
+       "multiline": true,
+       "readOnly": true,
+       "scrollBars": 2
+      },
+      {
+       "name": "btnGetServiceInfo",
+       "type": "Button",
+       "x": 6,
+       "y": 66,
+       "w": 295,
+       "h": 23,
+       "text": "Получить состояние сервиса",
+       "events": {
+        "Click": "btnGetServiceInfo_Click",
+        "MouseDown": "btnGetServiceInfo_MouseDown",
+        "MouseLeave": "btnGetServiceInfo_MouseLeave"
+       }
+      },
+      {
+       "name": "btnRestartService",
+       "type": "Button",
+       "x": 6,
+       "y": 6,
+       "w": 295,
+       "h": 23,
+       "text": "Перезагрузить сервис",
+       "events": {
+        "Click": "btnRestartService_Click"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabRegistrations",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Регистрации",
+     "children": [
+      {
+       "name": "btnUpdateRestData",
+       "type": "Button",
+       "x": 315,
+       "y": 270,
+       "w": 173,
+       "h": 23,
+       "enabled": false,
+       "text": "Обновление данных",
+       "events": {
+        "Click": "btnUpdateRestData_Click"
+       }
+      },
+      {
+       "name": "btnRefreshRegistrations",
+       "type": "Button",
+       "x": 6,
+       "y": 270,
+       "w": 88,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnRefreshRegistrations_Click"
+       }
+      },
+      {
+       "name": "btnReregister",
+       "type": "Button",
+       "x": 192,
+       "y": 270,
+       "w": 117,
+       "h": 23,
+       "enabled": false,
+       "text": "Перерегистрация",
+       "events": {
+        "Click": "btnReregister_Click"
+       }
+      },
+      {
+       "name": "btnCloseFN",
+       "type": "Button",
+       "x": 494,
+       "y": 270,
+       "w": 111,
+       "h": 23,
+       "enabled": false,
+       "text": "Закрытие ФН",
+       "events": {
+        "Click": "btnCloseFN_Click"
+       }
+      },
+      {
+       "name": "btnRegisterViaCode",
+       "type": "Button",
+       "x": 99,
+       "y": 299,
+       "w": 210,
+       "h": 23,
+       "text": "Регистрация по коду",
+       "events": {
+        "Click": "btnRegisterViaCode_Click"
+       }
+      },
+      {
+       "name": "btnRegister",
+       "type": "Button",
+       "x": 99,
+       "y": 270,
+       "w": 88,
+       "h": 23,
+       "text": "Регистрация",
+       "events": {
+        "Click": "btnRegister_Click"
+       }
+      },
+      {
+       "name": "grdRegistrations",
+       "type": "DataGridView",
+       "x": 6,
+       "y": 11,
+       "w": 741,
+       "h": 253,
+       "readOnly": true,
+       "selectionMode": 1,
+       "columns": [
+        {
+         "name": "registrationNumber",
+         "header": "РНМ"
+        },
+        {
+         "name": "fmNumber",
+         "header": "ФМ"
+        },
+        {
+         "name": "companyName",
+         "header": "Компания"
+        },
+        {
+         "name": "place",
+         "header": "Место"
+        },
+        {
+         "name": "address",
+         "header": "Адрес"
+        }
+       ],
+       "events": {
+        "RowStateChanged": "grdRegistrations_RowStateChanged"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabPrinterSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Принтер",
+     "children": [
+      {
+       "name": "txtReceiptCopies",
+       "type": "NumericUpDown",
+       "x": 99,
+       "y": 282,
+       "w": 120,
+       "h": 23,
+       "maximum": 10.0
+      },
+      {
+       "name": "label25",
+       "type": "Label",
+       "x": 23,
+       "y": 286,
+       "w": 70,
+       "h": 15,
+       "text": "Копии чека"
+      },
+      {
+       "name": "chkUsePrintBuffer",
+       "type": "CheckBox",
+       "x": 13,
+       "y": 257,
+       "w": 182,
+       "h": 19,
+       "text": "Использовать буфер печати"
+      },
+      {
+       "name": "chkPrinterUseCashDrawer",
+       "type": "CheckBox",
+       "x": 13,
+       "y": 232,
+       "w": 196,
+       "h": 19,
+       "text": "Использовать денежный ящик"
+      },
+      {
+       "name": "chkWindowsPrintToBitmap",
+       "type": "CheckBox",
+       "x": 12,
+       "y": 178,
+       "w": 217,
+       "h": 19,
+       "text": "Вывод чека на экран при ошибках"
+      },
+      {
+       "name": "chkUsePrintQueue",
+       "type": "CheckBox",
+       "x": 12,
+       "y": 125,
+       "w": 192,
+       "h": 19,
+       "text": "Использовать очередь печати"
+      },
+      {
+       "name": "btnPrinterFont",
+       "type": "Button",
+       "x": 175,
+       "y": 98,
+       "w": 29,
+       "h": 23,
+       "font": {
+        "size": 9.0,
+        "bold": true
+       },
+       "text": "F",
+       "events": {
+        "Click": "btnPrinterFont_Click"
+       }
+      },
+      {
+       "name": "btnClearPrintQueue",
+       "type": "Button",
+       "x": 165,
+       "y": 149,
+       "w": 139,
+       "h": 23,
+       "text": "Очистить очередь",
+       "events": {
+        "Click": "btnClearPrintQueue_Click"
+       }
+      },
+      {
+       "name": "btnRestartPrintQueue",
+       "type": "Button",
+       "x": 10,
+       "y": 148,
+       "w": 149,
+       "h": 23,
+       "text": "Перезапуск очереди",
+       "events": {
+        "Click": "btnRestartPrintQueue_Click"
+       }
+      },
+      {
+       "name": "btnPrinterTemplates",
+       "type": "Button",
+       "x": 207,
+       "y": 98,
+       "w": 94,
+       "h": 23,
+       "text": "Шаблоны",
+       "events": {
+        "Click": "btnPrinterTemplates_Click"
+       }
+      },
+      {
+       "name": "btnEditLogo",
+       "type": "Button",
+       "x": 10,
+       "y": 98,
+       "w": 164,
+       "h": 23,
+       "text": "Редактировать логотип",
+       "events": {
+        "Click": "btnEditLogo_Click"
+       }
+      },
+      {
+       "name": "label8",
+       "type": "Label",
+       "x": 6,
+       "y": 39,
+       "w": 27,
+       "h": 15,
+       "text": "ФМ"
+      },
+      {
+       "name": "cmbPrinterFmNumber",
+       "type": "ComboBox",
+       "x": 39,
+       "y": 36,
+       "w": 262,
+       "h": 23,
+       "dropDownStyle": 2,
+       "events": {
+        "SelectedIndexChanged": "cmbPrinterFmNumber_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "pnlPrinterSettings",
+       "type": "Panel",
+       "x": 307,
+       "y": 7,
+       "w": 440,
+       "h": 500
+      },
+      {
+       "name": "btnResetPrinter",
+       "type": "Button",
+       "x": 215,
+       "y": 7,
+       "w": 86,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetPrinter_Click"
+       }
+      },
+      {
+       "name": "btnSetPrinter",
+       "type": "Button",
+       "x": 130,
+       "y": 7,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetPrinter_Click"
+       }
+      },
+      {
+       "name": "label30",
+       "type": "Label",
+       "x": 13,
+       "y": 206,
+       "w": 80,
+       "h": 15,
+       "text": "Шаблон чека"
+      },
+      {
+       "name": "label1",
+       "type": "Label",
+       "x": 10,
+       "y": 70,
+       "w": 55,
+       "h": 15,
+       "text": "Принтер"
+      },
+      {
+       "name": "cmbBillTemplate",
+       "type": "ComboBox",
+       "x": 99,
+       "y": 203,
+       "w": 205,
+       "h": 23,
+       "items": [
+        "(По умолчанию)",
+        "default_kg",
+        "default_kg_esep",
+        "default_kg_kulikov",
+        "oneposition",
+        "smarket"
+       ],
+       "events": {
+        "SelectedIndexChanged": "cmbPrinterClass_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "cmbPrinterClass",
+       "type": "ComboBox",
+       "x": 72,
+       "y": 67,
+       "w": 229,
+       "h": 23,
+       "dropDownStyle": 2,
+       "events": {
+        "SelectedIndexChanged": "cmbPrinterClass_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "btnTestPrint",
+       "type": "Button",
+       "x": 6,
+       "y": 7,
+       "w": 118,
+       "h": 23,
+       "text": "Тестовая печать",
+       "events": {
+        "Click": "btnTestPrint_Click"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabSmartCard",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Смарт-карта",
+     "children": [
+      {
+       "name": "label20",
+       "type": "Label",
+       "x": 9,
+       "y": 105,
+       "w": 135,
+       "h": 15,
+       "text": "Внешние смарт-карты:"
+      },
+      {
+       "name": "txtExternalSmartCardReaders",
+       "type": "TextBox",
+       "x": 9,
+       "y": 123,
+       "w": 285,
+       "h": 226,
+       "multiline": true,
+       "scrollBars": 3
+      },
+      {
+       "name": "label9",
+       "type": "Label",
+       "x": 8,
+       "y": 39,
+       "w": 27,
+       "h": 15,
+       "text": "ФМ"
+      },
+      {
+       "name": "cmbSmartCardFmNumber",
+       "type": "ComboBox",
+       "x": 39,
+       "y": 36,
+       "w": 262,
+       "h": 23,
+       "dropDownStyle": 2,
+       "events": {
+        "SelectedIndexChanged": "cmbSmartCardFmNumber_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "btnGetExternalSmartCards",
+       "type": "Button",
+       "x": 94,
+       "y": 355,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnGetExternalSmartCards_Click"
+       }
+      },
+      {
+       "name": "btnSaveExternalSmartCards",
+       "type": "Button",
+       "x": 9,
+       "y": 355,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSaveExternalSmartCards_Click"
+       }
+      },
+      {
+       "name": "btnResetSmartCard",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetSmartCard_Click"
+       }
+      },
+      {
+       "name": "btnSetSmartCard",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetSmartCard_Click"
+       }
+      },
+      {
+       "name": "label2",
+       "type": "Label",
+       "x": 3,
+       "y": 68,
+       "w": 67,
+       "h": 15,
+       "text": "Ридер карт"
+      },
+      {
+       "name": "cmbSmartCardReader",
+       "type": "ComboBox",
+       "x": 72,
+       "y": 65,
+       "w": 229,
+       "h": 23,
+       "dropDownStyle": 2
+      }
+     ]
+    },
+    {
+     "name": "tabReports",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Отчёты",
+     "children": [
+      {
+       "name": "grpDateReports",
+       "type": "GroupBox",
+       "x": 6,
+       "y": 134,
+       "w": 315,
+       "h": 115,
+       "text": "Отчёты по датам",
+       "children": [
+        {
+         "name": "label29",
+         "type": "Label",
+         "x": 10,
+         "y": 48,
+         "w": 52,
+         "h": 15,
+         "text": "Дата по:"
+        },
+        {
+         "name": "label28",
+         "type": "Label",
+         "x": 18,
+         "y": 19,
+         "w": 44,
+         "h": 15,
+         "text": "Дата с:"
+        },
+        {
+         "name": "dtReportsTo",
+         "type": "DateTimePicker",
+         "x": 68,
+         "y": 46,
+         "w": 237,
+         "h": 23
+        },
+        {
+         "name": "dtReportsFrom",
+         "type": "DateTimePicker",
+         "x": 68,
+         "y": 17,
+         "w": 237,
+         "h": 23
+        },
+        {
+         "name": "btnPrintShiftTotalsReport",
+         "type": "Button",
+         "x": 10,
+         "y": 79,
+         "w": 295,
+         "h": 23,
+         "text": "Печать итогового отчёта по сменам",
+         "events": {
+          "Click": "btnPrintShiftTotalsReport_Click"
+         }
+        }
+       ]
+      },
+      {
+       "name": "btnPrintTotalsReport",
+       "type": "Button",
+       "x": 6,
+       "y": 98,
+       "w": 295,
+       "h": 23,
+       "text": "Печать промежуточного итогового отчёта ",
+       "events": {
+        "Click": "btnPrintTotalsReport_Click"
+       }
+      },
+      {
+       "name": "btnPrintLastDocument",
+       "type": "Button",
+       "x": 6,
+       "y": 36,
+       "w": 295,
+       "h": 23,
+       "text": "Печать последнего документа",
+       "events": {
+        "Click": "btnPrintLastDocument_Click"
+       }
+      },
+      {
+       "name": "btnPrintLastZReport",
+       "type": "Button",
+       "x": 6,
+       "y": 67,
+       "w": 295,
+       "h": 23,
+       "text": "Печать последнего Z-отчёта ",
+       "events": {
+        "Click": "btnPrintLastZReport_Click"
+       }
+      },
+      {
+       "name": "btnPrintXReport",
+       "type": "Button",
+       "x": 6,
+       "y": 6,
+       "w": 295,
+       "h": 23,
+       "text": "Печать X-отчёта ",
+       "events": {
+        "Click": "btnPrintXReport_Click"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabSectionCounters",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Счётчики",
+     "children": [
+      {
+       "name": "label10",
+       "type": "Label",
+       "x": 8,
+       "y": 12,
+       "w": 27,
+       "h": 15,
+       "text": "ФМ"
+      },
+      {
+       "name": "cmbSectionCountersFmNumber",
+       "type": "ComboBox",
+       "x": 39,
+       "y": 9,
+       "w": 262,
+       "h": 23,
+       "dropDownStyle": 2,
+       "events": {
+        "SelectedIndexChanged": "cmbSectionCountersFmNumber_SelectedIndexChanged"
+       }
+      },
+      {
+       "name": "btnRefreshSectionCounters",
+       "type": "Button",
+       "x": 8,
+       "y": 299,
+       "w": 88,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnRefreshSectionCounters_Click"
+       }
+      },
+      {
+       "name": "btnEditSectionCounter",
+       "type": "Button",
+       "x": 194,
+       "y": 299,
+       "w": 117,
+       "h": 23,
+       "enabled": false,
+       "text": "Изменить",
+       "events": {
+        "Click": "btnEditSectionCounter_Click"
+       }
+      },
+      {
+       "name": "btnDeleteSectionCounter",
+       "type": "Button",
+       "x": 317,
+       "y": 299,
+       "w": 111,
+       "h": 23,
+       "enabled": false,
+       "text": "Удалить",
+       "events": {
+        "Click": "btnDeleteSectionCounter_Click"
+       }
+      },
+      {
+       "name": "btnAddSectionCounter",
+       "type": "Button",
+       "x": 101,
+       "y": 299,
+       "w": 88,
+       "h": 23,
+       "text": "Добавить",
+       "events": {
+        "Click": "btnAddSectionCounter_Click"
+       }
+      },
+      {
+       "name": "grdSectionCounters",
+       "type": "DataGridView",
+       "x": 6,
+       "y": 40,
+       "w": 741,
+       "h": 253,
+       "readOnly": true,
+       "selectionMode": 1,
+       "columns": [
+        {
+         "name": "dataGridViewTextBoxColumn1",
+         "header": "Идентификатор"
+        },
+        {
+         "name": "dataGridViewTextBoxColumn2",
+         "header": "Имя"
+        },
+        {
+         "name": "dataGridViewTextBoxColumn3",
+         "header": "Тип оплаты"
+        }
+       ],
+       "events": {
+        "RowStateChanged": "grdSectionCounters_RowStateChanged"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabWindowsCoreSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки ядра",
+     "children": [
+      {
+       "name": "nmbWindowsSslPort",
+       "type": "NumericUpDown",
+       "x": 114,
+       "y": 151,
+       "w": 96,
+       "h": 23,
+       "maximum": 65535.0,
+       "minimum": 1.0,
+       "value": 443.0
+      },
+      {
+       "name": "btnSynchronizeNTP",
+       "type": "Button",
+       "x": 10,
+       "y": 88,
+       "w": 291,
+       "h": 23,
+       "text": "Синхронизировать время",
+       "events": {
+        "Click": "btnSynchronizeNTP_Click"
+       }
+      },
+      {
+       "name": "btnResetWindowsCoreSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetWindowsCoreSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetWindowsCoreSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetWindowsCoreSettings_Click"
+       }
+      },
+      {
+       "name": "label21",
+       "type": "Label",
+       "x": 54,
+       "y": 155,
+       "w": 54,
+       "h": 15,
+       "text": "SSL порт"
+      },
+      {
+       "name": "label3",
+       "type": "Label",
+       "x": 10,
+       "y": 62,
+       "w": 98,
+       "h": 15,
+       "text": "Сервер времени"
+      },
+      {
+       "name": "cmbTimeServer",
+       "type": "ComboBox",
+       "x": 109,
+       "y": 59,
+       "w": 192,
+       "h": 23,
+       "items": [
+        "pool.ntp.org",
+        "time.nist.gov",
+        "time.google.com",
+        "time.windows.com"
+       ]
+      },
+      {
+       "name": "chkWindowsForceFmNumbers",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 189,
+       "w": 317,
+       "h": 19,
+       "text": "Обязательное указание номера ФМ/РНМ в запросах"
+      },
+      {
+       "name": "chkWindowsUseSsl",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 126,
+       "w": 153,
+       "h": 19,
+       "text": "Использовать SSL порт"
+      },
+      {
+       "name": "chkInternetTime",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 34,
+       "w": 251,
+       "h": 19,
+       "text": "Синхронизация времени через интернет"
+      }
+     ]
+    },
+    {
+     "name": "tabWindowsModuleSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки модуля",
+     "children": [
+      {
+       "name": "pnlWindowsAutoSelectTaxMode",
+       "type": "Panel",
+       "x": 17,
+       "y": 192,
+       "w": 446,
+       "h": 58,
+       "children": [
+        {
+         "name": "label31",
+         "type": "Label",
+         "x": 3,
+         "y": 28,
+         "w": 186,
+         "h": 15,
+         "text": "Признак расчёта по умолчанию"
+        },
+        {
+         "name": "cmbWindowsDefaultCalcType",
+         "type": "ComboBox",
+         "x": 192,
+         "y": 24,
+         "w": 185,
+         "h": 23,
+         "displayMember": "Value",
+         "dropDownStyle": 2,
+         "valueMember": "Key"
+        },
+        {
+         "name": "chkWindowsAutoSelectTaxMode",
+         "type": "CheckBox",
+         "x": 3,
+         "y": 3,
+         "w": 312,
+         "h": 19,
+         "text": "Выбор налоговых параметров по признаку расчёта"
+        }
+       ]
+      },
+      {
+       "name": "label24",
+       "type": "Label",
+       "x": 36,
+       "y": 113,
+       "w": 99,
+       "h": 15,
+       "text": "Время закрытия:"
+      },
+      {
+       "name": "dtWindowsAutoCloseTime",
+       "type": "DateTimePicker",
+       "x": 137,
+       "y": 109,
+       "w": 66,
+       "h": 23,
+       "customFormat": "HH:mm",
+       "format": 8,
+       "showUpDown": true
+      },
+      {
+       "name": "btnIntegrationsConfig",
+       "type": "Button",
+       "x": 17,
+       "y": 163,
+       "w": 291,
+       "h": 23,
+       "text": "Настройка интеграций",
+       "events": {
+        "Click": "btnIntegrationsConfig_Click"
+       }
+      },
+      {
+       "name": "btnResetWindowsModuleSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetWindowsModuleSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetWindowsModuleSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetWindowsModuleSettings_Click"
+       }
+      },
+      {
+       "name": "chkEsepDisableRestart",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 256,
+       "w": 194,
+       "h": 19,
+       "text": "Не перезапускать сервис ФПО"
+      },
+      {
+       "name": "chkWindowsDisallowZeroReceipts",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 138,
+       "w": 149,
+       "h": 19,
+       "text": "Запрет нулевых чеков"
+      },
+      {
+       "name": "chkWindowsAutoClose",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 84,
+       "w": 143,
+       "h": 19,
+       "text": "Автозакрытие смены"
+      },
+      {
+       "name": "chkWindowsUseTotalsInZX",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 59,
+       "w": 283,
+       "h": 19,
+       "text": "Выводить необнуляемые суммы в Z/X отчётах"
+      },
+      {
+       "name": "chkWindowsAutoWithdrawal",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 34,
+       "w": 235,
+       "h": 19,
+       "text": "Автоинкассация при закрытии смены"
+      }
+     ]
+    },
+    {
+     "name": "tabAndroidModuleSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки модуля",
+     "children": [
+      {
+       "name": "label32",
+       "type": "Label",
+       "x": 36,
+       "y": 140,
+       "w": 99,
+       "h": 15,
+       "text": "Время закрытия:"
+      },
+      {
+       "name": "dtAndroidAutoCloseTime",
+       "type": "DateTimePicker",
+       "x": 137,
+       "y": 136,
+       "w": 66,
+       "h": 23,
+       "customFormat": "HH:mm",
+       "format": 8,
+       "showUpDown": true
+      },
+      {
+       "name": "chkAndroidAutoClose",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 111,
+       "w": 143,
+       "h": 19,
+       "text": "Автозакрытие смены"
+      },
+      {
+       "name": "btnAndroidIntegrationsConfig",
+       "type": "Button",
+       "x": 17,
+       "y": 168,
+       "w": 291,
+       "h": 23,
+       "text": "Настройка интеграций",
+       "events": {
+        "Click": "btnAndroidIntegrationsConfig_Click"
+       }
+      },
+      {
+       "name": "label23",
+       "type": "Label",
+       "x": 17,
+       "y": 88,
+       "w": 161,
+       "h": 15,
+       "text": "Срок хранения архива (дн.):"
+      },
+      {
+       "name": "nmbAndroidArchiveDocumentsDays",
+       "type": "NumericUpDown",
+       "x": 184,
+       "y": 84,
+       "w": 68,
+       "h": 23,
+       "maximum": 90.0,
+       "minimum": 1.0,
+       "value": 30.0
+      },
+      {
+       "name": "btnResetAndroidModuleSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetAndroidModuleSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetAndroidModuleSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetAndroidModuleSettings_Click"
+       }
+      },
+      {
+       "name": "chkAndroidUseTotalsInZX",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 59,
+       "w": 283,
+       "h": 19,
+       "text": "Выводить необнуляемые суммы в Z/X отчётах"
+      },
+      {
+       "name": "chkAndroidAutoWithdrawal",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 34,
+       "w": 235,
+       "h": 19,
+       "text": "Автоинкассация при закрытии смены"
+      }
+     ]
+    },
+    {
+     "name": "tabPaymentSystems",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Платёжные системы",
+     "children": [
+      {
+       "name": "pnlPaymentSystem",
+       "type": "Panel",
+       "x": 231,
+       "y": 36,
+       "w": 515,
+       "h": 454,
+       "borderStyle": 1,
+       "children": [
+        {
+         "name": "chkSendToServer",
+         "type": "CheckBox",
+         "x": 264,
+         "y": 132,
+         "w": 135,
+         "h": 19,
+         "text": "Отправка на сервер"
+        },
+        {
+         "name": "chkUseIconInQr",
+         "type": "CheckBox",
+         "x": 163,
+         "y": 132,
+         "w": 95,
+         "h": 19,
+         "text": "Иконка в QR"
+        },
+        {
+         "name": "txtPaymentTimeoutInSeconds",
+         "type": "NumericUpDown",
+         "x": 132,
+         "y": 70,
+         "w": 120,
+         "h": 23,
+         "maximum": 600.0,
+         "value": 120.0
+        },
+        {
+         "name": "label27",
+         "type": "Label",
+         "x": 15,
+         "y": 73,
+         "w": 111,
+         "h": 15,
+         "text": "Таймаут оплаты, с."
+        },
+        {
+         "name": "btnClearPaymentSystemTransactions",
+         "type": "Button",
+         "x": 377,
+         "y": 3,
+         "w": 133,
+         "h": 23,
+         "text": "Очистить очередь транзакций",
+         "events": {
+          "Click": "btnClearPaymentSystemTransactions_Click"
+         }
+        },
+        {
+         "name": "pnlPaymentControl",
+         "type": "Panel",
+         "x": 0,
+         "y": 157,
+         "w": 515,
+         "h": 296
+        },
+        {
+         "name": "chkPaymentRefundsDisabled",
+         "type": "CheckBox",
+         "x": 15,
+         "y": 132,
+         "w": 142,
+         "h": 19,
+         "text": "Отключить возвраты"
+        },
+        {
+         "name": "chkPaymentSystemEnabled",
+         "type": "CheckBox",
+         "x": 15,
+         "y": 15,
+         "w": 83,
+         "h": 19,
+         "text": "Включено"
+        },
+        {
+         "name": "txtPaymentSystemTitle",
+         "type": "TextBox",
+         "x": 132,
+         "y": 99,
+         "w": 236,
+         "h": 23
+        },
+        {
+         "name": "label22",
+         "type": "Label",
+         "x": 36,
+         "y": 103,
+         "w": 90,
+         "h": 15,
+         "text": "Наименование"
+        },
+        {
+         "name": "txtPaymentNames",
+         "type": "TextBox",
+         "x": 132,
+         "y": 41,
+         "w": 236,
+         "h": 23
+        },
+        {
+         "name": "label26",
+         "type": "Label",
+         "x": 55,
+         "y": 44,
+         "w": 71,
+         "h": 15,
+         "text": "Типы оплат"
+        }
+       ]
+      },
+      {
+       "name": "btnLoadPaymentSystems",
+       "type": "Button",
+       "x": 667,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnLoadPaymentSystems_Click"
+       }
+      },
+      {
+       "name": "btnSetPaymentSystems",
+       "type": "Button",
+       "x": 582,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetPaymentSystems_Click"
+       }
+      },
+      {
+       "name": "btnExportPaymentSystems",
+       "type": "Button",
+       "x": 168,
+       "y": 6,
+       "w": 75,
+       "h": 23,
+       "text": "Экспорт",
+       "events": {
+        "Click": "btnExportPaymentSystems_Click"
+       }
+      },
+      {
+       "name": "btnDeletePaymentSystem",
+       "type": "Button",
+       "x": 87,
+       "y": 6,
+       "w": 75,
+       "h": 23,
+       "text": "Удалить",
+       "events": {
+        "Click": "btnDeletePaymentSystem_Click"
+       }
+      },
+      {
+       "name": "btnAddPaymentSystem",
+       "type": "Button",
+       "x": 6,
+       "y": 6,
+       "w": 75,
+       "h": 23,
+       "text": "Добавить",
+       "events": {
+        "Click": "btnAddPaymentSystem_Click"
+       }
+      },
+      {
+       "name": "lstPaymentSystems",
+       "type": "ListBox",
+       "x": 6,
+       "y": 36,
+       "w": 219,
+       "h": 454,
+       "displayMember": "DisplayId",
+       "valueMember": "Id",
+       "events": {
+        "SelectedIndexChanged": "lstPaymentSystems_SelectedIndexChanged"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabAndroidCoreSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки ядра",
+     "children": [
+      {
+       "name": "label19",
+       "type": "Label",
+       "x": 20,
+       "y": 121,
+       "w": 141,
+       "h": 15,
+       "text": "Идентификатор сервера"
+      },
+      {
+       "name": "cmbPayMobServerId",
+       "type": "ComboBox",
+       "x": 164,
+       "y": 118,
+       "w": 182,
+       "h": 23,
+       "items": [
+        "(по умолчанию)",
+        "ru.m4bank.cct.cbt",
+        "ru.m4bank.cct.dos"
+       ]
+      },
+      {
+       "name": "label12",
+       "type": "Label",
+       "x": 66,
+       "y": 93,
+       "w": 94,
+       "h": 15,
+       "text": "Сервис PayMob"
+      },
+      {
+       "name": "cmbPayMobService",
+       "type": "ComboBox",
+       "x": 164,
+       "y": 89,
+       "w": 182,
+       "h": 23,
+       "items": [
+        "ru.m4bank.cct",
+        "ru.m4bank.kg",
+        "ru.m4bank.softpos.dos"
+       ]
+      },
+      {
+       "name": "txtPayMobPassword",
+       "type": "TextBox",
+       "x": 164,
+       "y": 60,
+       "w": 182,
+       "h": 23,
+       "passwordChar": "*"
+      },
+      {
+       "name": "label11",
+       "type": "Label",
+       "x": 65,
+       "y": 63,
+       "w": 96,
+       "h": 15,
+       "text": "Пароль PayMob"
+      },
+      {
+       "name": "btnResetAndroidCoreSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetAndroidCoreSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetAndroidCoreSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetAndroidCoreSettings_Click"
+       }
+      },
+      {
+       "name": "chkPayMobFullRefunds",
+       "type": "CheckBox",
+       "x": 164,
+       "y": 147,
+       "w": 165,
+       "h": 19,
+       "text": "Только полные возвраты"
+      },
+      {
+       "name": "chkEnablePayMob",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 37,
+       "w": 203,
+       "h": 19,
+       "text": "Включить оплату через PayMob"
+      }
+     ]
+    },
+    {
+     "name": "tabUsers",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Пользователи",
+     "children": [
+      {
+       "name": "btnDeleteUser",
+       "type": "Button",
+       "x": 347,
+       "y": 265,
+       "w": 111,
+       "h": 23,
+       "enabled": false,
+       "text": "Удалить",
+       "events": {
+        "Click": "btnDeleteUser_Click"
+       }
+      },
+      {
+       "name": "btnRefreshUsers",
+       "type": "Button",
+       "x": 6,
+       "y": 265,
+       "w": 88,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnRefreshUsers_Click"
+       }
+      },
+      {
+       "name": "btnEditUser",
+       "type": "Button",
+       "x": 224,
+       "y": 265,
+       "w": 117,
+       "h": 23,
+       "enabled": false,
+       "text": "Изменить",
+       "events": {
+        "Click": "btnEditUser_Click"
+       }
+      },
+      {
+       "name": "btnAddUser",
+       "type": "Button",
+       "x": 100,
+       "y": 265,
+       "w": 117,
+       "h": 23,
+       "text": "Добавить",
+       "events": {
+        "Click": "btnAddUser_Click"
+       }
+      },
+      {
+       "name": "grdUsers",
+       "type": "DataGridView",
+       "x": 6,
+       "y": 6,
+       "w": 741,
+       "h": 253,
+       "readOnly": true,
+       "selectionMode": 1,
+       "columns": [
+        {
+         "name": "dataGridViewTextBoxColumn4",
+         "header": "ID"
+        },
+        {
+         "name": "dataGridViewTextBoxColumn5",
+         "header": "Имя"
+        },
+        {
+         "name": "dataGridViewTextBoxColumn6",
+         "header": "Тип"
+        }
+       ],
+       "events": {
+        "RowStateChanged": "grdUsers_RowStateChanged"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tabWindowsServiceSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки сервиса",
+     "children": [
+      {
+       "name": "btnCreateBackup",
+       "type": "Button",
+       "x": 17,
+       "y": 113,
+       "w": 284,
+       "h": 23,
+       "text": "Создать бэкап",
+       "events": {
+        "Click": "btnCreateBackup_Click"
+       }
+      },
+      {
+       "name": "chkDisableRequestQueue",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 142,
+       "w": 191,
+       "h": 19,
+       "text": "Отключить очереди запросов"
+      },
+      {
+       "name": "chkEnableEsepCore",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 192,
+       "w": 165,
+       "h": 19,
+       "text": "Использовать ядро ЭСЕП",
+       "events": {
+        "CheckStateChanged": "chkBlankEsepCore_CheckStateChanged"
+       }
+      },
+      {
+       "name": "chkEnableBlankCore",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 167,
+       "w": 170,
+       "h": 19,
+       "text": "Использовать бланк-ядро",
+       "events": {
+        "CheckStateChanged": "chkBlankEsepCore_CheckStateChanged"
+       }
+      },
+      {
+       "name": "chkUseBackups",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 88,
+       "w": 161,
+       "h": 19,
+       "text": "Автоматические бэкапы"
+      },
+      {
+       "name": "btnCheckWindowsForUpdates",
+       "type": "Button",
+       "x": 17,
+       "y": 58,
+       "w": 284,
+       "h": 23,
+       "text": "Проверить обновления сервиса",
+       "events": {
+        "Click": "btnCheckWindowsForUpdates_Click"
+       }
+      },
+      {
+       "name": "btnResetWindowsServiceSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetWindowsServiceSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetWindowsServiceSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetWindowsServiceSettings_Click"
+       }
+      },
+      {
+       "name": "chkAutomaticWindowsServiceUpdates",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 34,
+       "w": 234,
+       "h": 19,
+       "text": "Автоматические обновления сервиса"
+      }
+     ]
+    },
+    {
+     "name": "tabAndroidServiceSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки сервиса",
+     "children": [
+      {
+       "name": "chkAndroidEnableBlankCore",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 93,
+       "w": 170,
+       "h": 19,
+       "text": "Использовать бланк-ядро"
+      },
+      {
+       "name": "btnResetAndroidServiceSettings",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnResetAndroidServiceSettings_Click"
+       }
+      },
+      {
+       "name": "btnSetAndroidServiceSettings",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetAndroidServiceSettings_Click"
+       }
+      },
+      {
+       "name": "btnAndroidCreateBackup",
+       "type": "Button",
+       "x": 17,
+       "y": 64,
+       "w": 284,
+       "h": 23,
+       "text": "Создать бэкап",
+       "events": {
+        "Click": "btnAndroidCreateBackup_Click"
+       }
+      },
+      {
+       "name": "chkAndroidUseBackups",
+       "type": "CheckBox",
+       "x": 17,
+       "y": 39,
+       "w": 161,
+       "h": 19,
+       "text": "Автоматические бэкапы"
+      }
+     ]
+    },
+    {
+     "name": "tabOPOSSettings",
+     "type": "TabPage",
+     "x": 4,
+     "y": 30,
+     "w": 753,
+     "h": 500,
+     "text": "Настройки OPOS",
+     "children": [
+      {
+       "name": "label16",
+       "type": "Label",
+       "x": 17,
+       "y": 152,
+       "w": 66,
+       "h": 15,
+       "text": "Кодировка"
+      },
+      {
+       "name": "cmbOPOSCharset",
+       "type": "ComboBox",
+       "x": 92,
+       "y": 149,
+       "w": 203,
+       "h": 23,
+       "dropDownStyle": 2,
+       "items": [
+        "(по умолчанию)",
+        "windows-1251",
+        "cp-866"
+       ]
+      },
+      {
+       "name": "btnOPOSSetCurrentFmNumber",
+       "type": "Button",
+       "x": 301,
+       "y": 89,
+       "w": 152,
+       "h": 23,
+       "text": "Установить текущий",
+       "events": {
+        "Click": "btnOPOSSetCurrentFmNumber_Click"
+       }
+      },
+      {
+       "name": "btnOPOSSetCurrentURL",
+       "type": "Button",
+       "x": 301,
+       "y": 60,
+       "w": 152,
+       "h": 23,
+       "text": "Установить текущий",
+       "events": {
+        "Click": "btnOPOSSetCurrentURL_Click"
+       }
+      },
+      {
+       "name": "label14",
+       "type": "Label",
+       "x": 13,
+       "y": 124,
+       "w": 73,
+       "h": 15,
+       "text": "Ставка НСП"
+      },
+      {
+       "name": "cmbOPOSStRate",
+       "type": "ComboBox",
+       "x": 92,
+       "y": 120,
+       "w": 203,
+       "h": 23,
+       "displayMember": "Value",
+       "dropDownStyle": 2,
+       "valueMember": "Key"
+      },
+      {
+       "name": "txtOPOSFmNumber",
+       "type": "TextBox",
+       "x": 92,
+       "y": 89,
+       "w": 203,
+       "h": 23,
+       "maxLength": 16
+      },
+      {
+       "name": "label15",
+       "type": "Label",
+       "x": 11,
+       "y": 92,
+       "w": 68,
+       "h": 15,
+       "text": "Номер ФМ"
+      },
+      {
+       "name": "txtOPOSServiceURL",
+       "type": "TextBox",
+       "x": 92,
+       "y": 60,
+       "w": 203,
+       "h": 23
+      },
+      {
+       "name": "label13",
+       "type": "Label",
+       "x": 11,
+       "y": 63,
+       "w": 75,
+       "h": 15,
+       "text": "URL сервиса"
+      },
+      {
+       "name": "btnRefreshOPOSDriver",
+       "type": "Button",
+       "x": 94,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Обновить",
+       "events": {
+        "Click": "btnRefreshOPOSDriver_Click"
+       }
+      },
+      {
+       "name": "btnSetupOPOSDriver",
+       "type": "Button",
+       "x": 9,
+       "y": 6,
+       "w": 79,
+       "h": 23,
+       "text": "Установить",
+       "events": {
+        "Click": "btnSetupOPOSDriver_Click"
+       }
+      },
+      {
+       "name": "chkUseOPOSDriver",
+       "type": "CheckBox",
+       "x": 10,
+       "y": 35,
+       "w": 163,
+       "h": 19,
+       "text": "Включить драйвер OPOS"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

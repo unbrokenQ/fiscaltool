@@ -1,0 +1,127 @@
+{
+ "name": "BluetoothPrinterControl",
+ "title": "",
+ "width": 334,
+ "height": 185,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "label5",
+   "type": "Label",
+   "x": 9,
+   "y": 123,
+   "w": 90,
+   "h": 15,
+   "text": "Промотка, мм:"
+  },
+  {
+   "name": "nmbPaperFeed",
+   "type": "NumericUpDown",
+   "x": 105,
+   "y": 121,
+   "w": 74,
+   "h": 23,
+   "increment": 5.0,
+   "maximum": 50.0,
+   "value": 10.0
+  },
+  {
+   "name": "chkCutPaper",
+   "type": "CheckBox",
+   "x": 105,
+   "y": 150,
+   "w": 103,
+   "h": 19,
+   "text": "Резать бумагу"
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 51,
+   "y": 32,
+   "w": 48,
+   "h": 15,
+   "text": "Режим:"
+  },
+  {
+   "name": "cmbMode",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 32,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "Графический",
+    "Текстовый"
+   ]
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 30,
+   "y": 65,
+   "w": 69,
+   "h": 15,
+   "text": "Кодировка:"
+  },
+  {
+   "name": "cmbCharset",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 62,
+   "w": 190,
+   "h": 23,
+   "items": [
+    "win-1251",
+    "Cp866"
+   ]
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 1,
+   "y": 93,
+   "w": 98,
+   "h": 15,
+   "text": "Ширина бумаги:"
+  },
+  {
+   "name": "cmbPaperWidth",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 91,
+   "w": 74,
+   "h": 23,
+   "items": [
+    "48мм",
+    "58мм",
+    "65мм",
+    "68мм",
+    "72мм",
+    "75мм",
+    "78мм"
+   ]
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 10,
+   "y": 6,
+   "w": 89,
+   "h": 15,
+   "text": "Имя принтера:"
+  },
+  {
+   "name": "cmbPrinterName",
+   "type": "ComboBox",
+   "x": 105,
+   "y": 3,
+   "w": 190,
+   "h": 23,
+   "dropDownStyle": 2
+  }
+ ]
+}

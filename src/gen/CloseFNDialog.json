@@ -1,0 +1,105 @@
+{
+ "name": "CloseFNDialog",
+ "title": "Закрытие ФН",
+ "width": 294,
+ "height": 155,
+ "accept": null,
+ "cancel": null,
+ "events": {},
+ "controls": [
+  {
+   "name": "txtPassword",
+   "type": "TextBox",
+   "x": 68,
+   "y": 97,
+   "w": 215,
+   "h": 23,
+   "passwordChar": "*"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 10,
+   "y": 100,
+   "w": 52,
+   "h": 15,
+   "text": "Пароль:"
+  },
+  {
+   "name": "txtUsername",
+   "type": "TextBox",
+   "x": 68,
+   "y": 68,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 18,
+   "y": 70,
+   "w": 44,
+   "h": 15,
+   "text": "Логин:"
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 208,
+   "y": 124,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 127,
+   "y": 124,
+   "w": 75,
+   "h": 23,
+   "text": "Начать",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "txtCashierName",
+   "type": "TextBox",
+   "x": 68,
+   "y": 39,
+   "w": 215,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 13,
+   "y": 42,
+   "w": 49,
+   "h": 15,
+   "text": "Кассир:"
+  },
+  {
+   "name": "txtRNM",
+   "type": "TextBox",
+   "x": 68,
+   "y": 11,
+   "w": 215,
+   "h": 23,
+   "readOnly": true
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 25,
+   "y": 14,
+   "w": 37,
+   "h": 15,
+   "text": "РНМ:"
+  }
+ ]
+}

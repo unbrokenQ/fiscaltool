@@ -1,0 +1,98 @@
+{
+ "name": "AddPaymentSystemDialog",
+ "title": "Добавить платёжную систему",
+ "width": 326,
+ "height": 98,
+ "accept": "btnOk",
+ "cancel": "btnCancel",
+ "events": {
+  "Load": "Dialog_Load"
+ },
+ "controls": [
+  {
+   "name": "txtName",
+   "type": "TextBox",
+   "x": 70,
+   "y": 41,
+   "w": 245,
+   "h": 23
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 30,
+   "y": 44,
+   "w": 34,
+   "h": 15,
+   "text": "Имя:"
+  },
+  {
+   "name": "cmbPaymentSystemType",
+   "type": "ComboBox",
+   "x": 70,
+   "y": 11,
+   "w": 244,
+   "h": 23,
+   "dropDownStyle": 2,
+   "items": [
+    "cPos",
+    "mkassa",
+    "mkassa_QR",
+    "oDengi",
+    "optima",
+    "CCT",
+    "CCT_Web",
+    "posSoft",
+    "vendotek",
+    "kicb",
+    "demir_QR",
+    "NewCas",
+    "optima_QR",
+    "optima_QR2",
+    "finik",
+    "zeroPay",
+    "slk",
+    "kozen",
+    "arcus",
+    "eldik_QR",
+    "bakai"
+   ],
+   "events": {
+    "SelectedIndexChanged": "cmbPaymentSystemType_SelectedIndexChanged"
+   }
+  },
+  {
+   "name": "btnOk",
+   "type": "Button",
+   "x": 159,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "ОК",
+   "events": {
+    "Click": "btnOk_Click"
+   }
+  },
+  {
+   "name": "btnCancel",
+   "type": "Button",
+   "x": 240,
+   "y": 70,
+   "w": 75,
+   "h": 23,
+   "text": "Отмена",
+   "events": {
+    "Click": "btnCancel_Click"
+   }
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 34,
+   "y": 14,
+   "w": 30,
+   "h": 15,
+   "text": "Тип:"
+  }
+ ]
+}

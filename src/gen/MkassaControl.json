@@ -1,0 +1,107 @@
+{
+ "name": "MkassaControl",
+ "title": "",
+ "width": 383,
+ "height": 328,
+ "accept": null,
+ "cancel": null,
+ "events": {
+  "Load": "MkassaControl_Load"
+ },
+ "controls": [
+  {
+   "name": "chkUseCachedTransactions",
+   "type": "CheckBox",
+   "x": 146,
+   "y": 155,
+   "w": 239,
+   "h": 19,
+   "checked": true,
+   "checkState": 1,
+   "text": "Использовать кэширование операций"
+  },
+  {
+   "name": "chkUsePayouts",
+   "type": "CheckBox",
+   "x": 146,
+   "y": 130,
+   "w": 155,
+   "h": 19,
+   "text": "Использовать выплаты"
+  },
+  {
+   "name": "txtCashboxNumber",
+   "type": "TextBox",
+   "x": 146,
+   "y": 101,
+   "w": 125,
+   "h": 23,
+   "maxLength": 20,
+   "text": "0"
+  },
+  {
+   "name": "label3",
+   "type": "Label",
+   "x": 59,
+   "y": 105,
+   "w": 81,
+   "h": 15,
+   "text": "Номер кассы"
+  },
+  {
+   "name": "txtBranch",
+   "type": "TextBox",
+   "x": 146,
+   "y": 43,
+   "w": 125,
+   "h": 23,
+   "maxLength": 20
+  },
+  {
+   "name": "label4",
+   "type": "Label",
+   "x": 48,
+   "y": 47,
+   "w": 92,
+   "h": 15,
+   "text": "Подразделение"
+  },
+  {
+   "name": "txtBranchNumber",
+   "type": "TextBox",
+   "x": 146,
+   "y": 72,
+   "w": 125,
+   "h": 23,
+   "maxLength": 20,
+   "text": "0"
+  },
+  {
+   "name": "label2",
+   "type": "Label",
+   "x": 9,
+   "y": 75,
+   "w": 131,
+   "h": 15,
+   "text": "Номер подразделения"
+  },
+  {
+   "name": "txtUrl",
+   "type": "TextBox",
+   "x": 146,
+   "y": 13,
+   "w": 203,
+   "h": 23,
+   "text": "http://192.168.1.100:5000"
+  },
+  {
+   "name": "label1",
+   "type": "Label",
+   "x": 64,
+   "y": 16,
+   "w": 76,
+   "h": 15,
+   "text": "Адрес кассы"
+  }
+ ]
+}
