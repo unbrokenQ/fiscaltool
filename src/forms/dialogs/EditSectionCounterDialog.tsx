@@ -1,7 +1,7 @@
 import spec from "@/gen/EditSectionCounterDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getInt, getString, parseIntStrict, type J } from "@/lib/json";
 import { showError } from "@/ui/window";
 import { MainForm } from "../MainForm";
@@ -44,7 +44,7 @@ export class EditSectionCounterDialog extends WinDialog {
             cashlessSectionMap: cashlessMap ? parseIntStrict(cashlessMap) : -1,
           };
           if (this.oldId != null) param.oldId = this.oldId;
-          if (await makeRequest("config/addOrEditSectionCounter/", param) != null) {
+          if (await makeRequest(fiscalRoutes.config.addOrEditSectionCounter, param) != null) {
             await MainForm.instance.loadSectionCounters();
             this.close(true);
           }

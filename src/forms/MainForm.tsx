@@ -2,7 +2,7 @@ import * as React from "react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import rawSpec from "@/gen/MainForm.json";
 import { FormBody, FormModel, display, type FormSpec, type Handlers, type Spec } from "@/ui/form";
-import { RequestHelper, makeRequest } from "@/lib/api";
+import { RequestHelper, fiscalRoutes, makeRequest, type FiscalRoute } from "@/lib/api";
 import { getArray, getBool, getDecimal, getInt, getObject, getString, has, parseTime, stripStatus, timeToString, toJsonText, dateToStringShort, valueBool, type J } from "@/lib/json";
 import { invokeCmd, isTauri } from "@/lib/native";
 import { askYesNo, messageBox, showError, showInfo } from "@/ui/window";
@@ -101,14 +101,14 @@ export class MainForm {
       // Сервис
       "btnRestartService.Click": () => this.btnRestartService_Click(),
       "btnRefreshFM.Click": () => this.loadCoreInfo(),
-      "btnGetServiceInfo.Click": () => this.showStatus("config/getCoreInfo/"),
+      "btnGetServiceInfo.Click": () => this.showStatus(fiscalRoutes.config.getCoreInfo),
       "btnGetServiceInfo.MouseDown": () => this.serviceMenu(1),
       "btnGetServiceInfo.MouseLeave": () => { this.serviceCounter = 0; },
-      "btnReceiveRegistrationStatus.Click": () => this.showStatus("commons/getRegistrationStatus/"),
-      "btnCheckLicense.Click": () => this.showStatus("commons/getLicenseStatus/"),
+      "btnReceiveRegistrationStatus.Click": () => this.showStatus(fiscalRoutes.commons.getRegistrationStatus),
+      "btnCheckLicense.Click": () => this.showStatus(fiscalRoutes.commons.getLicenseStatus),
       "btnGetNetworkInfo.Click": () => this.btnGetNetworkInfo_Click(),
       "btnSetOFDServer.Click": () => this.btnSetOFDServer_Click(),
-      "btnGetShiftState.Click": () => this.showStatus("shifts/getDayState/"),
+      "btnGetShiftState.Click": () => this.showStatus(fiscalRoutes.shifts.getDayState),
       "btnGetShiftState.MouseDown": () => this.serviceMenu(2),
       "btnGetShiftState.MouseLeave": () => { this.serviceCounter2 = 0; },
       "btnCloseShift.Click": () => new CloseShiftDialog(this.fmNumber ?? "", this.c.cmbFmNumber.text).showDialog(),
@@ -130,12 +130,12 @@ export class MainForm {
       },
       "btnRegisterViaCode.Click": async () => {
         const dialog = new ActivationCodeDialog();
-        if (await dialog.showDialog() && await makeRequest("commons/register/", { activationCode: dialog.code }) != null) await this.loadRegistrations();
+        if (await dialog.showDialog() && await makeRequest(fiscalRoutes.commons.register, { activationCode: dialog.code }) != null) await this.loadRegistrations();
       },
       "btnUpdateRestData.Click": () => new UpdateRESTDataDialog(this.c.grdRegistrations.selectedRow!.tag as J).showDialog(),
       "btnCloseFN.Click": () => new CloseFNDialog(this.c.grdRegistrations.selectedRow!.tag as J).showDialog(),
       // Принтер
-      "btnTestPrint.Click": () => makeRequest("commons/selfTest/", { fmNumber: this.printerFm, printTestQR: true }),
+      "btnTestPrint.Click": () => makeRequest(fiscalRoutes.commons.selfTest, { fmNumber: this.printerFm, printTestQR: true }),
       "btnSetPrinter.Click": () => this.savePrinterSettings(),
       "btnResetPrinter.Click": () => this.loadPrinters(),
       "cmbPrinterClass.SelectedIndexChanged": () => this.cmbPrinterClass_SelectedIndexChanged(),
@@ -145,11 +145,11 @@ export class MainForm {
       "btnPrinterFont.Click": () => this.btnPrinterFont_Click(),
       "btnPrinterTemplates.Click": () => new TemplateEditorDialog().showDialog(),
       "btnRestartPrintQueue.Click": async () => {
-        if (await makeRequest("config/enablePrinterQueue/", { fmNumber: this.printerFm }) != null) await showInfo("Очередь печати включена.");
+        if (await makeRequest(fiscalRoutes.config.enablePrinterQueue, { fmNumber: this.printerFm }) != null) await showInfo("Очередь печати включена.");
       },
       "btnClearPrintQueue.Click": async () => {
         if (await askYesNo("Вы точно хотите очистить очередь печати?")) {
-          if (await makeRequest("config/clearPrinterQueue/", { fmNumber: this.printerFm }) != null) {
+          if (await makeRequest(fiscalRoutes.config.clearPrinterQueue, { fmNumber: this.printerFm }) != null) {
             await this.loadPrinters();
             await showInfo("Очередь печати очищена.");
           }
@@ -162,13 +162,13 @@ export class MainForm {
       "btnGetExternalSmartCards.Click": () => this.loadExternalSmartCardReaders(),
       "btnSaveExternalSmartCards.Click": () => this.btnSaveExternalSmartCards_Click(),
       // Отчёты
-      "btnPrintXReport.Click": () => makeRequest("shifts/printXReport/", null),
-      "btnPrintLastDocument.Click": () => makeRequest("commons/printLastDocument/", null),
-      "btnPrintLastZReport.Click": () => makeRequest("commons/printLastZReport/", null),
-      "btnPrintTotalsReport.Click": () => makeRequest("commons/printTotalsReport/", null),
+      "btnPrintXReport.Click": () => makeRequest(fiscalRoutes.shifts.printXReport, null),
+      "btnPrintLastDocument.Click": () => makeRequest(fiscalRoutes.commons.printLastDocument, null),
+      "btnPrintLastZReport.Click": () => makeRequest(fiscalRoutes.commons.printLastZReport, null),
+      "btnPrintTotalsReport.Click": () => makeRequest(fiscalRoutes.commons.printTotalsReport, null),
       "btnPrintShiftTotalsReport.Click": () => {
         const to = new Date(this.c.dtReportsTo.date + "T00:00:00"); to.setDate(to.getDate() + 1);
-        return makeRequest("commons/printShiftTotalReport/", {
+        return makeRequest(fiscalRoutes.commons.printShiftTotalReport, {
           from: dateToStringShort(new Date(this.c.dtReportsFrom.date + "T00:00:00")),
           to: dateToStringShort(to),
         });
@@ -184,7 +184,7 @@ export class MainForm {
       "btnEditSectionCounter.Click": () => new EditSectionCounterDialog(this.c.cmbSectionCountersFmNumber.text,
         this.c.grdSectionCounters.selectedRow!.tag as J, this.paymentTypes!, this.sectionCounters).showDialog(),
       "btnDeleteSectionCounter.Click": async () => {
-        if (await askYesNo("Точно ли хотите удалить счётчик? Операция необратима.") && await makeRequest("config/deleteSectionCounter/", {
+        if (await askYesNo("Точно ли хотите удалить счётчик? Операция необратима.") && await makeRequest(fiscalRoutes.config.deleteSectionCounter, {
           fmNumber: this.c.cmbSectionCountersFmNumber.text,
           id: (this.c.grdSectionCounters.selectedRow!.tag as J).id,
         }) != null) await this.loadSectionCounters();
@@ -197,7 +197,7 @@ export class MainForm {
       "btnSetWindowsCoreSettings.Click": () => this.btnSetWindowsCoreSettings_Click(),
       "btnSynchronizeNTP.Click": async () => {
         try {
-          const response = await makeRequest("config/synchronizeTime/", null);
+          const response = await makeRequest(fiscalRoutes.config.synchronizeTime, null);
           if (response != null) await showInfo(`Время ядра синхронизировано в ${getString(response, "dateTime")} (сервис ${getString(response, "service")}).`);
         } catch (e) { await showError(e); }
       },
@@ -218,18 +218,18 @@ export class MainForm {
       "btnClearPaymentSystemTransactions.Click": async () => {
         const id = this.currentPaymentSystem?.id;
         if (id != null && await askYesNo(`Вы точно хотите очистить очередь транзакций для ${id}?`)
-          && await makeRequest("config/clearPaymentTransactions/", { paymentSystemId: id }) != null) await showInfo("Очередь транзакций очищена.");
+          && await makeRequest(fiscalRoutes.config.clearPaymentTransactions, { paymentSystemId: id }) != null) await showInfo("Очередь транзакций очищена.");
       },
       // Настройки сервиса
       "btnResetWindowsServiceSettings.Click": () => this.loadWindowsServiceSettings(),
       "btnSetWindowsServiceSettings.Click": () => this.btnSetWindowsServiceSettings_Click(),
       "btnCheckWindowsForUpdates.Click": () => this.btnCheckWindowsForUpdates_Click(),
       "btnCreateBackup.Click": async () => {
-        const backupData = await makeRequest("config/createBackup/", { fmNumber: this.fmNumber });
+        const backupData = await makeRequest(fiscalRoutes.config.createBackup, { fmNumber: this.fmNumber });
         if (backupData != null) await showInfo("Бэкап создан, UUID " + getString(backupData, "uuid"));
       },
       "btnAndroidCreateBackup.Click": async () => {
-        const backupData = await makeRequest("config/createBackup/", null);
+        const backupData = await makeRequest(fiscalRoutes.config.createBackup, null);
         if (backupData != null) await showInfo("Бэкап создан, UUID " + getString(backupData, "uuid"));
       },
       "btnResetAndroidServiceSettings.Click": () => this.loadAndroidServiceSettings(),
@@ -238,7 +238,7 @@ export class MainForm {
       "btnRefreshOPOSDriver.Click": () => this.loadOPOSSettings(),
       "btnOPOSSetCurrentURL.Click": () => { if (RequestHelper.serverUrl) this.c.txtOPOSServiceURL.text = RequestHelper.serverUrl; },
       "btnOPOSSetCurrentFmNumber.Click": async () => {
-        const response = await makeRequest("commons/getRegistrationStatus/", null);
+        const response = await makeRequest(fiscalRoutes.commons.getRegistrationStatus, null);
         if (response != null) this.c.txtOPOSFmNumber.text = getString(response, "fmNumber");
       },
       "btnSetupOPOSDriver.Click": () => this.btnSetupOPOSDriver_Click(),
@@ -306,12 +306,12 @@ export class MainForm {
   /* ------------------------------------------------ Сервис ------------------------------------------------ */
 
   private async btnRestartService_Click() {
-    if (await makeRequest("commons/restart/", null, { doNotUseFmNumber: true }) != null) await showInfo("Сервис перезагружен.");
+    if (await makeRequest(fiscalRoutes.commons.restart, null, { doNotUseFmNumber: true }) != null) await showInfo("Сервис перезагружен.");
   }
   private async mnuRestartHard_Click() {
-    if (await makeRequest("commons/restart/", { hard: true }, { doNotUseFmNumber: true }) != null) await showInfo("Сервис перезагружен.");
+    if (await makeRequest(fiscalRoutes.commons.restart, { hard: true }, { doNotUseFmNumber: true }) != null) await showInfo("Сервис перезагружен.");
   }
-  private async showStatus(command: string) {
+  private async showStatus(command: FiscalRoute) {
     const response = await makeRequest(command, null);
     if (response != null) this.c.txtStatus.text = toJsonText(stripStatus(response));
   }
@@ -320,7 +320,7 @@ export class MainForm {
     if (this.networkConfig != null) this.c.txtStatus.text = toJsonText(this.networkConfig);
   }
   private async loadNetworkConfig() {
-    let response = await makeRequest("commons/getNetworkConfig/", null);
+    let response = await makeRequest(fiscalRoutes.commons.getNetworkConfig, null);
     if (response == null) return;
     response = stripStatus(response);
     this.c.cmbOFDServer.selectedIndex = -1;
@@ -337,7 +337,7 @@ export class MainForm {
   private async btnSetOFDServer_Click() {
     if (this.c.cmbOFDServer.selectedIndex < 0) return;
     try {
-      if (await makeRequest("commons/setNetworkConfig/", (this.c.cmbOFDServer.selectedItem as Kv<string, J>).Value) != null)
+      if (await makeRequest(fiscalRoutes.commons.setNetworkConfig, (this.c.cmbOFDServer.selectedItem as Kv<string, J>).Value) != null)
         await showInfo("Настройки ОФД установлены.");
     } catch (e) { await showError(e); }
   }
@@ -354,7 +354,7 @@ export class MainForm {
     if (!await dialog.showDialog()) return;
     const password = dialog.password.trim();
     try {
-      const auth = await makeRequest("config/authService/", { password }, { throwError: true });
+      const auth = await makeRequest(fiscalRoutes.config.authService, { password }, { throwError: true });
       RequestHelper.setAuthToken(getString(auth!, "token"));
       await (which === 1 ? new ServiceMenuDialog() : new ServiceMenuDialog2()).showDialog();
     } catch { /* неверный пароль / ядро без config/authService — меню не открывается */ }
@@ -363,7 +363,7 @@ export class MainForm {
   /* --------------------------------------------- LoadCoreInfo --------------------------------------------- */
 
   async loadCoreInfo() {
-    const coreResponse = await makeRequest("config/getCoreInfo/", null);
+    const coreResponse = await makeRequest(fiscalRoutes.config.getCoreInfo, null);
     if (coreResponse == null) return;
     const fms = (coreResponse.fmNumbers as unknown[] ?? []).map(String).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     this._fmNumbers = fms;
@@ -394,7 +394,7 @@ export class MainForm {
 
   async loadRegistrations() {
     this.c.btnReregister.enabled = false; this.c.btnCloseFN.enabled = false; this.c.btnUpdateRestData.enabled = false;
-    const response = await makeRequest("commons/getAllRegistrations/", null);
+    const response = await makeRequest(fiscalRoutes.commons.getAllRegistrations, null);
     if (response != null) {
       this.registrations = (response.registrations ?? []) as J[];
       const rows = this.registrations.filter((i) => i && typeof i.registrationData === "object" && i.registrationData)
@@ -412,7 +412,7 @@ export class MainForm {
   /* ------------------------------------------------ Принтер ------------------------------------------------ */
 
   async loadPrinters() {
-    const printerResponse = await makeRequest("config/getPrinters/", { fmNumber: this.printerFm });
+    const printerResponse = await makeRequest(fiscalRoutes.config.getPrinters, { fmNumber: this.printerFm });
     if (printerResponse == null) return;
     this.printerResponse = printerResponse;
     this.printers = getArray(printerResponse, "printers");
@@ -442,7 +442,7 @@ export class MainForm {
     }
     this.c.chkUsePrintQueue.checked = !has(printerResponse, "usePrintQueue") || getBool(printerResponse, "usePrintQueue");
     this.c.chkWindowsPrintToBitmap.checked = has(printerResponse, "printToBitmaps") && getBool(printerResponse, "printToBitmaps");
-    const queue = await makeRequest("config/queryPrinterData/", { query: "printQueue" }, { showError: false });
+    const queue = await makeRequest(fiscalRoutes.config.queryPrinterData, { query: "printQueue" }, { showError: false });
     const len = queue != null && has(queue, "queueLength") ? getInt(queue, "queueLength") : -1;
     this.c.chkUsePrintQueue.enabled = true;
     this.c.btnClearPrintQueue.enabled = len >= 0;
@@ -458,7 +458,7 @@ export class MainForm {
       if (this.c.cmbPrinterClass.selectedIndex >= 0) {
         const config: J = this.currentPrinterConfig ?? {};
         this.printerPanel?.getConfig(config);
-        if (await makeRequest("config/setupPrinter/", {
+        if (await makeRequest(fiscalRoutes.config.setupPrinter, {
           fmNumber: this.printerFm,
           printerClass: this.c.cmbPrinterClass.selectedIndex === 0 ? "" : String(this.c.cmbPrinterClass.selectedItem),
           printerConfig: config,
@@ -499,12 +499,12 @@ export class MainForm {
   }
 
   private async btnPrinterFont_Click() {
-    const printerData = await makeRequest("config/queryPrinterData/", { fmNumber: this.printerFm, query: "fonts" });
+    const printerData = await makeRequest(fiscalRoutes.config.queryPrinterData, { fmNumber: this.printerFm, query: "fonts" });
     if (printerData != null) await new SelectPrinterFontsDialog(printerData, this.currentPrinterConfig).showDialog();
   }
   private async btnEditLogo_Click() {
     const fm = this.c.cmbPrinterFmNumber.selectedIndex > 0 ? this.c.cmbPrinterFmNumber.text : "";
-    const printerData = await makeRequest("config/queryPrinterData/", { fmNumber: fm });
+    const printerData = await makeRequest(fiscalRoutes.config.queryPrinterData, { fmNumber: fm });
     if (printerData != null) await new EditLogoDialog(fm, printerData, printerData.basePrinterLogo as string).showDialog();
   }
 
@@ -520,7 +520,7 @@ export class MainForm {
   }
   static async loadSmartCardsData(fmNumber: string | null = null, rnmNumber: string | null = null): Promise<[string[], string | null] | null> {
     fmNumber = MainForm.parseSmartCardData(fmNumber).fmNumber;
-    const response = await makeRequest("config/getSmartCards/", { fmNumber, rnm: rnmNumber });
+    const response = await makeRequest(fiscalRoutes.config.getSmartCards, { fmNumber, rnm: rnmNumber });
     if (response == null) return null;
     const result = ((response.smartCards ?? []) as J[]).filter((i) => i && typeof i === "object").map((item) => {
       const readerName = String(item.readerName);
@@ -541,21 +541,21 @@ export class MainForm {
     }
   }
   private async loadExternalSmartCardReaders() {
-    const data = await makeRequest("config/getExternalSmartCardReaders/", null);
+    const data = await makeRequest(fiscalRoutes.config.getExternalSmartCardReaders, null);
     if (data != null) this.c.txtExternalSmartCardReaders.text = getArray(data, "externalSmartCardReaders").map((t: J) => String(t.name)).join("\n");
   }
   private async btnSetSmartCard_Click() {
     try {
       if (this.c.cmbSmartCardReader.selectedItem != null && this.c.cmbSmartCardFmNumber.selectedItem != null) {
         const { cardReaderName } = MainForm.parseSmartCardData(this.c.cmbSmartCardReader.text);
-        if (await makeRequest("config/setupSmartCard/", { fmNumber: this.c.cmbSmartCardFmNumber.text, smartCardReaderName: cardReaderName }) != null)
+        if (await makeRequest(fiscalRoutes.config.setupSmartCard, { fmNumber: this.c.cmbSmartCardFmNumber.text, smartCardReaderName: cardReaderName }) != null)
           await showInfo("Смарт-карта установлена.");
       }
     } catch (e) { await showError(e); }
   }
   private async btnSaveExternalSmartCards_Click() {
     const data = this.c.txtExternalSmartCardReaders.text.split(/\r?\n/).map((t) => t.trim()).filter(Boolean).map((name) => ({ name }));
-    if (await makeRequest("config/setExternalSmartCardReaders/", { externalSmartCardReaders: data }) != null) {
+    if (await makeRequest(fiscalRoutes.config.setExternalSmartCardReaders, { externalSmartCardReaders: data }) != null) {
       await new Promise((r) => setTimeout(r, 1000));
       await this.loadSmartCards();
       await showInfo("Внешние смарт-карты установлены.");
@@ -569,7 +569,7 @@ export class MainForm {
     this.c.btnDeleteSectionCounter.enabled = false;
     this.c.grdSectionCounters.setRows([]);
     if (this.c.cmbSectionCountersFmNumber.selectedIndex < 0 && isWindowsOrLinux(this.platform)) return;
-    const response = await makeRequest("config/getSectionCounters/", { fmNumber: this.c.cmbSectionCountersFmNumber.text });
+    const response = await makeRequest(fiscalRoutes.config.getSectionCounters, { fmNumber: this.c.cmbSectionCountersFmNumber.text });
     if (response == null) return;
     this.sectionCounters = (response.counters ?? []) as J[];
     this.paymentTypes = new Map(((response.paymentTypes ?? []) as J[]).map((t) => [Number(t.id), String(t.name)]));
@@ -582,7 +582,7 @@ export class MainForm {
   /* --------------------------------------------- Настройки ядра --------------------------------------------- */
 
   private async loadWindowsCoreSettings() {
-    const response = await makeRequest("config/getCoreSettings/", null);
+    const response = await makeRequest(fiscalRoutes.config.getCoreSettings, null);
     if (response == null) return;
     const cs = response.coreSettings;
     if (cs && typeof cs === "object" && !Array.isArray(cs)) {
@@ -604,14 +604,14 @@ export class MainForm {
         sslPort: Math.trunc(this.c.nmbWindowsSslPort.value),
         forceFmNumbers: this.c.chkWindowsForceFmNumbers.checked,
       };
-      if (await makeRequest("config/setCoreSettings/", { coreSettings }) != null) await showInfo("Настройки ядра установлены.");
+      if (await makeRequest(fiscalRoutes.config.setCoreSettings, { coreSettings }) != null) await showInfo("Настройки ядра установлены.");
     } catch (e) { await showError(e); }
   }
 
   /* -------------------------------------------- Настройки модуля -------------------------------------------- */
 
   private async loadWindowsModuleSettings() {
-    const response = await makeRequest("config/getModuleSettings/", null);
+    const response = await makeRequest(fiscalRoutes.config.getModuleSettings, null);
     if (response == null) return;
     this.c.chkWindowsUseTotalsInZX.checked = valueBool(response, "printTotalCountersZX");
     this.c.chkWindowsAutoWithdrawal.checked = valueBool(response, "autoWithdrawalOnZReport");
@@ -622,7 +622,7 @@ export class MainForm {
     this.c.chkWindowsDisallowZeroReceipts.checked = has(response, "disallowZeroReceipts") && getBool(response, "disallowZeroReceipts");
     this.c.chkWindowsAutoSelectTaxMode.checked = !has(response, "autoSelectTaxMode") || getBool(response, "autoSelectTaxMode");
     if (this.c.cmbWindowsDefaultCalcType.items.length === 0) {
-      const restData = await makeRequest("commons/getRESTData/", { scope: "calcItems" });
+      const restData = await makeRequest(fiscalRoutes.commons.getRESTData, { scope: "calcItems" });
       const list = ((restData?.calcItems ?? []) as J[]).map((t) => ({ Key: Number(t.bitNumber), Value: String(t.name) }));
       this.c.cmbWindowsDefaultCalcType.setItems(list);
       if (list.length) this.c.cmbWindowsDefaultCalcType.selectedIndex = 0;
@@ -649,11 +649,11 @@ export class MainForm {
       if (this.c.cmbWindowsDefaultCalcType.selectedIndex >= 0)
         moduleSettings.defaultCalcType = (this.c.cmbWindowsDefaultCalcType.selectedItem as Kv<number, string>).Key;
       if (this.c.chkEsepDisableRestart.visible) moduleSettings.disableRestart = this.c.chkEsepDisableRestart.checked;
-      if (await makeRequest("config/setModuleSettings/", moduleSettings) != null) await showInfo("Настройки модуля установлены.");
+      if (await makeRequest(fiscalRoutes.config.setModuleSettings, moduleSettings) != null) await showInfo("Настройки модуля установлены.");
     } catch (e) { await showError(e); }
   }
   private async loadAndroidModuleSettings() {
-    const response = await makeRequest("config/getModuleSettings/", null);
+    const response = await makeRequest(fiscalRoutes.config.getModuleSettings, null);
     if (response == null) return;
     this.c.chkAndroidUseTotalsInZX.checked = valueBool(response, "printTotalCountersZX");
     this.c.chkAndroidAutoWithdrawal.checked = valueBool(response, "autoWithdrawalOnZReport");
@@ -672,7 +672,7 @@ export class MainForm {
         autoCloseEnabled: this.c.chkAndroidAutoClose.checked,
         autoCloseTime: timeToString(this.c.dtAndroidAutoCloseTime.date),
       };
-      if (await makeRequest("config/setModuleSettings/", moduleSettings) != null) await showInfo("Настройки модуля установлены.");
+      if (await makeRequest(fiscalRoutes.config.setModuleSettings, moduleSettings) != null) await showInfo("Настройки модуля установлены.");
     } catch (e) { await showError(e); }
   }
 
@@ -681,7 +681,7 @@ export class MainForm {
   private async loadPaymentSettings() {
     try {
       await this.checkPaymentSystem();
-      const response = await makeRequest("config/getPaymentSettings/", null);
+      const response = await makeRequest(fiscalRoutes.config.getPaymentSettings, null);
       if (response == null) return;
       this.paymentSystems = getArray(response, "paymentSystems").filter((t) => t && typeof t === "object").map((t: J) => new PaymentSystem(t));
       this.c.lstPaymentSystems.setItems(this.paymentSystems);
@@ -695,7 +695,7 @@ export class MainForm {
   private async savePaymentSettings() {
     try {
       this.updatePaymentSystemFields();
-      await makeRequest("config/setPaymentSettings/", { paymentSystems: this.paymentSystems.map((t) => t.toJson()) });
+      await makeRequest(fiscalRoutes.config.setPaymentSettings, { paymentSystems: this.paymentSystems.map((t) => t.toJson()) });
       this.currentPaymentSystem?.reset();
     } catch (e) { await showError(e); }
   }
@@ -783,7 +783,7 @@ export class MainForm {
   /* -------------------------------------------- Настройки сервиса -------------------------------------------- */
 
   private async loadWindowsServiceSettings() {
-    const r = await makeRequest("config/getServiceSettings/", null);
+    const r = await makeRequest(fiscalRoutes.config.getServiceSettings, null);
     if (r == null) return;
     this.c.chkAutomaticWindowsServiceUpdates.checked = getBool(r, "automaticServiceUpdates");
     this.c.btnCreateBackup.enabled = this.c.chkUseBackups.enabled = has(r, "useAutomaticBackups");
@@ -794,7 +794,7 @@ export class MainForm {
   }
   private async btnSetWindowsServiceSettings_Click() {
     try {
-      if (await makeRequest("config/setServiceSettings/", {
+      if (await makeRequest(fiscalRoutes.config.setServiceSettings, {
         automaticServiceUpdates: this.c.chkAutomaticWindowsServiceUpdates.checked,
         useAutomaticBackups: this.c.chkUseBackups.checked,
         enableBlankCore: this.c.chkEnableBlankCore.checked,
@@ -808,17 +808,17 @@ export class MainForm {
   }
   private async btnCheckWindowsForUpdates_Click() {
     try {
-      const response = await makeRequest("config/checkForUpdates/", null);
+      const response = await makeRequest(fiscalRoutes.config.checkForUpdates, null);
       if (response == null) return;
       const version = response.serviceUpdateVersion == null ? "" : String(response.serviceUpdateVersion);
       if (version) {
         if (await messageBox(`Обнаружено обновление сервиса до версии ${version}. Обновить?`, "Обновление", "yesno", "question") === "yes"
-          && await makeRequest("config/serviceUpdate/", null) != null) await showInfo("Обновление сервиса запущено.");
+          && await makeRequest(fiscalRoutes.config.serviceUpdate, null) != null) await showInfo("Обновление сервиса запущено.");
       } else await showInfo("У вас уже сервис самой последней версии.");
     } catch (e) { await showError(e); }
   }
   private async loadAndroidServiceSettings() {
-    const r = await makeRequest("config/getServiceSettings/", null);
+    const r = await makeRequest(fiscalRoutes.config.getServiceSettings, null);
     if (r == null) return;
     this.c.btnAndroidCreateBackup.enabled = this.c.chkAndroidUseBackups.enabled = has(r, "useAutomaticBackups");
     this.c.chkAndroidUseBackups.checked = has(r, "useAutomaticBackups") && getBool(r, "useAutomaticBackups");
@@ -826,7 +826,7 @@ export class MainForm {
   }
   private async btnSetAndroidServiceSettings_Click() {
     try {
-      if (await makeRequest("config/setServiceSettings/", {
+      if (await makeRequest(fiscalRoutes.config.setServiceSettings, {
         useAutomaticBackups: this.c.chkAndroidUseBackups.checked,
         enableBlankCore: this.c.chkAndroidEnableBlankCore.checked,
       }) != null) {
@@ -840,7 +840,7 @@ export class MainForm {
 
   private async loadOPOSSettings() {
     try {
-      const response = await makeRequest("commons/getRESTData/", null);
+      const response = await makeRequest(fiscalRoutes.commons.getRESTData, null);
       if (response != null) {
         const st = getArray(getObject(response, "taxRates")!, "st").filter((t) => t && typeof t === "object");
         this.c.cmbOPOSStRate.setItems(st.map((t: J) => ({ Key: getInt(t, "rate"), Value: `${getDecimal(t, "rate")}%` })));
@@ -876,7 +876,7 @@ export class MainForm {
   }
 
   private async loadTaxRates() {
-    const response = await makeRequest("config/getTaxRates/", { scope: "taxRates" });
+    const response = await makeRequest(fiscalRoutes.config.getTaxRates, { scope: "taxRates" });
     if (response != null) {
       this.vatRates = getArray(response, "vat").map((t: J) => new TaxRate(t));
       this.stRates = getArray(response, "st").map((t: J) => new TaxRate(t));

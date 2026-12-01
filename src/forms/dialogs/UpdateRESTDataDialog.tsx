@@ -1,7 +1,7 @@
 import spec from "@/gen/UpdateRESTDataDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getString, type J } from "@/lib/json";
 import { showError, showInfo } from "@/ui/window";
 import { MainForm } from "../MainForm";
@@ -22,7 +22,7 @@ export class UpdateRESTDataDialog extends WinDialog {
           const password = this.c.txtPassword.text.trim();
           if (username) param.username = username;
           if (password) param.password = password;
-          if (await makeRequest("commons/updateRESTData/", param) != null) {
+          if (await makeRequest(fiscalRoutes.commons.updateRESTData, param) != null) {
             await new Promise((r) => setTimeout(r, 1000));
             await showInfo("Данные обновлены");
             this.close(true);

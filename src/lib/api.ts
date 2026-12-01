@@ -1,8 +1,11 @@
 import type { J } from "./json";
+import type { FiscalRoute } from "./fiscalRoutes";
 import { postJson } from "./http";
 import { progress } from "@/ui/host";
 import { showError } from "@/ui/window";
 import { devlog } from "./devlog";
+
+export { fiscalRoutes, type FiscalRoute } from "./fiscalRoutes";
 
 let serverUrl = "";
 let token: string | null = null;
@@ -29,7 +32,7 @@ export const RequestHelper = {
  * Порт RequestHelper.MakeRequest. Возвращает ответ или null; ошибки показывает окном «Ошибка»,
  * пока не задан throwError/isBackground. Пока выполняется запрос, следующие возвращают null.
  */
-export async function makeRequest(command: string, request: J | null = null, opts: RequestOptions = {}): Promise<J | null> {
+export async function makeRequest(command: FiscalRoute, request: J | null = null, opts: RequestOptions = {}): Promise<J | null> {
   const { showError: show = true, throwError = false, isBackground = false, doNotUseFmNumber = false } = opts;
   try {
     if (isExecuting) { devlog.dropped(command); return null; }

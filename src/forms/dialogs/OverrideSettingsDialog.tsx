@@ -1,7 +1,7 @@
 import spec from "@/gen/OverrideSettingsDialog.json";
 import type { Ctl, FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getBool, getObject, has, type J } from "@/lib/json";
 import { MainForm, type TaxRate } from "../MainForm";
 
@@ -29,7 +29,7 @@ export class OverrideSettingsDialog extends WinDialog {
     for (const k of [c.cmbVatGoods, c.cmbVatService, c.cmbStGoods, c.cmbStService]) k.selectedIndex = -1;
     const fmNumber = c.cmbFmNumber.selectedItem == null ? "" : String(c.cmbFmNumber.selectedItem);
     if (!fmNumber) return;
-    let response = await makeRequest("config/getOverrideTaxRates/", { fmNumber });
+    let response = await makeRequest(fiscalRoutes.config.getOverrideTaxRates, { fmNumber });
     c.chkOverrideTaxes.checked = false;
     if (response != null && Array.isArray(response.taxRates)) {
       const taxRates = response.taxRates as J[];
@@ -42,7 +42,7 @@ export class OverrideSettingsDialog extends WinDialog {
         else if (type === "ST") selectCode(calcType === 0 ? c.cmbStGoods : c.cmbStService, code);
       }
     }
-    response = await makeRequest("config/getOverrideSettings/", { fmNumber });
+    response = await makeRequest(fiscalRoutes.config.getOverrideSettings, { fmNumber });
     if (response != null) {
       const settings = getObject(response, "settings")!;
       if (has(settings, "useLastOperationState")) c.chkUseLastOperationState.checked = getBool(settings, "useLastOperationState");
@@ -61,8 +61,8 @@ export class OverrideSettingsDialog extends WinDialog {
           if (c.cmbVatService.selectedIndex >= 0) rates.push({ calcType: 1, code: codeOf(c.cmbVatService), type: "VAT" });
         }
         const fmNumber = c.cmbFmNumber.selectedItem == null ? null : String(c.cmbFmNumber.selectedItem);
-        await makeRequest("config/setOverrideTaxRates", { fmNumber, taxRates: rates });
-        await makeRequest("config/setOverrideSettings", { fmNumber, settings: { useLastOperationState: c.chkUseLastOperationState.checked } });
+        await makeRequest(fiscalRoutes.config.setOverrideTaxRates, { fmNumber, taxRates: rates });
+        await makeRequest(fiscalRoutes.config.setOverrideSettings, { fmNumber, settings: { useLastOperationState: c.chkUseLastOperationState.checked } });
       },
     };
   }

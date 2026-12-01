@@ -1,7 +1,7 @@
 import spec from "@/gen/QueueSettingsDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getBool, getInt, getString, has } from "@/lib/json";
 import { askYesNo, showError, showInfo } from "@/ui/window";
 import { MainForm, isWindowsOrLinux } from "../MainForm";
@@ -24,7 +24,7 @@ export class QueueSettingsDialog extends WinDialog {
     const c = this.c;
     this.setGroupEnabled(c.cmbFmNumber.selectedIndex > 0);
     c.chkLogDocumentData.enabled = c.chkLogTransportData.enabled = isWindowsOrLinux(MainForm.instance.platform);
-    const d = await makeRequest("config/getDocumentSettings/", null);
+    const d = await makeRequest(fiscalRoutes.config.getDocumentSettings, null);
     if (d == null) return;
     const b = (k: string) => has(d, k) && getBool(d, k);
     c.chkUseTotalCounters.checked = b("useTotalCounters");
@@ -56,7 +56,7 @@ export class QueueSettingsDialog extends WinDialog {
       btnResetDocumentSettings_Click: () => this.loadDocumentSettings(),
       chkFmBillQueueSettings_CheckedChanged: () => this.syncFm(),
       btnClearBillQueue_Click: async () => {
-        if (await askYesNo("Вы точно хотите очистить очередь чеков на отправку?") && await makeRequest("config/clearBillQueue/", null) != null) {
+        if (await askYesNo("Вы точно хотите очистить очередь чеков на отправку?") && await makeRequest(fiscalRoutes.config.clearBillQueue, null) != null) {
           await this.loadDocumentSettings();
           await showInfo("Очередь чеков очищена.");
         }
@@ -79,7 +79,7 @@ export class QueueSettingsDialog extends WinDialog {
             data.fmReceiptUploadEnabled = c.chkFmUploadBills.checked;
             data.fmReceiptUploadServer = url;
           }
-          if (await makeRequest("config/setDocumentSettings/", data) != null) await showInfo("Настройки документов установлены.");
+          if (await makeRequest(fiscalRoutes.config.setDocumentSettings, data) != null) await showInfo("Настройки документов установлены.");
         } catch (e) { await showError(e); }
       },
     };

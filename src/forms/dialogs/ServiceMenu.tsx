@@ -2,7 +2,7 @@ import spec1 from "@/gen/ServiceMenuDialog.json";
 import spec2 from "@/gen/ServiceMenuDialog2.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { askYesNo } from "@/ui/window";
 import { MainForm } from "../MainForm";
 import { LogsDialog } from "./LogsDialog";
@@ -27,7 +27,7 @@ export class ServiceMenuDialog extends WinDialog {
       btnForceCloseFN_Click: async () => {
         const fmNumber = MainForm.instance.fmNumber;
         if (await askYesNo(`Внимание! Принудительное закрытие ФН ${fmNumber} предназначено лишь для разрешения конфликтов данных и должно использоваться лишь в крайних случаях. Продолжать?`)) {
-          const regData = await makeRequest("commons/getRegistrationStatus/", { fmNumber });
+          const regData = await makeRequest(fiscalRoutes.commons.getRegistrationStatus, { fmNumber });
           if (regData != null) thenOpen(this, () => new ForcedCloseFNDialog(regData));
         }
       },
@@ -46,7 +46,7 @@ export class ServiceMenuDialog2 extends WinDialog {
       btnQueueSettings_Click: () => thenOpen(this, () => new QueueSettingsDialog()),
       btnLocalQueues_Click: () => thenOpen(this, () => new LocalQueueSettingsDialog()),
       btnTestPinCode_Click: async () => {
-        if (await askYesNo("Выполнить операцию?", "Подтверждение")) await makeRequest("config/testPinCode/", null);
+        if (await askYesNo("Выполнить операцию?", "Подтверждение")) await makeRequest(fiscalRoutes.config.testPinCode, null);
       },
     };
   }

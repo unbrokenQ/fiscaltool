@@ -1,7 +1,7 @@
 import spec from "@/gen/IntegrationsEditorDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getArray, type J } from "@/lib/json";
 import { askYesNo, showError } from "@/ui/window";
 import { Integration } from "@/controls/integrations";
@@ -18,7 +18,7 @@ export class IntegrationsEditorDialog extends WinDialog {
   private async loadIntegrationSettings() {
     try {
       await this.checkIntegration();
-      const response = await makeRequest("config/getIntegrationSettings/", null);
+      const response = await makeRequest(fiscalRoutes.config.getIntegrationSettings, null);
       if (response == null) return;
       this.integrations = getArray(response, "integrations").filter((t) => t && typeof t === "object").map((t: J) => new Integration(t));
       this.c.lstIntegrations.setItems(this.integrations);
@@ -32,7 +32,7 @@ export class IntegrationsEditorDialog extends WinDialog {
   private async saveIntegrationSettings() {
     try {
       this.updateIntegrationFields();
-      await makeRequest("config/setIntegrationSettings/", { integrations: this.integrations.map((t) => t.toJson()) });
+      await makeRequest(fiscalRoutes.config.setIntegrationSettings, { integrations: this.integrations.map((t) => t.toJson()) });
       this.currentIntegration?.reset();
     } catch (e) { await showError(e); }
   }

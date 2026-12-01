@@ -1,7 +1,7 @@
 import spec from "@/gen/LocalQueueSettingsDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getBool } from "@/lib/json";
 import { askYesNo } from "@/ui/window";
 import { MainForm } from "../MainForm";
@@ -19,7 +19,7 @@ export class LocalQueueSettingsDialog extends WinDialog {
   private async loadSettings() {
     const fmNumber = this.fm;
     if (fmNumber) {
-      const response = await makeRequest("config/getLocalQueueParameters/", { fmNumber });
+      const response = await makeRequest(fiscalRoutes.config.getLocalQueueParameters, { fmNumber });
       this.c.chkUseLocalQueue.checked = false;
       if (response != null) this.c.chkUseLocalQueue.checked = getBool(response, "useLocalQueue");
     }
@@ -27,13 +27,13 @@ export class LocalQueueSettingsDialog extends WinDialog {
   protected handlers() {
     return {
       btnRefresh_Click: () => this.loadSettings(),
-      btnSave_Click: () => makeRequest("config/setLocalQueueParameters/", { fmNumber: this.fm, useLocalQueue: this.c.chkUseLocalQueue.checked }),
+      btnSave_Click: () => makeRequest(fiscalRoutes.config.setLocalQueueParameters, { fmNumber: this.fm, useLocalQueue: this.c.chkUseLocalQueue.checked }),
       btnTestLoad_Click: async () => {
         if (await askYesNo("Внимание! Нагрузочное тестирование будет продолжаться до заполнения очереди! Продолжать?", "Подтверждение"))
-          await makeRequest("config/testQueueLoad/", null);
+          await makeRequest(fiscalRoutes.config.testQueueLoad, null);
       },
       btnClearLocalQueue_Click: async () => {
-        if (await askYesNo("Очистить локальную очередь?", "Подтверждение")) await makeRequest("config/clearLocalQueue/", null);
+        if (await askYesNo("Очистить локальную очередь?", "Подтверждение")) await makeRequest(fiscalRoutes.config.clearLocalQueue, null);
       },
     };
   }

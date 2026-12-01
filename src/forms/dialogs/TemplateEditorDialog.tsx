@@ -1,7 +1,7 @@
 import spec from "@/gen/TemplateEditorDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getArray, getBool, getObject, getString, has, type J } from "@/lib/json";
 import { messageBox, showError, showInfo, askYesNo } from "@/ui/window";
 import { InputDialog } from "./InputDialog";
@@ -43,7 +43,7 @@ export class TemplateEditorDialog extends WinDialog {
   private async loadTemplates() {
     this.currentTemplate = null;
     this.c.btnDelete.enabled = false;
-    const templates = await makeRequest("config/printTemplatesREST/", { method: "LIST", categoryId: this.c.cmbCategory.text });
+    const templates = await makeRequest(fiscalRoutes.config.printTemplatesREST, { method: "LIST", categoryId: this.c.cmbCategory.text });
     const selected = this.c.lstTemplates.selectedItem as PrintTemplateDTO | null;
     if (templates != null) {
       this.currentTemplates = getArray(templates, "templates").filter((t) => t && typeof t === "object").map((t: J) => PrintTemplateDTO.fromJson(t));
@@ -55,7 +55,7 @@ export class TemplateEditorDialog extends WinDialog {
   }
   private async loadTemplate() {
     if (this.c.lstTemplates.selectedIndex < 0) { this.currentTemplate = null; return; }
-    const response = await makeRequest("config/printTemplatesREST/", {
+    const response = await makeRequest(fiscalRoutes.config.printTemplatesREST, {
       method: "GET", categoryId: this.c.cmbCategory.text, templateId: (this.c.lstTemplates.selectedItem as PrintTemplateDTO).id,
     });
     if (response != null) {
@@ -71,7 +71,7 @@ export class TemplateEditorDialog extends WinDialog {
         checkXml(this.c.txtTemplate.text);
         const oldText = t.text;
         t.text = this.c.txtTemplate.text;
-        if (await makeRequest("config/printTemplatesREST/", { method: "SET", template: t.toJson() }) == null) { t.text = oldText; return false; }
+        if (await makeRequest(fiscalRoutes.config.printTemplatesREST, { method: "SET", template: t.toJson() }) == null) { t.text = oldText; return false; }
         await showInfo("Шаблон успешно сохранён.");
         if (loadTemplates) await this.loadTemplates();
       }
@@ -108,7 +108,7 @@ export class TemplateEditorDialog extends WinDialog {
           || await messageBox("Шаблон с таким ID уже существует. Перезаписать его?", "Подтверждение", "yesno", "question") === "yes") {
           const nt = new PrintTemplateDTO(this.c.cmbCategory.text, input.input, false);
           nt.text = this.c.txtTemplate.text;
-          if (await makeRequest("config/printTemplatesREST/", { method: "SET", template: nt.toJson() }) != null) {
+          if (await makeRequest(fiscalRoutes.config.printTemplatesREST, { method: "SET", template: nt.toJson() }) != null) {
             await showInfo("Шаблон успешно сохранён.");
             await this.loadTemplates();
             this.selectTemplate(nt);
@@ -120,7 +120,7 @@ export class TemplateEditorDialog extends WinDialog {
         const t = this.currentTemplate;
         if (t != null && await askYesNo(`Вы точно хотите удалить шаблон ${t.id}?`, "Удаление")) {
           t.text = null;
-          if (await makeRequest("config/printTemplatesREST/", { method: "SET", template: t.toJson() }) != null) {
+          if (await makeRequest(fiscalRoutes.config.printTemplatesREST, { method: "SET", template: t.toJson() }) != null) {
             await showInfo("Документ успешно удалён.");
             this.currentTemplate = null;
           }

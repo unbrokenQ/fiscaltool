@@ -1,7 +1,7 @@
 import spec from "@/gen/CloseFNDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getString, type J } from "@/lib/json";
 import { askYesNo, showError } from "@/ui/window";
 import { MainForm } from "../MainForm";
@@ -26,10 +26,10 @@ export class CloseFNDialog extends WinDialog {
           const password = this.c.txtPassword.text.trim();
           if (username) param.username = username;
           if (password) param.password = password;
-          if (await makeRequest("commons/closeFN/", param) != null) {
+          if (await makeRequest(fiscalRoutes.commons.closeFN, param) != null) {
             try {
               await new Promise((r) => setTimeout(r, 1000));
-              await makeRequest("commons/selfTest/", param);
+              await makeRequest(fiscalRoutes.commons.selfTest, param);
             } catch (e) { await showError(e); }
             this.close(true);
             await MainForm.instance.loadRegistrations();

@@ -1,7 +1,7 @@
 import spec from "@/gen/CloseShiftDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { askYesNo, showError, showInfo } from "@/ui/window";
 
 export class CloseShiftDialog extends WinDialog {
@@ -17,7 +17,7 @@ export class CloseShiftDialog extends WinDialog {
           const cashierName = this.c.txtCashierName.text.trim();
           if (!cashierName) throw new Error("Имя кассира не может быть пустым");
           if (await askYesNo("Точно хотите закрыть смену?")) {
-            if (await makeRequest("shifts/closeDay/", { cashierName, fmNumber: this.fmNumber }) != null) {
+            if (await makeRequest(fiscalRoutes.shifts.closeDay, { cashierName, fmNumber: this.fmNumber }) != null) {
               await showInfo("Смена закрыта");
               this.close(true);
             }

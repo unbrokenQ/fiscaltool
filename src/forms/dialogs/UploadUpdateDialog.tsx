@@ -1,7 +1,7 @@
 import spec from "@/gen/UploadUpdateDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getInt, getString } from "@/lib/json";
 import { messageBox, showError, showInfo } from "@/ui/window";
 import { fileSize, pickFile, readFileChunk } from "@/lib/files";
@@ -48,7 +48,7 @@ export class UploadUpdateDialog extends WinDialog {
           c.progressBar.value = 100;
           if (await messageBox("Обновление загружено. Установить?", "Обновление", "yesno", "question") !== "yes") return;
         }
-        const response = await makeRequest("config/uploadCustomUpdate/", { id: this.id, pos: this.position, data, isFinal }, { isBackground: true });
+        const response = await makeRequest(fiscalRoutes.config.uploadCustomUpdate, { id: this.id, pos: this.position, data, isFinal }, { isBackground: true });
         const status = getInt(response!, "status");
         if (status !== 0) {
           if (status === INTERNAL_ERROR) this.position = 0;

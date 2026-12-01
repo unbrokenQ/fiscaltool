@@ -1,7 +1,7 @@
 import spec from "@/gen/RestoreBackupDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { showError, showInfo } from "@/ui/window";
 import { MainForm } from "../MainForm";
 
@@ -21,12 +21,12 @@ export class RestoreBackupDialog extends WinDialog {
             password: this.c.txtPassword.text.trim(),
             servicePassword: this.c.txtServicePassword.text.trim(),
           };
-          if (await makeRequest("config/restoreBackup/", param) == null) return;
+          if (await makeRequest(fiscalRoutes.config.restoreBackup, param) == null) return;
           for (const k of Object.values(this.c)) k.enabled = false;
           await sleep(500);
           for (let i = 0; i < 20; i++) {
             await sleep(300);
-            if (await makeRequest("config/getCoreInfo/", null, { showError: false }) != null) break;
+            if (await makeRequest(fiscalRoutes.config.getCoreInfo, null, { showError: false }) != null) break;
           }
           await showInfo("Данные восстановлены");
           this.close(true);

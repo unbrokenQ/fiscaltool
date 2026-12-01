@@ -1,7 +1,7 @@
 import spec from "@/gen/RegistrationStep2Dialog.json";
 import type { Ctl, FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import type { J } from "@/lib/json";
 import { showError } from "@/ui/window";
 import { MainForm, isWindowsOrLinux } from "../MainForm";
@@ -151,7 +151,7 @@ export class RegistrationStep2Dialog extends WinDialog {
             param.cardCVC = c.txtCvc.text;
           }
           if (c.cmbBranding.selectedIndex > 0) param.branding = c.cmbBranding.text;
-          if (await makeRequest("commons/register/", param, { doNotUseFmNumber: true }) != null) {
+          if (await makeRequest(fiscalRoutes.commons.register, param, { doNotUseFmNumber: true }) != null) {
             this.close(true);
             await MainForm.instance.loadRegistrations();
           }

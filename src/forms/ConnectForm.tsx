@@ -1,7 +1,7 @@
 import rawSpec from "@/gen/ConnectForm.json";
 import type { FormSpec, Handlers } from "@/ui/form";
 import { FormModel } from "@/ui/form";
-import { RequestHelper, makeRequest } from "@/lib/api";
+import { RequestHelper, fiscalRoutes, makeRequest } from "@/lib/api";
 import { getSetting, saveSetting } from "@/lib/settings";
 import { commandLineArgs, invokeCmd, isTauri } from "@/lib/native";
 
@@ -85,7 +85,7 @@ export class ConnectForm {
     const sel = this.c.cmbUrl.selectedItem as Kv | null;
     if (this.c.cmbUrl.selectedIndex >= 0 && sel?.Key) url = sel.Key;
     RequestHelper.init(url);
-    const response = await makeRequest("config/getCoreInfo/", null);
+    const response = await makeRequest(fiscalRoutes.config.getCoreInfo, null);
     if (response != null) {
       const info: CoreInfo = {
         coreMode: String(response.coreMode),

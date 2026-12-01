@@ -2,7 +2,7 @@ import { useState } from "react";
 import spec from "@/gen/DocumentEditorDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { getArray, getString, type J } from "@/lib/json";
 import { askYesNo, messageBox, showError, showInfo } from "@/ui/window";
 import { Lbl, Num, TextBox } from "@/ui/kit";
@@ -103,14 +103,14 @@ export class DocumentEditorDialog extends WinDialog {
         const doc = this.currentDocument;
         if (!doc) return;
         doc.setSignature(new Uint8Array(8), 0);
-        if (await makeRequest("config/uploadQueueDocument/", {
+        if (await makeRequest(fiscalRoutes.config.uploadQueueDocument, {
           fmNumber: this.fm(false), id: this.currentDocumentId, document: bytesToBase64(doc.serialize(true, true)),
         }) != null) await showInfo("Документ успешно сохранён.");
       },
       btnDelete_Click: async () => {
         if (!this.currentDocument) return;
         if (!await askYesNo(`Вы точно хотите удалить документ ${this.currentDocumentId}?`, "Удаление", "warning")) return;
-        if (await makeRequest("config/uploadQueueDocument/", {
+        if (await makeRequest(fiscalRoutes.config.uploadQueueDocument, {
           fmNumber: this.fm(false), id: this.currentDocumentId, document: null, delete: true,
         }) != null) await showInfo("Документ успешно удалён.");
         await this.loadDocuments();
@@ -126,7 +126,7 @@ export class DocumentEditorDialog extends WinDialog {
 
   private async loadDocuments() {
     this.setButtons(false);
-    const documents = await makeRequest("config/getQueueDocuments/", { fmNumber: this.fm(true) });
+    const documents = await makeRequest(fiscalRoutes.config.getQueueDocuments, { fmNumber: this.fm(true) });
     if (documents != null) {
       this.c.lstDocuments.setItems(getArray(documents, "documents").filter((t) => t && typeof t === "object")
         .map((t: J) => String(Math.trunc(Number(t.id ?? 0)))));
@@ -135,7 +135,7 @@ export class DocumentEditorDialog extends WinDialog {
 
   private async loadDocument() {
     if (this.c.lstDocuments.selectedIndex < 0) return;
-    const document = await makeRequest("config/getQueueDocument/", {
+    const document = await makeRequest(fiscalRoutes.config.getQueueDocument, {
       fmNumber: this.fm(true), id: Number(String(this.c.lstDocuments.selectedItem)),
     });
     if (document != null) {

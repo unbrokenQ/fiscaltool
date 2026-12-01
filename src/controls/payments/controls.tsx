@@ -1,6 +1,6 @@
 import { UserCtl } from "@/ui/winform";
 import { getArray, getBool, getInt, getString, has, parseIntStrict, type J } from "@/lib/json";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import { showError } from "@/ui/window";
 import type { FormSpec } from "@/ui/form";
 import { specs } from "./specs";
@@ -279,7 +279,7 @@ type Kv = { Key: string; Value: string };
 class PayMobControl extends BasePaymentControl {
   constructor() { super(specs.PayMobControl); }
   async setConfig(config: J) {
-    const usb = await makeRequest("config/getUsbDevices", null);
+    const usb = await makeRequest(fiscalRoutes.config.getUsbDevices, null);
     if (usb != null) {
       const map = new Map<string, string>();
       for (const t of getArray(usb, "usbDevices") as J[]) map.set(String(t.id), String(t.name));

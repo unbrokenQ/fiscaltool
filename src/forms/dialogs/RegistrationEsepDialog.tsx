@@ -1,7 +1,7 @@
 import spec from "@/gen/RegistrationEsepDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import type { J } from "@/lib/json";
 import { showError } from "@/ui/window";
 import { uriToString } from "@/controls/payments/controls";
@@ -43,7 +43,7 @@ export class RegistrationEsepDialog extends WinDialog {
           if (!pin) throw new Error("Пин не может быть пустым");
           const param: J = { serviceUrl: url, login, password, registrationNumber: rnm, serialNumber, pin, vatFlag: this.c.chkVatFlag.checked };
           if (this.regData != null) param.fmNumber = this.regData.fmNumber;
-          if (await makeRequest("commons/register/", param) != null) {
+          if (await makeRequest(fiscalRoutes.commons.register, param) != null) {
             this.close(true);
             await MainForm.instance.loadRegistrations();
           }

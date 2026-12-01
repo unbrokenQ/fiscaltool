@@ -1,7 +1,7 @@
 import spec from "@/gen/ForcedCloseFNDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import type { J } from "@/lib/json";
 import { showError } from "@/ui/window";
 import { MainForm, isWindowsOrLinux } from "../MainForm";
@@ -58,10 +58,10 @@ export class ForcedCloseFNDialog extends WinDialog {
             param.cardPinCode = pinCode;
             param.cardCVC = cvc;
           }
-          if (await makeRequest("config/closeFNForced/", param) != null) {
+          if (await makeRequest(fiscalRoutes.config.closeFNForced, param) != null) {
             try {
               await new Promise((r) => setTimeout(r, 1000));
-              await makeRequest("commons/selfTest/", null);
+              await makeRequest(fiscalRoutes.commons.selfTest, null);
             } catch (e) { await showError(e); }
             await MainForm.instance.loadCoreInfo();
             this.close(true);

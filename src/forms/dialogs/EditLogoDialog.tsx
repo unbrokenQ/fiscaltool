@@ -1,7 +1,7 @@
 import spec from "@/gen/EditLogoDialog.json";
 import type { FormSpec } from "@/ui/form";
 import { WinDialog } from "@/ui/winform";
-import { makeRequest } from "@/lib/api";
+import { fiscalRoutes, makeRequest } from "@/lib/api";
 import type { J } from "@/lib/json";
 import { askYesNo, showError, showInfo } from "@/ui/window";
 import { pickFile, readFileBase64 } from "@/lib/files";
@@ -109,25 +109,25 @@ export class EditLogoDialog extends WinDialog {
       },
       "btnUpload.Click": async () => {
         const param = { fmNumber: this.fmNumber, logo: saveBitmap(this.logo!) };
-        if (await makeRequest("config/uploadPrinterLogo/", param) != null) {
+        if (await makeRequest(fiscalRoutes.config.uploadPrinterLogo, param) != null) {
           setTimeout(() => showInfo("Логотип установлен."));
           this.c.btnClear.enabled = true;
           try {
             await new Promise((r) => setTimeout(r, 1000));
-            await makeRequest("commons/selfTest/", param);
+            await makeRequest(fiscalRoutes.commons.selfTest, param);
           } catch (e) { await showError(e); }
         }
       },
       "btnClear.Click": async () => {
         if (!await askYesNo("Точно хотите удалить логотип?")) return;
         const param = { fmNumber: this.fmNumber };
-        if (await makeRequest("config/uploadPrinterLogo/", param) == null) return;
+        if (await makeRequest(fiscalRoutes.config.uploadPrinterLogo, param) == null) return;
         setTimeout(() => showInfo("Логотип удалён."));
         this.c.btnClear.enabled = false;
         this.setLogo(null);
         try {
           await new Promise((r) => setTimeout(r, 1000));
-          await makeRequest("commons/selfTest/", param);
+          await makeRequest(fiscalRoutes.commons.selfTest, param);
         } catch (e) { await showError(e); }
       },
       "btnLoadDefault.Click": () => this.setLogo(this.processLogo(this.defaultLogo)),
