@@ -44,23 +44,29 @@ function ErrorMark({ s, top, text }: { s: Spec; top: number; text: string }) {
     className="grid size-[14px] place-items-center rounded-full bg-[var(--app-danger)] text-[10px] font-bold leading-none text-white">!</span>;
 }
 
-/** Enabled = false у контейнера (GroupBox/Panel) делает недоступными все дочерние элементы, как в WinForms. */
-const ParentDisabled = React.createContext(false);
+function FlowErrorMark({ text }: { text: string }) {
+  return <span role="img" aria-label={text} title={text}
+    className="absolute -end-[18px] top-1/2 grid size-[14px] -translate-y-1/2 place-items-center rounded-full bg-(--app-danger) text-[10px] font-bold leading-none text-white">!</span>;
+}
 
-export function Control(props: { f: FormModel; s: Spec; noMenu?: boolean; zeroTop?: boolean }): React.ReactNode {
+/** Enabled = false у контейнера (GroupBox/Panel) делает недоступными все дочерние элементы, как в WinForms. */
+export const ParentDisabled = React.createContext(false);
+
+export function Control(props: { f: FormModel; s: Spec; noMenu?: boolean; zeroTop?: boolean; layout?: ControlBox }): React.ReactNode {
   const c = props.f.c[props.s.name];
   const parentDis = React.useContext(ParentDisabled);
   if (!c.visible) return null;
-  const box = { x: props.s.x, y: props.zeroTop ? 0 : c.top, w: props.s.w, h: c.height };
+  const box = props.layout ?? { x: props.s.x, y: props.zeroTop ? 0 : c.top, w: props.s.w, h: c.height };
   const el = <ControlInner {...props} box={box} disabled={!c.enabled || parentDis} parentDis={parentDis} />;
   if (!c.error) return el;
+  if (box.flow) return <>{el}<FlowErrorMark text={c.error} /></>;
   return <>{el}<ErrorMark s={props.s} top={c.top} text={c.error} /></>;
 }
 
 function FormTextBox({ f, s, box, disabled }: {
   f: FormModel;
   s: Spec;
-  box: { x: number; y: number; w: number; h: number };
+  box: ControlBox;
   disabled: boolean;
 }) {
   const c = f.c[s.name];
@@ -85,7 +91,9 @@ function FormTextBox({ f, s, box, disabled }: {
       mono={s.multiline && c.readOnly} inputEvents={inputEvents} /></span>;
 }
 
-type ControlBox = { x: number; y: number; w: number; h: number };
+/** Тон кнопки в экранах на flex/grid: главное действие, опасное действие или строка списка. */
+export type ButtonTone = "primary" | "danger" | "row";
+export type ControlBox = { x: number; y: number; w?: number | string; h: number | string; flow?: boolean; tone?: ButtonTone };
 
 function FormButton({ f, s, box, dis, noMenu }: {
   f: FormModel;
@@ -97,11 +105,12 @@ function FormButton({ f, s, box, dis, noMenu }: {
   const c = f.c[s.name];
   if (!noMenu && f.menus[s.name]) {
     const { menus } = f;
-    return <ContextMenuArea x={s.x} y={c.top} w={s.w} h={s.h} items={menus[s.name]}>
-      <Control f={f} s={{ ...s, x: 0 }} noMenu zeroTop /></ContextMenuArea>;
+    return <ContextMenuArea {...box} items={menus[s.name]}>
+      <Control f={f} s={s} noMenu layout={{ ...box, x: 0, y: 0 }} /></ContextMenuArea>;
   }
   return <span data-ctl={`${f.id}:${s.name}`} style={fontStyle(s)} className="contents">
-    <Btn {...box} disabled={dis} bold={s.font?.bold} className={s.font ? "" : undefined}
+    <Btn {...box} disabled={dis} solid={s.name === f.spec.accept || box.tone === "primary"} bold={s.font?.bold}
+      className={cn(s.font && "", box.flow && "px-3", box.tone === "danger" && "btn-danger", box.tone === "row" && "btn-row")}
       onMouseDown={(e) => f.fire(s.name, "MouseDown", e)} onMouseLeave={(e) => f.fire(s.name, "MouseLeave", e)}
       onClick={() => f.fire(s.name, "Click")}>
       <span style={fontStyle(s)}>{c.text}</span>
@@ -174,7 +183,7 @@ function CollectionControl({ f, s, box, dis }: { f: FormModel; s: Spec; box: Con
 function DisplayControl({ f, s, box, disabled, disableChildren }: {
   f: FormModel;
   s: Spec;
-  box: { x: number; y: number; w: number; h: number };
+  box: ControlBox;
   disabled: boolean;
   disableChildren: boolean;
 }) {
@@ -222,7 +231,7 @@ export function FormBody({ f, controls }: { f: FormModel; controls?: Spec[] }) {
   const ordered = order ? [...layout].sort((left, right) =>
     (order[left.name] ?? Infinity) - (order[right.name] ?? Infinity)
   ) : layout;
-  return <>{ordered.map((s) => <Control key={s.name} f={f} s={s} />)}</>;
+  return <div className="contents">{ordered.map((s) => <Control key={s.name} f={f} s={s} />)}</div>;
 }
 
 /** UserControl в Panel: относительный контейнер размером с разметку. */

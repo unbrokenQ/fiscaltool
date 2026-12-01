@@ -61,6 +61,11 @@ async function closeDialogs(p: Page, where: string) {
 
 console.log("▶ Подключение");
 await page.goto(APP); await pause(500);
+// Ввод в середину поля не сбивает курсор: «localhost» между «http://» и «:4445».
+await url().fill("http://:4445"); await url().focus();
+await url().evaluate((e: HTMLInputElement) => e.setSelectionRange(7, 7));
+await page.keyboard.type("localhost", { delay: 20 });
+check(await url().inputValue() === "http://localhost:4445", "ввод в середину адреса не сбивает курсор");
 expectNetError = true;
 await page.route("http://127.0.0.1:4999/**", (route) => route.abort("connectionrefused"));
 await url().fill("http://127.0.0.1:4999"); await page.getByRole("button", { name: "Соединение" }).click();
@@ -102,8 +107,8 @@ check(await page.evaluate(async () => {
   const family = style.fontFamily.split(",")[0].trim();
   const fonts = await document.fonts.load(`13px ${family}`, "Сервер ОФД");
   return fonts.length > 0 && fonts.every((font) => font.status === "loaded") &&
-    family.includes("Geist") && style.fontSize === "13px";
-}), "Geist загружается для кириллицы, базовый текст 13 px");
+    family.includes("Inter") && style.fontSize === "13px";
+}), "Inter загружается для кириллицы, базовый текст 13 px");
 
 const coreMode = (await page.getByText(/ядро на /).first().innerText()).split(" ядро на ")[0].trim().toUpperCase();
 const profiles = networkProfiles[coreMode as keyof typeof networkProfiles];

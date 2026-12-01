@@ -46,7 +46,7 @@ export class PaymentSystem {
   async showPanel(platform: string, pnl: Ctl) {
     pnl.content = null;
     this.panel = await getPaymentControl(platform, this.type, this.config);
-    pnl.content = this.panel?.view ?? null;
+    pnl.content = this.panel?.flowView ?? null;
   }
   toJson(): J {
     if (this.panel) this.config = this.panel.getConfig();

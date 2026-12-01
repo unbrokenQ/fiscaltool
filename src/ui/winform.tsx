@@ -1,6 +1,7 @@
 import * as React from "react";
 import { devlog } from "@/lib/devlog";
 import { TITLEBAR_HEIGHT, win } from "@/lib/native";
+import { FlowFields } from "./FlowFields";
 import { FormBody, FormModel, type FormSpec, type Handlers, type Ctl } from "./form";
 import { openDialog } from "./host";
 import { Win } from "./window";
@@ -57,4 +58,6 @@ export abstract class UserCtl {
   protected handlers(): Handlers { return {}; }
   get height() { return this.f.spec.height; }
   get view(): React.ReactNode { return <div className="absolute inset-0"><Bound f={this.f} /></div>; }
+  /** Те же контролы строками сетки «подпись — поле» для экранов на flex/grid. */
+  get flowView(): React.ReactNode { return <FlowFields f={this.f} />; }
 }

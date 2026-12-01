@@ -3,12 +3,7 @@
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
 
-@font-face {
-  font-family: Geist;
-  src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
+@import "@fontsource-variable/inter/opsz.css";
 
 @font-face {
   font-family: "Geist Mono";
@@ -18,50 +13,74 @@
 }
 
 @theme inline {
-  --text-ui-small: 12px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  /* Плотный рабочий инструмент: текст 13 px, контролы 32 px (≈ 2,5 × кегль), шаг отступов 4 px. */
+  --text-ui-small: 0.75rem;
+  --text-ui-small--line-height: 1.3333;
   --text-ui-body: var(--ui-font-size);
-  --text-ui-title: 15px;
+  --text-ui-body--line-height: var(--ui-line-height);
+  --text-ui-input: var(--ui-font-size);
+  --text-ui-input--line-height: var(--ui-line-height);
+  --text-ui-title: 0.9375rem;
+  --text-ui-title--line-height: 1.4;
+  --text-ui-section: 1.125rem;
+  --text-ui-section--line-height: 1.3333;
+  --spacing-control: 32px;
+  --spacing-control-sm: 28px;
+  --spacing-control-lg: 36px;
   --font-mono: var(--ui-font-mono);
 }
 
 :root {
-  /* GitHub Primer (light default / dark default). Тема: <html data-theme="light|dark">, без атрибута — системная. */
   color-scheme: light dark;
   --ui-spacing: 3px;
-  --ui-radius: 6px;
-  --ui-font-size: 13px;
-  --ui-line-height: 1.35;
-  --ui-font-sans: Geist, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-radius: 8px;
+  --ui-font-size: 0.8125rem;
+  --ui-line-height: 1.3846;
+  --ui-font-sans: "Inter Variable", Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   --ui-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --ui-background: light-dark(#ffffff, #0d1117);
-  --ui-foreground: light-dark(#1f2328, #f0f6fc);
-  --ui-muted: light-dark(#f6f8fa, #151b23);
-  --ui-muted-foreground: light-dark(#59636e, #9198a1);
-  --ui-border: light-dark(#d1d9e0, #3d444d);
-  --ui-input: var(--ui-border);
-  --ui-primary: light-dark(#0969da, #1f6feb);
-  --ui-primary-foreground: #ffffff;
-  --ui-destructive: light-dark(#d1242f, #f85149);
-  --ui-ring: light-dark(#0969da4d, #1f6feb66);
-  --ui-ring-border: light-dark(#0969da, #1f6feb);
-  --ui-overlay: light-dark(#1f232833, #01040999);
-  --ui-shadow: 0 1px 0 light-dark(#1f23280a, #0104093d), 0 8px 24px light-dark(#424a5333, #010409cc);
+  /* Роли цвета (как в Vercel / Supabase): нейтральные поверхности несут почти весь интерфейс,
+     оранжевый — только главное действие, фокус и метка активного раздела,
+     красный / зелёный / жёлтый / синий — только состояния (ошибка, успех, внимание, справка). */
+  --app-base: light-dark(#f9f9f9, #0a0a0a);
+  --app-raised: light-dark(#ffffff, #1f1f1f);
+  --app-heat: #fa5d19;
+  --app-heat-tint: light-dark(#fa5d1914, #fa5d1929);
+  --app-info: light-dark(#2458cc, #7ca8ff);
+  --ui-background: light-dark(#ffffff, #171717);
+  --ui-foreground: light-dark(#262626, #f5f5f5);
+  --ui-muted: light-dark(#fbfbfb, #141414);
+  --ui-muted-foreground: light-dark(#595959, #a3a3a3);
+  --ui-border: light-dark(#e8e8e8, #333333);
+  --ui-input: light-dark(#8f8f8f, #707070);
+  --ui-primary: var(--app-heat);
+  --ui-primary-foreground: #171717;
+  --ui-destructive: light-dark(#b3261a, #ff7567);
+  --ui-ring: #fa5d1966;
+  --ui-ring-border: light-dark(#bc430f, #fa5d19);
+  --ui-overlay: light-dark(#26262652, #00000099);
+  --ui-shadow: 0 1px 2px #0000000a, 0 12px 28px light-dark(#26262614, #00000040);
 
-  --app-bg: light-dark(#f6f8fa, #010409);          /* заголовок окна, «хром» */
+  --app-bg: var(--ui-muted);
   --app-panel: var(--ui-background);
   --app-border: var(--ui-border);
-  --app-btn: light-dark(#f6f8fa, #212830);
-  --app-btn-hover: light-dark(#eff2f5, #262c36);
-  --app-btn-active: light-dark(#e6eaef, #2a313c);
+  --app-btn: light-dark(#0000000a, #ffffff0a);
+  --app-btn-hover: light-dark(#0000000f, #ffffff0f);
+  --app-btn-active: light-dark(#00000012, #ffffff12);
   --app-btn-border: var(--ui-border);
-  --app-hover: light-dark(#818b981a, #656c761a);
+  --app-hover: var(--app-btn-hover);
   --app-danger: var(--ui-destructive);
-  --app-attention: light-dark(#9a6700, #d29922);
-  --app-accent-fg: light-dark(#0969da, #4493f8);
-  --app-motion-fast: 110ms;
-  --app-motion-normal: 140ms;
-  --app-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --app-danger-tint: light-dark(#b3261a0f, #ff75671a);
+  --app-danger-border: light-dark(#b3261a40, #ff756740);
+  --app-success: light-dark(#1a7f37, #42c366);
+  --app-selected: light-dark(#0000000d, #ffffff12);
+  --app-attention: light-dark(#805800, #ecb730);
+  --app-accent-fg: var(--ui-ring-border);
+  --app-motion-fast: 150ms;
+  --app-motion-normal: 200ms;
+  --app-motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -70,29 +89,34 @@ html, body, #root { height: 100%; margin: 0; }
 body {
   font-family: var(--ui-font-sans);
   font-size: var(--ui-font-size);
-  line-height: 1.35;
-  background: var(--app-panel);
+  line-height: var(--ui-line-height);
+  background: var(--app-base);
   color: var(--ui-foreground);
   overflow: hidden;
   user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   cursor: default;
 }
 input, textarea { user-select: text; }
 
-[data-slot="button"] { font-weight: 400; }
-/* Кнопки в стиле GitHub: серый фон, рамка, затемнение при наведении. */
+[data-slot="button"] { font-weight: 500; }
 [data-slot="button"]:not([data-variant]) {
   background: var(--app-btn);
   border: 1px solid var(--app-btn-border);
   color: var(--ui-foreground);
-  box-shadow: 0 1px 0 light-dark(#1f23280a, #0000);
-  transition: background-color 80ms ease;
+}
+[data-variant="solid"]:is([data-slot="button"], [data-slot="alert-dialog-close"]):not(:disabled) {
+  box-shadow: inset 0 -4px 8px #ffffff24, 0 2px 4px #fa5d1933;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"] { transition: background-color var(--app-motion-fast) var(--app-motion-ease); }
 }
 [data-slot="button"]:not([data-variant]):hover:not(:disabled) { background: var(--app-btn-hover); }
 [data-slot="button"]:not([data-variant]):active:not(:disabled) { background: var(--app-btn-active); }
 [data-slot="button"]:disabled { color: var(--ui-muted-foreground); opacity: 0.65; }
 :focus-visible { outline: 2px solid var(--ui-ring-border); outline-offset: -1px; }
-::selection { background: light-dark(#0969da33, #1f6feb55); }
+::selection { background: #fa5d1966; }
 /* Тонкие скроллбары в цвет темы. */
 * { scrollbar-width: thin; scrollbar-color: var(--ui-border) transparent; }
 [data-slot="button"][data-pending] { cursor: progress; }
@@ -102,6 +126,16 @@ input, textarea { user-select: text; }
 }
 [data-slot="select-trigger"] { justify-content: space-between; }
 [data-slot="textarea"] { min-height: 0; resize: none; }
+/* Опасное действие: красный текст и рамка, заливка только при наведении. */
+[data-slot="button"].btn-danger:not(:disabled) { color: var(--app-danger); border-color: var(--app-danger-border); background: transparent; }
+[data-slot="button"].btn-danger:hover:not(:disabled) { background: var(--app-danger-tint); }
+/* Строка списка действий: во всю ширину, без рамки, подпись слева. */
+[data-slot="button"].btn-row { width: 100%; justify-content: flex-start; border: 0; border-radius: 0; background: transparent; padding-inline: 16px; text-align: start; }
+[data-slot="button"].btn-row:hover:not(:disabled) { background: var(--app-hover); }
+[data-slot="button"].btn-row::after { content: "›"; margin-inline-start: auto; color: var(--ui-muted-foreground); font-size: 1rem; line-height: 1; }
+/* Счётчик тянется по высоте контрола (в UI SDK его части зафиксированы на 24 px). */
+[data-slot="number-input-group"] > :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"], [data-slot="number-input-control"]) { height: auto; }
+[data-slot="number-input-group"] > :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]) { width: auto; aspect-ratio: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .section-tab[data-selected]::before {

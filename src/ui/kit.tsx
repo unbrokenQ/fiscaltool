@@ -41,6 +41,20 @@ import { cn } from "@/lib/utils";
 import { at, type Box } from "./box";
 
 export type Item = string | { value: string; label: string };
+
+/**
+ * Текст поля ввода, обновляемый сразу в событии ввода.
+ * Модель формы оповещает React через microtask, то есть уже после события. Если отдавать полю
+ * только значение модели, React на мгновение возвращает в DOM старый текст и курсор прыгает в конец.
+ * Значение, пришедшее из модели (загрузка, нормализация, отказ), заменяет черновик.
+ */
+function useDraft(value: string, onChange?: (v: string) => void) {
+  const [draft, setDraft] = React.useState(value);
+  const [synced, setSynced] = React.useState(value);
+  if (value !== synced) { setSynced(value); setDraft(value); }
+  const change = (v: string) => { setDraft(v); setSynced(v); onChange?.(v); };
+  return [draft, change] as const;
+}
 const val = (i: Item) => (typeof i === "string" ? i : i.value);
 const lab = (i: Item) => (typeof i === "string" ? i : i.label);
 
@@ -115,11 +129,12 @@ export function TextBox(
     inputEvents?: Pick<React.DOMAttributes<HTMLInputElement | HTMLTextAreaElement>, "onKeyUp" | "onMouseUp" | "onInput">;
   },
 ) {
+  const [text, setText] = useDraft(p.value ?? "", p.onChange);
   if (p.hidden) return null;
   const common = {
     ...p.inputEvents,
     "aria-label": p.label,
-    value: p.value ?? "",
+    value: text,
     readOnly: p.readOnly,
     disabled: p.disabled,
     maxLength: p.maxLength,
@@ -138,7 +153,7 @@ export function TextBox(
           p.mono && "font-mono text-ui-small",
           p.className,
         )}
-        onChange={(e) => p.onChange?.(e.currentTarget.value)}
+        onChange={(e) => setText(e.currentTarget.value)}
       />
     );
   }
@@ -148,7 +163,7 @@ export function TextBox(
       type={p.password ? "password" : "text"}
       style={{ ...at(p), height: p.h ?? 23 }}
       className={cn("px-2 text-ui-body", p.mono && "font-mono", p.className)}
-      onChange={(e) => p.onChange?.(e.currentTarget.value)}
+      onChange={(e) => setText(e.currentTarget.value)}
     />
   );
 }
@@ -207,6 +222,18 @@ export function EditCombo(
     onOpen?: () => void;
   },
 ) {
+  const value = p.value ?? "";
+  // Управляемый Autocomplete рисует поле из своего хранилища, которое догоняет value только
+  // на следующем рендере: промежуточный рендер со старым текстом сбрасывает курсор в конец.
+  // Поэтому при вводе поле неуправляемое, а значение, заданное моделью (загрузка, выбор адреса),
+  // пересоздаёт его с новым текстом.
+  const [typed, setTyped] = React.useState(value);
+  const [seen, setSeen] = React.useState(value);
+  const [epoch, setEpoch] = React.useState(0);
+  if (value !== seen) {
+    setSeen(value);
+    if (value !== typed) { setTyped(value); setEpoch(epoch + 1); }
+  }
   if (p.hidden) return null;
   return (
     <div
@@ -214,8 +241,9 @@ export function EditCombo(
       className={cn("flex", p.className)}
     >
       <Autocomplete
-        value={p.value ?? ""}
-        onValueChange={(v) => p.onChange(v)}
+        key={epoch}
+        defaultValue={value}
+        onValueChange={(v) => { setTyped(v); p.onChange(v); }}
         disabled={p.disabled}
         filter={false}
         onOpenChange={(open, d) => {
@@ -426,7 +454,7 @@ export function Grid(
   };
   return (
     <div style={at(p)} className={cn(
-      "overflow-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) focus-within:ring-2 focus-within:ring-(--ui-ring)",
+      "overflow-auto rounded-lg border border-(--ui-border) bg-(--ui-background) focus-within:ring-2 focus-within:ring-(--ui-ring)",
       p.className,
     )}>
       <table role="grid" aria-label={p.label} tabIndex={0}
@@ -447,7 +475,7 @@ export function Grid(
               <th
                 key={c.header}
                 style={{ width: c.width }}
-                className="h-6 truncate border-b border-r border-(--app-border) px-2 text-left font-normal text-(--ui-muted-foreground) last:border-r-0"
+                className="h-8 truncate border-b border-(--app-border) px-3 text-start text-ui-small font-medium text-(--ui-muted-foreground)"
               >
                 {c.header}
               </th>
@@ -462,16 +490,16 @@ export function Grid(
               onMouseDown={() => p.onSelect(i)}
               onDoubleClick={() => p.onDoubleClick?.(i)}
               className={cn(
-                "h-5.5",
+                "h-8",
                 i === p.selected
-                  ? "bg-(--ui-primary) text-(--ui-primary-foreground)"
-                  : "hover:bg-(--ui-muted)",
+                  ? "bg-(--app-selected) font-medium"
+                  : "hover:bg-(--app-hover)",
               )}
             >
               {r.cells.map((c, j) => (
                 <td
                   key={j}
-                  className="truncate border-b border-(--app-border) px-2"
+                  className="truncate border-b border-(--app-border) px-3"
                 >
                   {c}
                 </td>
@@ -504,7 +532,7 @@ export function ListBoxCtl(
       }}
       style={at(p)}
       className={cn(
-        "overflow-y-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) p-1 text-ui-body",
+        "overflow-y-auto rounded-md border border-(--ui-input) bg-(--ui-background) p-1 text-ui-body",
         p.className,
       )}
     >
@@ -513,7 +541,7 @@ export function ListBoxCtl(
           key={val(i)}
           value={val(i)}
           className={cn(
-            "flex h-5.5 cursor-default items-center rounded-sm px-2 data-highlighted:bg-(--ui-muted) data-selected:bg-(--ui-primary) `data-selected:text-(--ui-primary-foreground)",
+            "flex h-5.5 cursor-default items-center rounded-sm px-2 data-highlighted:bg-(--app-hover) data-selected:bg-(--app-selected) data-selected:font-medium",
             p.itemClassName,
           )}
         >

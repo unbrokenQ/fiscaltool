@@ -67,7 +67,7 @@ export function App() {
   if (!phase) return null;
   const title = phase.kind === "connect" ? phase.form.f.title : (phase.form.f.title || MAIN_TITLE);
   return (
-    <div className="flex h-full flex-col bg-[var(--app-panel)]">
+    <div className="flex h-full flex-col bg-(--app-base)">
       <TitleBar title={title} />
       <div className="relative min-h-0 flex-1">
         {phase.kind === "connect" ? <ConnectView key="c" form={phase.form} /> : <MainView key="m" form={phase.form} />}

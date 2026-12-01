@@ -57,9 +57,9 @@ export type Icon = "error" | "info" | "warning" | "question";
 export type Answer = "ok" | "yes" | "no";
 const icons: Record<Icon, React.ReactNode> = {
   error: <CircleX className="size-8 shrink-0 text-[var(--app-danger)]" />,
-  info: <Info className="size-8 shrink-0 text-[var(--ui-primary)]" />,
+  info: <Info className="size-8 shrink-0 text-(--app-info)" />,
   warning: <CircleAlert className="size-8 shrink-0 text-[var(--app-attention)]" />,
-  question: <CircleHelp className="size-8 shrink-0 text-[var(--ui-primary)]" />,
+  question: <CircleHelp className="size-8 shrink-0 text-(--app-info)" />,
 };
 
 function MessageBoxFrame({ onClose, children }: { onClose: (answer: Answer | undefined) => void; children: React.ReactNode }) {

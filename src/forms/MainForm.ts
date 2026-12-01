@@ -500,7 +500,7 @@ export class MainForm {
         }
       } catch (e) { console.error(e); }
     } else this.printerPanel = null;
-    this.c.pnlPrinterSettings.content = this.printerPanel?.view ?? null;
+    this.c.pnlPrinterSettings.content = this.printerPanel?.flowView ?? null;
   }
 
   private async btnPrinterFont_Click() {

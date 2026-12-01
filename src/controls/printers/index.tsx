@@ -11,6 +11,7 @@ import atolSpec from "@/gen/AtolPrinterControl.json";
 
 export interface IPrinterControl {
   readonly view: React.ReactNode;
+  readonly flowView: React.ReactNode;
   setOptions(options: J): void;
   setConfig(config: J): void;
   getConfig(config: J): void;

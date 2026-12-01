@@ -13,14 +13,27 @@ export async function layoutIssues(page: Page, where: string): Promise<string[]>
       const r = e.getBoundingClientRect();
       // 1) содержимое (элементы и текст) за правой/нижней границей рамки
       let right = 0;
+      // Правая граница видимой части: обрезающий предок внутри рамки (overflow ≠ visible) прячет то, что за ним.
+      const clipRight = (n: Node) => {
+        let edge = Infinity;
+        for (let a = n.parentElement; a && a !== e; a = a.parentElement)
+          if (getComputedStyle(a).overflowX !== "visible") edge = Math.min(edge, a.getBoundingClientRect().right);
+        return edge;
+      };
       for (const d of e.querySelectorAll("*")) {
         if (d.matches("textarea[aria-hidden],input[type=hidden],[hidden]") || !visible(d)) continue;
         if (d.closest("[style*='position: absolute']") !== e) continue; // вложенные контролы проверятся сами
-        right = Math.max(right, d.getBoundingClientRect().right);
+        right = Math.max(right, Math.min(d.getBoundingClientRect().right, clipRight(d)));
       }
       if (!e.matches("input,textarea") && e.childNodes.length) {
-        const range = document.createRange(); range.selectNodeContents(e);
-        for (const rr of range.getClientRects()) if (rr.width > 0) right = Math.max(right, rr.right);
+        const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+          const owner = t.parentElement;
+          if (!owner || owner.closest("[style*='position: absolute']") !== e) continue;
+          const range = document.createRange(); range.selectNodeContents(t);
+          const edge = Math.min(clipRight(t), getComputedStyle(owner).overflowX !== "visible" ? owner.getBoundingClientRect().right : Infinity);
+          for (const rr of range.getClientRects()) if (rr.width > 0) right = Math.max(right, Math.min(rr.right, edge));
+        }
       }
       const isContainer = e.querySelector("[style*='position: absolute']");
       const clipsHorizontally = getComputedStyle(e).overflowX !== "visible";

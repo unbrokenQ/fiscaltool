@@ -82,19 +82,18 @@ const JsonContent = memo(function JsonContent({ text }: { text: string }) {
     <pre
       tabIndex={0}
       aria-label="Содержимое JSON"
-      className="min-h-0 flex-1 select-text overflow-auto text-ui-body leading-5 [font-family:var(--ui-font-mono)]"
+      className="min-h-0 min-w-0 flex-1 select-text overflow-x-hidden overflow-y-auto overscroll-x-none text-ui-body leading-5 [font-family:var(--ui-font-mono)]"
     >
-      <code className="block w-max min-w-full">
+      <code className="block min-w-0">
         {lines.map((line, index) => (
-          <span key={line.start} className="block hover:bg-(--ui-muted)">
+          <span key={line.start} className="grid min-h-5 grid-cols-[2.5rem_minmax(0,1fr)]">
             <span
               aria-hidden="true"
-              className="inline-block min-w-10 select-none pr-3 text-right text-(--ui-muted-foreground)"
+              className="select-none pr-3 text-right text-(--ui-muted-foreground)"
             >
               {index + 1}
             </span>
-            <span className="pr-3">{highlight(line.text)}</span>
-            {index < lines.length - 1 ? "\n" : null}
+            <span className="whitespace-pre-wrap pr-3 [overflow-wrap:anywhere]">{highlight(line.text)}</span>
           </span>
         ))}
       </code>
@@ -116,9 +115,9 @@ export function JsonView({
       data-ctl={controlId}
       style={style}
       aria-label="Ответ сервиса"
-      className="flex flex-col overflow-hidden rounded-md border border-(--ui-border) bg-(--ui-background)"
+      className="flex flex-col overflow-hidden rounded-lg border border-(--ui-border) bg-(--ui-background)"
     >
-      <header className="flex shrink-0 items-center gap-2 border-b border-(--ui-border) bg-(--ui-muted) px-3 py-2">
+      <header className="flex shrink-0 items-center gap-2 border-b border-(--ui-border) bg-(--app-raised) px-3 py-2">
         <span className="font-semibold">Ответ сервиса</span>
         <span className="rounded border border-(--ui-border) px-1 font-mono text-[10px] text-(--ui-muted-foreground)">
           JSON

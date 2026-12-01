@@ -1,6 +1,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { DateInput } from "@ui-sdk/react/date-input";
 import type { FormModel } from "@/ui/form";
+import { Card, PageHeader } from "@/ui/PageHeader";
 
 const reportActions = [
   "btnPrintXReport",
@@ -9,7 +10,7 @@ const reportActions = [
   "btnPrintTotalsReport",
 ];
 
-function ReportButton({ f, name }: { f: FormModel; name: string }) {
+function ReportButton({ f, name, wide = true }: { f: FormModel; name: string; wide?: boolean }) {
   const control = f.c[name];
   if (!control.visible) return null;
 
@@ -17,7 +18,7 @@ function ReportButton({ f, name }: { f: FormModel; name: string }) {
     <Button
       type="button"
       data-ctl={`${f.id}:${name}`}
-      className="h-auto min-h-8 w-full justify-start px-3 py-1 text-left text-ui-body whitespace-normal"
+      className={wide ? "btn-row h-auto min-h-control py-1.5 text-ui-body whitespace-normal" : "h-control px-3 text-ui-body"}
       title={control.text}
       disabled={!control.enabled}
       onMouseDown={(event) => f.fire(name, "MouseDown", event)}
@@ -40,7 +41,7 @@ function ReportDate({ f, name, labelName }: {
 
   return (
     <>
-      <span id={labelId} className="text-ui-body" style={label.style}>
+      <span id={labelId} className="text-ui-body text-(--ui-muted-foreground)" style={label.style}>
         {label.visible && label.text}
       </span>
       {control.visible ? (
@@ -53,7 +54,7 @@ function ReportDate({ f, name, labelName }: {
           onValueChange={(value) => {
             if (value) control.date = value;
           }}
-          className="h-8 w-full min-w-0 px-2 text-ui-body"
+          className="h-control w-full min-w-0 px-3 text-ui-input"
         />
       ) : <span />}
     </>
@@ -64,25 +65,25 @@ export function ReportsTab({ f }: { f: FormModel }) {
   const dateGroup = f.c.grpDateReports;
 
   return (
-    <div className="flex w-full max-w-96 flex-col gap-4 p-4">
-      <div className="flex flex-col gap-2">
-        {reportActions.map((name) => <ReportButton key={name} f={f} name={name} />)}
-      </div>
+    <div className="flex h-full min-w-0 flex-col gap-4 overflow-y-auto px-4 pt-2 pb-4">
+      <PageHeader title="Отчёты" />
+      <Card title="Печать" className="max-w-xl">
+        <div className="mt-2 divide-y divide-(--ui-border) overflow-hidden rounded-b-lg border-t border-(--ui-border)">
+          {reportActions.map((name) => <ReportButton key={name} f={f} name={name} />)}
+        </div>
+      </Card>
       {dateGroup.visible && (
-        <fieldset
-          data-ctl={`${f.id}:grpDateReports`}
-          disabled={!dateGroup.enabled}
-          className="min-w-0 rounded-md border border-(--ui-border) px-3 pb-3"
-        >
-          <legend className="px-1 text-ui-body font-semibold">{dateGroup.text}</legend>
-          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 pt-2">
+        <Card title={dateGroup.text} className="max-w-xl">
+          <fieldset data-ctl={`${f.id}:grpDateReports`} disabled={!dateGroup.enabled}
+            className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 pt-2 pb-3">
+            <legend className="sr-only">{dateGroup.text}</legend>
             <ReportDate f={f} name="dtReportsFrom" labelName="label28" />
             <ReportDate f={f} name="dtReportsTo" labelName="label29" />
-            <div className="col-span-full pt-1">
-              <ReportButton f={f} name="btnPrintShiftTotalsReport" />
+            <div className="col-start-2">
+              <ReportButton f={f} name="btnPrintShiftTotalsReport" wide={false} />
             </div>
-          </div>
-        </fieldset>
+          </fieldset>
+        </Card>
       )}
     </div>
   );
