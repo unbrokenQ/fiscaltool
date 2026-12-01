@@ -1,7 +1,6 @@
-import * as React from "react";
 import rawSpec from "@/gen/MainForm.json";
 import bundledNetworkProfiles from "../../src-tauri/resources/networkProfiles.KG.json";
-import { FormBody, FormModel, type FormSpec, type Handlers, type Spec } from "@/ui/form";
+import { FormModel, type FormSpec, type Handlers, type Spec } from "@/ui/form";
 import { RequestHelper, fiscalRoutes, makeRequest, type FiscalRoute } from "@/lib/api";
 import { getArray, getBool, getDecimal, getInt, getObject, getString, has, parseTime, stripStatus, timeToString, toJsonText, dateToStringShort, valueBool, type J } from "@/lib/json";
 import { invokeCmd, isTauri } from "@/lib/native";
@@ -24,12 +23,9 @@ import { TemplateEditorDialog } from "./dialogs/TemplateEditorDialog";
 import { IntegrationsEditorDialog } from "./dialogs/IntegrationsEditorDialog";
 import { AddPaymentSystemDialog } from "./dialogs/AddPaymentSystemDialog";
 import { saveTextFile } from "@/lib/files";
-import { MainFormTabs } from "./MainFormTabs";
 
 const spec = rawSpec as unknown as FormSpec;
 const tabControl = spec.controls.find((c) => c.type === "TabControl")!;
-const tabList = spec.controls.find((control) => control.name === "lstTabs")!;
-const TAB_X = tabControl.x + 4, TAB_Y = tabControl.y + 5;
 
 export const isWindowsOrLinux = (p: string) => p === "windows" || p === "linux";
 
@@ -55,6 +51,7 @@ export class MainForm {
   selectedTab = "tabService";
 
   private openedTabs = new Set<string>();
+  private initialNetworkConfig?: Promise<void>;
   private paymentSystems: PaymentSystem[] = [];
   private printerPanel: IPrinterControl | null = null;
   private currentPaymentSystem: PaymentSystem | null = null;
@@ -276,9 +273,10 @@ export class MainForm {
     }
     this.f.changed();
     await this.loadCoreInfo();
+    this.initialNetworkConfig = this.loadNetworkConfig();
     this.c.lstTabs.setItems(this.pages.map((p) => p.text ?? ""));
     this.c.lstTabs.selectedIndex = 0;
-    await this.loadNetworkConfig();
+    await this.initialNetworkConfig;
   }
 
   private async selectTab(name: string | undefined) {
@@ -287,11 +285,16 @@ export class MainForm {
     this.f.changed();
     const isEsep = this.coreMode === "ESEP" || this.c.chkEnableEsepCore.checked;
     if (name === "tabService") this.c.btnCheckLicense.visible = !isEsep;
+    await this.initialNetworkConfig;
+    if (this.selectedTab !== name) return;
     if (this.openedTabs.has(name)) return;
+    if (name === "tabRegistrations") {
+      if (await this.loadRegistrations()) this.openedTabs.add(name);
+      return;
+    }
     this.openedTabs.add(name);
     switch (name) {
       case "tabSmartCard": await this.loadSmartCards(); await this.loadExternalSmartCardReaders(); break;
-      case "tabRegistrations": await this.loadRegistrations(); break;
       case "tabSectionCounters": await this.loadSectionCounters(); break;
       case "tabWindowsCoreSettings": await this.loadWindowsCoreSettings(); break;
       case "tabWindowsModuleSettings": await this.loadWindowsModuleSettings(); break;
@@ -408,6 +411,7 @@ export class MainForm {
     }
     this.openedTabs.clear();
     await this.loadCoreInfo();
+    return response != null;
   }
 
   /* ------------------------------------------------ Принтер ------------------------------------------------ */
@@ -885,17 +889,4 @@ export class MainForm {
   }
 
   dispose() { RequestHelper.terminate(); instance = null; }
-}
-
-/** Вид главного окна: шапка, боковой список вкладок (lstTabs) и текущая TabPage. */
-export function MainFormView({ form }: { form: MainForm }) {
-  const f = form.f;
-  React.useSyncExternalStore(f.subscribe, f.snapshot);
-  React.useEffect(() => { form.load().catch((e) => showError(e)); return () => form.dispose(); }, [form]);
-  return (
-    <>
-      <FormBody f={f} controls={spec.controls.filter((c) => c !== tabControl && c !== tabList)} />
-      <MainFormTabs form={form} layout={tabList} panelLeft={TAB_X} panelTop={TAB_Y} />
-    </>
-  );
 }

@@ -5,11 +5,7 @@ import { FormBody, FormModel, type FormSpec, type Handlers, type Ctl } from "./f
 import { openDialog } from "./host";
 import { Win } from "./window";
 
-/** Подписка на модель формы: перерисовывает разметку при изменении любого контрола. */
-export function Bound({ f, controls }: { f: FormModel; controls?: FormSpec["controls"] }) {
-  React.useSyncExternalStore(f.subscribe, f.snapshot);
-  return <FormBody f={f} controls={controls} />;
-}
+import { Bound } from "./Bound";
 
 function Frame({ dlg }: { dlg: WinDialog<any> }) {
   const f = dlg.f;

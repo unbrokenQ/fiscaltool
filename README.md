@@ -48,6 +48,7 @@ bun run build          # только фронт (tsc + vite)
 ```bash
 bun run dev                                  # в соседнем терминале
 bun run e2e                                  # ядро http://localhost:4445
+bun run e2e:focus                            # порядок Tab во всех макетах без подключения к ядру
 CORE=http://10.0.0.5:4449 bun run e2e
 ```
 
@@ -66,8 +67,8 @@ CORE=http://10.0.0.5:4449 bun run e2e
 | Путь | Что это |
 |---|---|
 | `src/gen/*.json` | Сгенерированные описания форм: координаты, подписи, значения по умолчанию, колонки и привязки событий. Импортируются при сборке фронтенда. |
-| `tools/gen_layouts.py` | Генерирует описания форм из `InitializeComponent()` декомпилированных форм WinForms. |
-| `src/ui/form.tsx` | `FormBody` и `Control` превращают описания форм в общие компоненты из `src/ui/kit.tsx`. `Ctl` хранит состояние и поднимает события WinForms. Отключение `GroupBox` или `Panel` выключает и их дочерние контролы. |
+| `tools/gen_layouts.py` | Генерирует описания форм и порядок фокуса `tabOrder.json` из `InitializeComponent()` декомпилированных форм WinForms. |
+| `src/ui/formModel.ts`, `src/ui/FormControls.tsx` | Модель хранит состояние и поднимает события WinForms. `FormBody` и `Control` отображают описания форм через `src/ui/kit.tsx`. Отключение группы или панели выключает и вложенные контролы. |
 | `src/ui/winform.tsx` | `WinDialog` (Form + ShowDialog, AcceptButton по Enter, Esc закрывает) и `UserCtl` (UserControl). |
 | `src/ui/kit.tsx` | Абсолютно позиционированные обёртки над компонентами `@ui-sdk/react`. |
 | `src/forms/` | `ConnectForm`, `MainForm` (все вкладки) и `dialogs/` — 26 диалогов. |

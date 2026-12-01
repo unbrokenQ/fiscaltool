@@ -63,7 +63,7 @@ export function dateToStringShort(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-export const deepClone = <T,>(v: T): T => (v == null ? v : JSON.parse(JSON.stringify(v)));
+export const deepClone = <T,>(v: T): T => structuredClone(v);
 
 /* JToken.Value<T>(key): отсутствующий ключ или null → значение по умолчанию. */
 export const vStr = (o: J | null | undefined, key: string): string | null => {

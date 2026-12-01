@@ -31,8 +31,7 @@ export const win = {
     const noop = async () => {};
     const cw = window.innerWidth, ch = window.innerHeight;
     if (!isTauri || (width <= cw && height <= ch)) return noop;
-    const { LogicalSize } = await import("@tauri-apps/api/dpi");
-    const w = await currentWindow();
+    const [{ LogicalSize }, w] = await Promise.all([import("@tauri-apps/api/dpi"), currentWindow()]);
     await w.setSize(new LogicalSize(Math.max(width, cw), Math.max(height, ch)));
     await w.center();
     return async () => { await w.setSize(new LogicalSize(cw, ch)); await w.center(); };
@@ -44,8 +43,7 @@ export const win = {
   /** Подгоняет окно под клиентскую область формы WinForms (ClientSize) и центрирует его. */
   async fitClient(width: number, height: number) {
     if (!isTauri) return;
-    const { LogicalSize } = await import("@tauri-apps/api/dpi");
-    const w = await currentWindow();
+    const [{ LogicalSize }, w] = await Promise.all([import("@tauri-apps/api/dpi"), currentWindow()]);
     await w.setSize(new LogicalSize(width, height + TITLEBAR_HEIGHT));
     await w.center();
   },

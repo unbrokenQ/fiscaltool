@@ -1,6 +1,6 @@
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { FormBody, display, type Spec } from "@/ui/form";
-import { at } from "@/ui/kit";
+import { at } from "@/ui/box";
 import type { MainForm } from "./MainForm";
 import { ReportsTab } from "./ReportsTab";
 

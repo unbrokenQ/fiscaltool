@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, X } from "lucide-react";
 
 /** Сколько кнопка показывает результат копирования, прежде чем вернуть «Копировать». */
@@ -28,6 +28,80 @@ function highlight(line: string) {
   return parts;
 }
 
+function CopyResponse({ text }: { text: string }) {
+  const [feedback, setFeedback] = useState<{ status: "copied" | "failed" }>();
+  const copyState = feedback?.status ?? "idle";
+  const request = useRef(0);
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(undefined), COPY_FEEDBACK_MS);
+    return () => clearTimeout(timer);
+  }, [feedback]);
+
+  async function copy() {
+    const current = ++request.current;
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+    if (current === request.current) setFeedback({ status: ok ? "copied" : "failed" });
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        disabled={!text}
+        onClick={copy}
+        className="ml-auto grid rounded-md border border-(--app-btn-border) bg-(--app-btn) px-2 py-1 hover:enabled:bg-(--app-btn-hover) disabled:opacity-50"
+      >
+        {/* Все подписи в одной ячейке grid: ширина кнопки = самой длинной, при смене текста она не прыгает. */}
+        {(["idle", "copied", "failed"] as const).map((s) => (
+          <span key={s} aria-hidden={s !== copyState}
+            className={`col-start-1 row-start-1 flex items-center justify-center gap-1 transition-opacity duration-150 ${s === copyState ? "opacity-100" : "invisible opacity-0"} ${s === "copied" ? "text-[light-dark(#1a7f37,#3fb950)]" : s === "failed" ? "text-(--app-danger)" : ""}`}>
+            {s === "copied" && <Check className="size-3.5" />}
+            {s === "failed" && <X className="size-3.5" />}
+            {s === "idle" ? "Копировать" : s === "copied" ? "Скопировано" : "Ошибка"}
+          </span>
+        ))}
+      </button>
+      <span role="status" className="sr-only">
+        {copyState === "copied" ? "Скопировано" : copyState === "failed" ? "Не удалось скопировать" : ""}
+      </span>
+    </>
+  );
+}
+
+const JsonContent = memo(function JsonContent({ text }: { text: string }) {
+  if (!text) return <p className="p-3 text-(--ui-muted-foreground)">Здесь появится JSON после запроса к сервису.</p>;
+  let offset = 0;
+  const lines = text.split("\n").map((line) => {
+    const start = offset;
+    offset += line.length + 1;
+    return { text: line, start };
+  });
+  return (
+    <pre
+      tabIndex={0}
+      aria-label="Содержимое JSON"
+      className="min-h-0 flex-1 select-text overflow-auto text-ui-body leading-5 [font-family:var(--ui-font-mono)]"
+    >
+      <code className="block w-max min-w-full">
+        {lines.map((line, index) => (
+          <span key={line.start} className="block hover:bg-(--ui-muted)">
+            <span
+              aria-hidden="true"
+              className="inline-block min-w-10 select-none pr-3 text-right text-(--ui-muted-foreground)"
+            >
+              {index + 1}
+            </span>
+            <span className="pr-3">{highlight(line.text)}</span>
+            {index < lines.length - 1 ? "\n" : null}
+          </span>
+        ))}
+      </code>
+    </pre>
+  );
+});
+
 export function JsonView({
   text,
   style,
@@ -37,21 +111,6 @@ export function JsonView({
   style: CSSProperties;
   controlId: string;
 }) {
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  // Новый ответ сервиса — кнопка снова «Копировать».
-  useEffect(() => { clearTimeout(timer.current); setCopyState("idle"); }, [text]);
-  const lines = text ? text.split("\n") : [];
-
-  async function copy() {
-    let ok = true;
-    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
-    setCopyState(ok ? "copied" : "failed");
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopyState("idle"), COPY_FEEDBACK_MS);
-  }
-
   return (
     <section
       data-ctl={controlId}
@@ -64,52 +123,9 @@ export function JsonView({
         <span className="rounded border border-(--ui-border) px-1 font-mono text-[10px] text-(--ui-muted-foreground)">
           JSON
         </span>
-        <button
-          type="button"
-          disabled={!text}
-          onClick={copy}
-          className="ml-auto grid rounded-md border border-(--app-btn-border) bg-(--app-btn) px-2 py-1 hover:enabled:bg-(--app-btn-hover) disabled:opacity-50"
-        >
-          {/* Все подписи в одной ячейке grid: ширина кнопки = самой длинной, при смене текста она не прыгает. */}
-          {(["idle", "copied", "failed"] as const).map((s) => (
-            <span key={s} aria-hidden={s !== copyState}
-              className={`col-start-1 row-start-1 flex items-center justify-center gap-1 transition-opacity duration-150 ${s === copyState ? "opacity-100" : "invisible opacity-0"} ${s === "copied" ? "text-[light-dark(#1a7f37,#3fb950)]" : s === "failed" ? "text-(--app-danger)" : ""}`}>
-              {s === "copied" && <Check className="size-3.5" />}
-              {s === "failed" && <X className="size-3.5" />}
-              {s === "idle" ? "Копировать" : s === "copied" ? "Скопировано" : "Ошибка"}
-            </span>
-          ))}
-        </button>
-        <span role="status" className="sr-only">
-          {copyState === "copied" ? "Скопировано" : copyState === "failed" ? "Не удалось скопировать" : ""}
-        </span>
+        <CopyResponse key={text} text={text} />
       </header>
-      {lines.length ? (
-        <pre
-          tabIndex={0}
-          aria-label="Содержимое JSON"
-          className="min-h-0 flex-1 select-text overflow-auto text-ui-body leading-5 [font-family:var(--ui-font-mono)]"
-        >
-          <code className="block w-max min-w-full">
-            {lines.map((line, index) => (
-              <span key={index} className="block hover:bg-(--ui-muted)">
-                <span
-                  aria-hidden="true"
-                  className="inline-block min-w-10 select-none pr-3 text-right text-(--ui-muted-foreground)"
-                >
-                  {index + 1}
-                </span>
-                <span className="pr-3">{highlight(line)}</span>
-                {index < lines.length - 1 ? "\n" : null}
-              </span>
-            ))}
-          </code>
-        </pre>
-      ) : (
-        <p className="p-3 text-(--ui-muted-foreground)">
-          Здесь появится JSON после запроса к сервису.
-        </p>
-      )}
+      <JsonContent text={text} />
     </section>
   );
 }

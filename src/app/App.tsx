@@ -1,10 +1,11 @@
 import * as React from "react";
-import { Bound } from "@/ui/winform";
+import { Bound } from "@/ui/Bound";
 import { DialogHost, ProgressHost, closeAllDialogs } from "@/ui/host";
 import { RequestHelper } from "@/lib/api";
 import { win } from "@/lib/native";
 import { ConnectForm, type CoreInfo } from "@/forms/ConnectForm";
-import { MainForm, MainFormView } from "@/forms/MainForm";
+import { MainForm } from "@/forms/MainForm";
+import { MainFormView } from "@/forms/MainFormView";
 import { TitleBar } from "./TitleBar";
 
 const MAIN_TITLE = "Конфигуратор фискального сервиса";

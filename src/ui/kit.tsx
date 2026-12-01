@@ -38,21 +38,7 @@ import {
 } from "@ui-sdk/react/menu";
 import { cn } from "@/lib/utils";
 
-export interface Box {
-  x: number;
-  y: number;
-  w?: number;
-  h?: number;
-  hidden?: boolean;
-  className?: string;
-}
-export const at = ({ x, y, w, h }: Box): React.CSSProperties => ({
-  position: "absolute",
-  left: x,
-  top: y,
-  width: w,
-  height: h,
-});
+import { at, type Box } from "./box";
 
 export type Item = string | { value: string; label: string };
 const val = (i: Item) => (typeof i === "string" ? i : i.value);
@@ -126,10 +112,12 @@ export function TextBox(
     autoFocus?: boolean;
     placeholder?: string;
     onBlur?: () => void;
+    inputEvents?: Pick<React.DOMAttributes<HTMLInputElement | HTMLTextAreaElement>, "onKeyUp" | "onMouseUp" | "onInput">;
   },
 ) {
   if (p.hidden) return null;
   const common = {
+    ...p.inputEvents,
     "aria-label": p.label,
     value: p.value ?? "",
     readOnly: p.readOnly,
@@ -437,11 +425,13 @@ export function Grid(
     );
   };
   return (
-    <div
-      style={at(p)}
-      tabIndex={0}
-      aria-label={p.label}
-      onKeyDown={(e) => {
+    <div style={at(p)} className={cn(
+      "overflow-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) focus-within:ring-2 focus-within:ring-(--ui-ring)",
+      p.className,
+    )}>
+      <table role="grid" aria-label={p.label} tabIndex={0}
+        className="w-full table-fixed border-collapse text-ui-body"
+        onKeyDown={(e) => {
         if (e.key === "ArrowDown") {
           e.preventDefault();
           move(1);
@@ -450,13 +440,7 @@ export function Grid(
           e.preventDefault();
           move(-1);
         }
-      }}
-      className={cn(
-        "overflow-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) outline-none focus-visible:ring-2 focus-visible:ring-(--ui-ring)",
-        p.className,
-      )}
-    >
-      <table className="w-full table-fixed border-collapse text-ui-body">
+        }}>
         <thead className="sticky top-0 z-1 bg-(--app-bg)">
           <tr>
             {p.columns.map((c) => (

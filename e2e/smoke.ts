@@ -73,10 +73,29 @@ if (await connectionError.isVisible()) {
 await page.unroute("http://127.0.0.1:4999/**");
 check(!(await tabsVisible()), "недоступное ядро → остаёмся на окне подключения");
 expectNetError = false;
+let releaseNetworkConfig!: () => void;
+const networkConfigGate = new Promise<void>((resolve) => { releaseNetworkConfig = resolve; });
+await page.route("**/fiscal/commons/getNetworkConfig/", async (route) => {
+  await networkConfigGate;
+  await route.continue();
+}, { times: 1 });
 await url().fill(CORE); await url().press("Enter"); await pause(1500);
 await drain(page, "connect");
 check(await tabsVisible(), `Enter (AcceptButton) подключает к ${CORE}`);
 if (!(await tabsVisible())) { await browser.close(); process.exit(1); }
+
+const registrationsTab = tabList().getByRole("tab", { name: "Регистрации", exact: true });
+const registrationRequest = page.waitForRequest(
+  "**/fiscal/commons/getAllRegistrations/",
+  { timeout: 10000 },
+).then(() => true, () => false);
+try {
+  await registrationsTab.click({ timeout: 5000 });
+} finally {
+  releaseNetworkConfig();
+}
+check(await registrationRequest, "регистрации загружаются после задержанных сетевых настроек");
+await tabList().getByRole("tab", { name: "Сервис", exact: true }).click();
 
 check(await page.evaluate(async () => {
   const style = getComputedStyle(document.body);

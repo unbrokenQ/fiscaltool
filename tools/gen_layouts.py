@@ -74,6 +74,9 @@ def parse(path):
         t = p.get("type")
         if t not in KEEP: return None
         d = {"name": n, "type": t}
+        tab_index = lit(p.get("TabIndex", ""))
+        if isinstance(tab_index, int):
+            d["tabIndex"] = tab_index
         loc = lit(p.get("Location", "new Point(0, 0)")); size = lit(p.get("Size", "new Size(0, 0)"))
         d["x"], d["y"] = loc; d["w"], d["h"] = size
         for k, v in p.items():
@@ -111,9 +114,25 @@ def parse(path):
 
 os.makedirs(out, exist_ok=True)
 names = []
+tab_order = {}
+
+def extract_tab_order(controls):
+    order = {}
+    for control in controls:
+        index = control.pop("tabIndex", None)
+        if index is not None:
+            order[control["name"]] = index
+        order.update(extract_tab_order(control.get("children", [])))
+    return order
+
 for path in sorted(glob.glob(os.path.join(root, "**", "*.cs"), recursive=True)):
     f = parse(path)
     if not f or not f["controls"]: continue
+    tab_order[f["name"]] = extract_tab_order(f["controls"])
     json.dump(f, open(os.path.join(out, f["name"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     names.append(f["name"])
+with open(os.path.join(out, "tabOrder.json"), "w", encoding="utf-8") as output:
+    output.write("{\n")
+    output.write(",\n".join(f" {json.dumps(name)}: {json.dumps(order, sort_keys=True)}" for name, order in sorted(tab_order.items())))
+    output.write("\n}\n")
 print(len(names), "forms:", " ".join(names))
