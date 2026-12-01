@@ -5,13 +5,16 @@ import { CircleAlert, CircleHelp, CircleX, Info, X } from "lucide-react";
 import { DialogState, NestedDialogs, openDialog } from "./host";
 import { devlog } from "@/lib/devlog";
 
-const titleBar = "flex h-8 shrink-0 items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-bg)] pl-3 text-[12px]";
-/** Появление и исчезновение окна: прозрачность + лёгкое масштабирование, фон — только прозрачность. */
+const dialogShell = "m-auto overflow-hidden rounded-lg border border-(--app-border) bg-(--app-panel) p-0 text-(--ui-foreground) shadow-(--ui-shadow) transition-[opacity,scale] duration-[var(--app-motion-normal,140ms)] ease-[var(--app-motion-ease,ease-out)] data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0 motion-reduce:transition-none";
+const dialogHeader = "flex h-8 shrink-0 items-center justify-between gap-2 border-b border-(--app-border) bg-(--ui-muted) pl-3";
+const dialogTitle = "m-0 min-w-0 truncate text-ui-title font-semibold";
+const dialogBody = "relative bg-(--app-panel)";
+const dialogActions = "flex justify-end gap-2 border-t border-(--app-border) bg-(--ui-muted) px-3 py-2";
+const closeBtn = "grid h-8 w-10 shrink-0 place-items-center text-(--ui-muted-foreground) hover:bg-(--app-hover) hover:text-(--ui-foreground) active:bg-(--app-btn-active)";
+
 /** Затемняет только нижнее окно стека: MessageBox поверх диалога не добавляет второй слой. */
-const backdrop = (nested: boolean) => (nested ? "bg-transparent " : "bg-[var(--ui-overlay)] ") + backdropCls;
-const backdropCls = "fixed inset-0 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none";
-const contentAnim = "transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0 motion-reduce:transition-none";
-const closeBtn = "grid h-8 w-10 place-items-center text-[var(--ui-muted-foreground)] hover:bg-[#e81123] hover:text-white";
+const backdropCls = "fixed inset-0 transition-opacity duration-[var(--app-motion-normal,140ms)] ease-[var(--app-motion-ease,ease-out)] data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none";
+const backdrop = (nested: boolean) => `${backdropCls} ${nested ? "bg-transparent" : "bg-(--ui-overlay)"}`;
 
 /** Модальная форма WinForms: заголовок, клиентская область width×height, AcceptButton (Enter) и CancelButton (Esc / ✕). */
 export function Win(props: {
@@ -30,7 +33,7 @@ export function Win(props: {
       onOpenChangeComplete={(open) => { if (!open) state.onClosed(); }}>
       <DialogBackdrop className={backdrop(state.nested)} />
       <DialogContent
-        className={contentAnim + " m-auto overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl"}
+        className={dialogShell}
         style={{ width }}
         onKeyDown={(e) => {
           if (e.key !== "Enter" || !onAccept) return;
@@ -40,11 +43,11 @@ export function Win(props: {
           onAccept();
         }}
       >
-        <div className={titleBar}>
-          <DialogTitle className="m-0 truncate text-[12px] font-normal">{title}</DialogTitle>
-          <button type="button" aria-label="Закрыть" className={closeBtn} onClick={onClose}><X className="size-4" /></button>
+        <div className={dialogHeader}>
+          <DialogTitle className={dialogTitle}>{title}</DialogTitle>
+          <button type="button" aria-label="Закрыть" className={closeBtn} onClick={onClose}><X aria-hidden="true" className="size-4" /></button>
         </div>
-        <div className="relative" style={{ width, height }}>{children}</div>
+        <div className={dialogBody} style={{ width, height }}>{children}</div>
         <NestedDialogs />
       </DialogContent>
     </Dialog>
@@ -77,13 +80,13 @@ export function messageBox(text: string, caption: string, buttons: "ok" | "yesno
   devlog.message(caption, text, icon);
   return openDialog<Answer>((close) => (
     <MessageBoxFrame onClose={(a) => close(a || (buttons === "ok" ? "ok" : "no"))}>
-      <AlertDialogContent className={contentAnim + " m-auto w-[420px] overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--app-panel)] p-0 shadow-2xl"}>
-        <div className={titleBar}><AlertDialogTitle className="m-0 text-[12px] font-normal">{caption}</AlertDialogTitle></div>
-        <div className="flex gap-3 px-4 py-4">
+      <AlertDialogContent className={`${dialogShell} w-[420px]`}>
+        <div className={`${dialogHeader} pr-3`}><AlertDialogTitle className={dialogTitle}>{caption}</AlertDialogTitle></div>
+        <div className={`${dialogBody} flex gap-3 p-4`}>
           {icons[icon]}
-          <AlertDialogDescription className="m-0 self-center whitespace-pre-wrap text-[12.5px] select-text">{text}</AlertDialogDescription>
+          <AlertDialogDescription className="m-0 self-center whitespace-pre-wrap text-ui-body select-text">{text}</AlertDialogDescription>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2">
+        <div className={dialogActions}>
           {buttons === "ok" ? (
             <AlertDialogClose data-variant="solid" value="ok" className="w-[75px]">ОК</AlertDialogClose>
           ) : (

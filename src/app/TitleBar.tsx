@@ -10,7 +10,7 @@ export function TitleBar({ title }: { title: string }) {
   const t = React.useSyncExternalStore(theme.subscribe, theme.get);
   const Icon = t === "light" ? Sun : t === "dark" ? Moon : Monitor;
   return (
-    <div data-tauri-drag-region className="flex h-8 shrink-0 select-none items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-bg)] pl-3 text-[12px] text-[var(--ui-foreground)]">
+    <div data-tauri-drag-region className="flex h-8 shrink-0 select-none items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-bg)] pl-3 text-ui-body text-[var(--ui-foreground)]">
       <span data-tauri-drag-region className="truncate">{title}</span>
       <div className="flex">
         <button type="button" aria-label={`Тема: ${THEME_LABEL[t]}`} title={`Тема: ${THEME_LABEL[t]} (нажмите, чтобы сменить)`}

@@ -3,22 +3,43 @@
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
 
+@font-face {
+  font-family: Geist;
+  src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme inline {
+  --text-ui-small: 12px;
+  --text-ui-body: var(--ui-font-size);
+  --text-ui-title: 15px;
+  --font-mono: var(--ui-font-mono);
+}
+
 :root {
   /* GitHub Primer (light default / dark default). Тема: <html data-theme="light|dark">, без атрибута — системная. */
   color-scheme: light dark;
   --ui-spacing: 3px;
   --ui-radius: 6px;
-  --ui-font-size: 12px;
+  --ui-font-size: 13px;
   --ui-line-height: 1.35;
-  --ui-font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans", Helvetica, Arial, sans-serif;
-  --ui-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ui-font-sans: Geist, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --ui-background: light-dark(#ffffff, #0d1117);
   --ui-foreground: light-dark(#1f2328, #f0f6fc);
   --ui-muted: light-dark(#f6f8fa, #151b23);
   --ui-muted-foreground: light-dark(#59636e, #9198a1);
   --ui-border: light-dark(#d1d9e0, #3d444d);
-  --ui-input: light-dark(#d1d9e0, #3d444d);
+  --ui-input: var(--ui-border);
   --ui-primary: light-dark(#0969da, #1f6feb);
   --ui-primary-foreground: #ffffff;
   --ui-destructive: light-dark(#d1242f, #f85149);
@@ -28,16 +49,19 @@
   --ui-shadow: 0 1px 0 light-dark(#1f23280a, #0104093d), 0 8px 24px light-dark(#424a5333, #010409cc);
 
   --app-bg: light-dark(#f6f8fa, #010409);          /* заголовок окна, «хром» */
-  --app-panel: light-dark(#ffffff, #0d1117);       /* клиентская область формы */
-  --app-border: light-dark(#d1d9e0, #3d444d);
+  --app-panel: var(--ui-background);
+  --app-border: var(--ui-border);
   --app-btn: light-dark(#f6f8fa, #212830);
   --app-btn-hover: light-dark(#eff2f5, #262c36);
   --app-btn-active: light-dark(#e6eaef, #2a313c);
-  --app-btn-border: light-dark(#d1d9e0, #3d444d);
+  --app-btn-border: var(--ui-border);
   --app-hover: light-dark(#818b981a, #656c761a);
-  --app-danger: light-dark(#d1242f, #f85149);
+  --app-danger: var(--ui-destructive);
   --app-attention: light-dark(#9a6700, #d29922);
   --app-accent-fg: light-dark(#0969da, #4493f8);
+  --app-motion-fast: 110ms;
+  --app-motion-normal: 140ms;
+  --app-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -45,7 +69,7 @@
 html, body, #root { height: 100%; margin: 0; }
 body {
   font-family: var(--ui-font-sans);
-  font-size: 12px;
+  font-size: var(--ui-font-size);
   line-height: 1.35;
   background: var(--app-panel);
   color: var(--ui-foreground);
@@ -70,7 +94,7 @@ input, textarea { user-select: text; }
 :focus-visible { outline: 2px solid var(--ui-ring-border); outline-offset: -1px; }
 ::selection { background: light-dark(#0969da33, #1f6feb55); }
 /* Тонкие скроллбары в цвет темы. */
-* { scrollbar-width: thin; scrollbar-color: light-dark(#d1d9e0, #3d444d) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--ui-border) transparent; }
 [data-slot="button"][data-pending] { cursor: progress; }
 [data-slot="select-trigger"], [data-slot="input"], [data-slot="autocomplete-input"],
 [data-slot="textarea"], [data-slot="number-input-group"], [data-slot="time-input"], [data-slot="date-input"] {
@@ -81,7 +105,7 @@ input, textarea { user-select: text; }
 
 @media (prefers-reduced-motion: no-preference) {
   .section-tab[data-selected]::before {
-    animation: section-tab-enter 110ms ease-out;
+    animation: section-tab-enter var(--app-motion-fast) var(--app-motion-ease);
   }
 
   /* Окна и затемнение анимируются transition'ами в src/ui/window.tsx (data-starting-style / data-ending-style).

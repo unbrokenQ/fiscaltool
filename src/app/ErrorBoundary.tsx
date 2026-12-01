@@ -13,10 +13,10 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     const { error } = this.state;
     if (!error) return this.props.children;
     return (
-      <div role="alert" className="flex h-full flex-col gap-2 overflow-auto bg-[var(--app-panel)] p-3 text-[12px]">
+      <div role="alert" className="flex h-full flex-col gap-2 overflow-auto bg-[var(--app-panel)] p-3 text-ui-body">
         <div className="font-semibold text-[var(--app-danger)]">Ошибка интерфейса</div>
         <div className="whitespace-pre-wrap">{error.message}</div>
-        {import.meta.env.DEV && <pre className="whitespace-pre-wrap text-[11px] text-[var(--ui-muted-foreground)]">{error.stack}</pre>}
+        {import.meta.env.DEV && <pre className="whitespace-pre-wrap text-ui-small text-[var(--ui-muted-foreground)]">{error.stack}</pre>}
         <button type="button" className="self-start rounded border border-[var(--app-border)] px-3 py-1 hover:bg-[var(--app-hover)]"
           onClick={() => location.reload()}>Перезапустить</button>
       </div>

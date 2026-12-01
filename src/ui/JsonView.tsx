@@ -88,7 +88,7 @@ export function JsonView({
         <pre
           tabIndex={0}
           aria-label="Содержимое JSON"
-          className="min-h-0 flex-1 select-text overflow-auto text-[12px] leading-5 [font-family:var(--ui-font-mono)]"
+          className="min-h-0 flex-1 select-text overflow-auto text-ui-body leading-5 [font-family:var(--ui-font-mono)]"
         >
           <code className="block w-max min-w-full">
             {lines.map((line, index) => (

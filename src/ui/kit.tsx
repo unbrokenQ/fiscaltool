@@ -75,7 +75,7 @@ export function Btn(
     <Button
       style={{ ...at(p), height: p.h ?? 23 }}
       className={cn(
-        "min-w-0 overflow-hidden whitespace-nowrap px-2 text-[12px]",
+        "min-w-0 overflow-hidden whitespace-nowrap px-2 text-ui-body",
         p.bold && "font-bold",
         p.className,
       )}
@@ -101,7 +101,7 @@ export function Lbl(
     <span
       style={{ ...at(p), whiteSpace: p.w ? "normal" : "nowrap" }}
       className={cn(
-        "text-[12px] leading-3.75",
+        "text-ui-body leading-3.75",
         p.bold && "font-semibold",
         p.muted && "text-(--ui-muted-foreground)",
         p.className,
@@ -146,8 +146,8 @@ export function TextBox(
         {...common}
         style={{ ...at(p), height: p.h }}
         className={cn(
-          "px-2 py-1 text-[12px]",
-          p.mono && "font-mono text-[11.5px]",
+          "px-2 py-1 text-ui-body",
+          p.mono && "font-mono text-ui-small",
           p.className,
         )}
         onChange={(e) => p.onChange?.(e.currentTarget.value)}
@@ -159,7 +159,7 @@ export function TextBox(
       {...common}
       type={p.password ? "password" : "text"}
       style={{ ...at(p), height: p.h ?? 23 }}
-      className={cn("px-2 text-[12px]", p.mono && "font-mono", p.className)}
+      className={cn("px-2 text-ui-body", p.mono && "font-mono", p.className)}
       onChange={(e) => p.onChange?.(e.currentTarget.value)}
     />
   );
@@ -191,11 +191,11 @@ export function DropDown(
       >
         <SelectTrigger
           aria-label={p.label}
-          className="h-full w-full min-w-0 overflow-hidden whitespace-nowrap px-2 text-[12px]"
+          className="h-full w-full min-w-0 overflow-hidden whitespace-nowrap px-2 text-ui-body"
         >
           <SelectValue className="min-w-0 truncate" />
         </SelectTrigger>
-        <SelectContent className="min-w-(--anchor-width) text-[12px]">
+        <SelectContent className="min-w-(--anchor-width) text-ui-body">
           {items.map((i) => (
             <SelectItem key={i.value} value={i.value} className="py-1">
               {i.label}
@@ -241,14 +241,14 @@ export function EditCombo(
       >
         <AutocompleteInput
           aria-label={p.label}
-          className="h-full min-w-0 flex-1 px-2 text-[12px]"
+          className="h-full min-w-0 flex-1 px-2 text-ui-body"
           spellCheck={false}
         />
         <AutocompleteTrigger
           aria-label="Показать варианты"
           className="h-full"
         />
-        <AutocompleteContent className="min-w-(--anchor-width) text-[12px]">
+        <AutocompleteContent className="min-w-(--anchor-width) text-ui-body">
           <AutocompleteList>
             {p.items.map((i) => (
               <AutocompleteItem key={i} value={i} className="py-1">
@@ -275,7 +275,7 @@ export function Check(
     <label
       style={{ ...at(p), height: p.h ?? 19 }}
       className={cn(
-        "flex items-center gap-1.5 text-[12px] whitespace-nowrap",
+        "flex items-center gap-1.5 text-ui-body whitespace-nowrap",
         p.disabled && "opacity-50",
         p.className,
       )}
@@ -310,7 +310,7 @@ export function RadioOpt(
       style={{ ...at(p), height: p.h ?? 19 }}
       className="flex items-center"
     >
-      <label className="flex items-center gap-1.5 text-[12px] whitespace-nowrap">
+      <label className="flex items-center gap-1.5 text-ui-body whitespace-nowrap">
         <Radio value="on">
           <RadioIndicator />
         </Radio>
@@ -348,7 +348,7 @@ export function Num(
       style={{ ...at(p), height: p.h ?? 23 }}
       className={p.className}
     >
-      <NumberInputGroup className="h-full w-full text-[12px]">
+      <NumberInputGroup className="h-full w-full text-ui-body">
         <NumberInputDecrement aria-label="Уменьшить" />
         <NumberInputControl
           aria-label={p.label}
@@ -380,7 +380,7 @@ export function TimeBox(
         onValueChange={(v) => {
           if (v) p.onChange(v);
         }}
-        className="h-full w-full px-2 text-[12px]"
+        className="h-full w-full px-2 text-ui-body"
       />
     </div>
   );
@@ -405,7 +405,7 @@ export function DateBox(
         onValueChange={(v) => {
           if (v) p.onChange(v);
         }}
-        className="h-full w-full px-2 text-[12px]"
+        className="h-full w-full px-2 text-ui-body"
       />
     </div>
   );
@@ -456,7 +456,7 @@ export function Grid(
         p.className,
       )}
     >
-      <table className="w-full table-fixed border-collapse text-[12px]">
+      <table className="w-full table-fixed border-collapse text-ui-body">
         <thead className="sticky top-0 z-1 bg-(--app-bg)">
           <tr>
             {p.columns.map((c) => (
@@ -480,7 +480,7 @@ export function Grid(
               className={cn(
                 "h-5.5",
                 i === p.selected
-                  ? "bg-(--ui-primary) `text-(--ui-primary-foreground)"
+                  ? "bg-(--ui-primary) text-(--ui-primary-foreground)"
                   : "hover:bg-(--ui-muted)",
               )}
             >
@@ -520,7 +520,7 @@ export function ListBoxCtl(
       }}
       style={at(p)}
       className={cn(
-        "overflow-y-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) p-1 text-[12px]",
+        "overflow-y-auto rounded-[5px] border border-(--ui-input) bg-(--ui-background) p-1 text-ui-body",
         p.className,
       )}
     >
@@ -548,11 +548,11 @@ export function GroupBox(
     <fieldset
       style={at(p)}
       className={cn(
-        "m-0 rounded-md border border-(--app-border p-0",
+        "m-0 rounded-md border border-(--app-border) p-0",
         p.className,
       )}
     >
-      <legend className="ml-2 px-1 text-[12px] text-(--ui-muted-foreground">
+      <legend className="ml-2 px-1 text-ui-body text-(--ui-muted-foreground">
         {p.title}
       </legend>
       <div className="absolute inset-0">{p.children}</div>
@@ -589,7 +589,7 @@ export function ContextMenuArea(
       <MenuContextTrigger style={at(p)} className="block">
         {p.children}
       </MenuContextTrigger>
-      <MenuContent className="min-w-[190px] text-[12px]">
+      <MenuContent className="min-w-[190px] text-ui-body">
         {p.items.map((i, n) => (
           <MenuItem key={i.label} value={String(n)}>
             {i.label}

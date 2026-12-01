@@ -1,7 +1,7 @@
 import * as React from "react";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import rawSpec from "@/gen/MainForm.json";
-import { FormBody, FormModel, display, type FormSpec, type Handlers, type Spec } from "@/ui/form";
+import bundledNetworkProfiles from "../../src-tauri/resources/networkProfiles.KG.json";
+import { FormBody, FormModel, type FormSpec, type Handlers, type Spec } from "@/ui/form";
 import { RequestHelper, fiscalRoutes, makeRequest, type FiscalRoute } from "@/lib/api";
 import { getArray, getBool, getDecimal, getInt, getObject, getString, has, parseTime, stripStatus, timeToString, toJsonText, dateToStringShort, valueBool, type J } from "@/lib/json";
 import { invokeCmd, isTauri } from "@/lib/native";
@@ -24,7 +24,7 @@ import { TemplateEditorDialog } from "./dialogs/TemplateEditorDialog";
 import { IntegrationsEditorDialog } from "./dialogs/IntegrationsEditorDialog";
 import { AddPaymentSystemDialog } from "./dialogs/AddPaymentSystemDialog";
 import { saveTextFile } from "@/lib/files";
-import { at } from "@/ui/kit";
+import { MainFormTabs } from "./MainFormTabs";
 
 const spec = rawSpec as unknown as FormSpec;
 const tabControl = spec.controls.find((c) => c.type === "TabControl")!;
@@ -54,7 +54,6 @@ export class MainForm {
   pages: Spec[] = [...tabControl.children!];
   selectedTab = "tabService";
 
-  private networkProfiles: J = {};
   private openedTabs = new Set<string>();
   private paymentSystems: PaymentSystem[] = [];
   private printerPanel: IPrinterControl | null = null;
@@ -254,8 +253,15 @@ export class MainForm {
     this.deviceSerialNumber = form.serialNumber;
     this.coreMode = form.coreMode;
     this.platform = form.platform;
-    try { this.networkProfiles = JSON.parse(isTauri ? await invokeCmd<string>("read_network_profiles") : "{}"); }
-    catch (e) { console.error(e); }
+    const mode = this.coreMode.trim().toUpperCase();
+    let profiles = getObject(bundledNetworkProfiles, mode, false);
+    if (isTauri) {
+      try {
+        const localProfiles = JSON.parse(await invokeCmd<string>("read_network_profiles"));
+        profiles = getObject(localProfiles, mode, false) ?? profiles;
+      } catch (e) { console.error(e); }
+    }
+    this.c.cmbOFDServer.setItems(Object.entries(profiles ?? {}).map(([Key, Value]) => ({ Key, Value, label: Key })));
 
     const remove = (name: string) => { this.pages = this.pages.filter((p) => p.name !== name); };
     const oposRegistered = isTauri ? await invokeCmd<boolean>("opos_is_registered").catch(() => false) : false;
@@ -270,11 +276,6 @@ export class MainForm {
     }
     this.f.changed();
     await this.loadCoreInfo();
-    const ofd: Kv<string, J>[] = [];
-    if (has(this.networkProfiles, this.coreMode)) {
-      for (const [Key, Value] of Object.entries(this.networkProfiles[this.coreMode] as J)) ofd.push({ Key, Value });
-    }
-    this.c.cmbOFDServer.setItems(ofd.map((o) => ({ ...o, label: o.Key })));
     this.c.lstTabs.setItems(this.pages.map((p) => p.text ?? ""));
     this.c.lstTabs.selectedIndex = 0;
     await this.loadNetworkConfig();
@@ -891,33 +892,10 @@ export function MainFormView({ form }: { form: MainForm }) {
   const f = form.f;
   React.useSyncExternalStore(f.subscribe, f.snapshot);
   React.useEffect(() => { form.load().catch((e) => showError(e)); return () => form.dispose(); }, [form]);
-  const navigation = f.c.lstTabs;
   return (
     <>
       <FormBody f={f} controls={spec.controls.filter((c) => c !== tabControl && c !== tabList)} />
-      <Tabs orientation="vertical" activation="manual" value={form.selectedTab}
-        onValueChange={(value) => {
-          const index = form.pages.findIndex((page) => page.name === value);
-          if (index >= 0 && index < navigation.items.length) navigation.selectedIndex = index;
-        }}>
-        <TabsList aria-label="Разделы конфигуратора" style={at(tabList)}
-          className="flex-col gap-1 overflow-y-auto border-(--ui-border) pr-2">
-          {form.pages.map((page, index) => (
-            <TabsTab key={page.name} value={page.name} disabled={index >= navigation.items.length}
-              className="section-tab relative m-0 h-auto min-h-8 shrink-0 justify-start rounded-md border-0 px-3 py-1.5 text-left text-(--ui-foreground) hover:bg-(--app-hover) data-[selected]:bg-(--ui-muted) data-[selected]:font-semibold data-[selected]:before:absolute data-[selected]:before:inset-y-1.5 data-[selected]:before:left-0 data-[selected]:before:w-[3px] data-[selected]:before:rounded-full data-[selected]:before:bg-(--app-accent-fg)">
-              {display(page.text)}
-            </TabsTab>
-          ))}
-        </TabsList>
-        {form.pages.map((page) => (
-          <TabsPanel key={page.name} value={page.name} className="p-0"
-            style={at({ x: TAB_X, y: TAB_Y, w: page.w, h: page.h })}>
-            {page.name === form.selectedTab && <FormBody f={f} controls={page.children?.map((control) =>
-              control.name === "txtStatus" ? { ...control, type: "JsonView" } : control
-            )} />}
-          </TabsPanel>
-        ))}
-      </Tabs>
+      <MainFormTabs form={form} layout={tabList} panelLeft={TAB_X} panelTop={TAB_Y} />
     </>
   );
 }

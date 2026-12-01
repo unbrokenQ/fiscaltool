@@ -261,7 +261,7 @@ function CheckedList({ f, c, dis }: { f: FormModel; c: Ctl; dis: boolean }) {
   const s = c.spec;
   return (
     <div data-ctl={`${f.id}:${s.name}`} style={at(s)} role="listbox" aria-label={s.name}
-      className={cn("overflow-y-auto rounded-[5px] border border-[var(--ui-input)] bg-[var(--ui-background)] p-1 text-[12px]", dis && "opacity-60")}>
+      className={cn("overflow-y-auto rounded-[5px] border border-[var(--ui-input)] bg-[var(--ui-background)] p-1 text-ui-body", dis && "opacity-60")}>
       {c.items.map((it, i) => (
         <label key={i} onMouseDown={() => c.selectedIndex = i}
           className={cn("flex h-[20px] items-center gap-1.5 rounded-[4px] px-1", c.selectedIndex === i && "bg-[var(--ui-muted)]")}>
@@ -295,7 +295,6 @@ function ControlInner({ f, s, noMenu, zeroTop, parentDis }: { f: FormModel; s: S
   const box = { x: s.x, y: zeroTop ? 0 : c.top, w: s.w, h: c.height };
   const dis = !c.enabled || parentDis;
   const wrap = (n: React.ReactNode) => dis && !parentDis ? <ParentDisabled.Provider value>{n}</ParentDisabled.Provider> : n;
-  const kids = s.children && wrap(s.children.map((k) => <Control key={k.name} f={f} s={k} />));
   switch (s.type) {
     case "Label":
       return <Lbl {...box} w={undefined} className={cn(s.borderStyle && "rounded border border-[var(--app-border)] px-1", dis && "opacity-50")}>
@@ -369,10 +368,13 @@ function ControlInner({ f, s, noMenu, zeroTop, parentDis }: { f: FormModel; s: S
         rows={c.rows.map((r, i) => ({ key: String(i), cells: r.cells }))} selected={c.selectedIndex}
         onSelect={(i) => c.selectRow(i)} onDoubleClick={(i) => f.fire(s.name, "CellDoubleClick", i)} />;
     case "GroupBox":
-      return <GroupBox {...box} title={c.text}>{kids}</GroupBox>;
+      return <GroupBox {...box} title={c.text}>
+        {s.children && wrap(<FormBody f={f} controls={s.children} />)}
+      </GroupBox>;
     case "Panel":
       return <Panel {...(s.dock === 5 ? { x: 0, y: 0 } : box)} className={s.dock === 5 ? "!inset-0 !h-auto !w-auto" : undefined} border={!!s.borderStyle}>
-        {kids}{wrap(c.content)}</Panel>;
+        {s.children && wrap(<FormBody f={f} controls={s.children} />)}{wrap(c.content)}
+      </Panel>;
     case "PictureBox":
       return <div style={at(box)} className="grid place-items-center overflow-hidden rounded border border-[var(--app-border)] bg-white">
         {c.image && <img src={c.image} alt="" className="max-h-full max-w-full [image-rendering:pixelated]" />}</div>;
@@ -381,7 +383,7 @@ function ControlInner({ f, s, noMenu, zeroTop, parentDis }: { f: FormModel; s: S
         <div className="h-full bg-[var(--ui-primary)] transition-[width]" style={{ width: `${(c.value / (c.max || 100)) * 100}%` }} /></div>;
     case "StatusStrip":
       return <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: s.h }}
-        className="flex items-center border-t border-[var(--app-border)] bg-[var(--app-bg)] px-2 text-[12px]">{c.text}</div>;
+        className="flex items-center border-t border-[var(--app-border)] bg-[var(--app-bg)] px-2 text-ui-body">{c.text}</div>;
     case "TabPage":
     case "TabControl":
       return null; // MainForm рисует вкладки сам (боковой список lstTabs)

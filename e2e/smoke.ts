@@ -9,6 +9,7 @@
 import { chromium, type Page } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { layoutIssues } from "./layout";
+import networkProfiles from "../src-tauri/resources/networkProfiles.KG.json";
 
 const APP = process.env.APP ?? "http://localhost:1420/";
 const CORE = process.env.CORE ?? "http://localhost:4445";
@@ -61,15 +62,40 @@ async function closeDialogs(p: Page, where: string) {
 console.log("▶ Подключение");
 await page.goto(APP); await pause(500);
 expectNetError = true;
-await url().fill("http://127.0.0.1:4999"); await page.getByRole("button", { name: "Соединение" }).click(); await pause(1500);
-check(await page.getByRole("alertdialog").isVisible(), "недоступное ядро → окно ошибки");
-await page.getByRole("alertdialog").getByRole("button").last().click().catch(() => {}); await pause(300);
+await page.route("http://127.0.0.1:4999/**", (route) => route.abort("connectionrefused"));
+await url().fill("http://127.0.0.1:4999"); await page.getByRole("button", { name: "Соединение" }).click();
+const connectionError = page.getByRole("alertdialog");
+check(await connectionError.waitFor({ timeout: 5000 }).then(() => true, () => false), "недоступное ядро → окно ошибки");
+if (await connectionError.isVisible()) {
+  await connectionError.getByRole("button").last().click();
+  await connectionError.waitFor({ state: "hidden" });
+}
+await page.unroute("http://127.0.0.1:4999/**");
 check(!(await tabsVisible()), "недоступное ядро → остаёмся на окне подключения");
 expectNetError = false;
 await url().fill(CORE); await url().press("Enter"); await pause(1500);
 await drain(page, "connect");
 check(await tabsVisible(), `Enter (AcceptButton) подключает к ${CORE}`);
 if (!(await tabsVisible())) { await browser.close(); process.exit(1); }
+
+check(await page.evaluate(async () => {
+  const style = getComputedStyle(document.body);
+  const family = style.fontFamily.split(",")[0].trim();
+  const fonts = await document.fonts.load(`13px ${family}`, "Сервер ОФД");
+  return fonts.length > 0 && fonts.every((font) => font.status === "loaded") &&
+    family.includes("Geist") && style.fontSize === "13px";
+}), "Geist загружается для кириллицы, базовый текст 13 px");
+
+const coreMode = (await page.getByText(/ядро на /).first().innerText()).split(" ядро на ")[0].trim().toUpperCase();
+const profiles = networkProfiles[coreMode as keyof typeof networkProfiles];
+if (profiles) {
+  const ofd = page.getByRole("combobox", { name: "cmbOFDServer" });
+  await ofd.click();
+  const options = page.getByRole("listbox").getByRole("option");
+  await options.first().waitFor();
+  check(JSON.stringify(await options.allInnerTexts()) === JSON.stringify(Object.keys(profiles)), "список ОФД соответствует режиму ядра");
+  await page.keyboard.press("Escape");
+}
 
 const tabs = tabList().getByRole("tab");
 const names = (await tabs.allInnerTexts()).map((t) => t.trim());
@@ -84,8 +110,8 @@ if (names.length > 1) {
 for (let i = 0; i < names.length; i++) {
   console.log(`▶ ${names[i]}`);
   await tabs.nth(i).click(); await pause(1200);
-  check(await tabs.nth(i).getAttribute("aria-selected") === "true", `выбрана вкладка «${names[i]}»`);
   await drain(page, names[i]);
+  check(await tabs.nth(i).getAttribute("aria-selected") === "true", `выбрана вкладка «${names[i]}»`);
   for (const l of await layoutIssues(page, names[i])) fail(l);
   await page.screenshot({ path: `${OUT}${String(i + 1).padStart(2, "0")}-${names[i].replace(/[^\p{L}\d]+/gu, "_")}.png` });
   const panel = page.getByRole("tabpanel");

@@ -12,21 +12,18 @@ export async function pickFile(title: string, filters: Filter[]): Promise<string
 
 /** SaveFileDialog + File.WriteAllText. */
 export async function saveTextFile(content: string, filters: Filter[], defaultPath?: string): Promise<boolean> {
-  const path = await pickSavePath(filters, defaultPath);
-  if (!path) return false;
-  await invokeCmd("write_file_base64", { path, data: btoa(unescape(encodeURIComponent(content))) });
-  return true;
+  return saveBase64File(() => btoa(unescape(encodeURIComponent(content))), filters, defaultPath);
 }
 export async function saveBinaryFile(bytes: Uint8Array, filters: Filter[], defaultPath?: string): Promise<boolean> {
-  const path = await pickSavePath(filters, defaultPath);
-  if (!path) return false;
-  await invokeCmd("write_file_base64", { path, data: bytesToBase64(bytes) });
-  return true;
+  return saveBase64File(() => bytesToBase64(bytes), filters, defaultPath);
 }
-async function pickSavePath(filters: Filter[], defaultPath?: string) {
+async function saveBase64File(encode: () => string, filters: Filter[], defaultPath?: string): Promise<boolean> {
   if (!isTauri) throw new Error("Сохранение файла доступно только в приложении");
   const { save } = await import("@tauri-apps/plugin-dialog");
-  return save({ filters, defaultPath });
+  const path = await save({ filters, defaultPath });
+  if (!path) return false;
+  await invokeCmd("write_file_base64", { path, data: encode() });
+  return true;
 }
 
 export const fileSize = (path: string) => invokeCmd<number | null>("file_size", { path });

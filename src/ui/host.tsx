@@ -113,7 +113,7 @@ export function ProgressHost({ corner = "right", idleText = "Готово" }: { 
 
   return (
     <div ref={ref} popover="manual" role="status" aria-live="polite"
-      className={cn("pointer-events-none fixed inset-auto bottom-1.5 m-0 hidden h-[18px] items-center gap-1.5 overflow-visible border-0 bg-transparent p-0 text-[11px] [&:popover-open]:flex",
+      className={cn("pointer-events-none fixed inset-auto bottom-1.5 m-0 hidden h-[18px] items-center gap-1.5 overflow-visible border-0 bg-transparent p-0 text-ui-small [&:popover-open]:flex",
         corner === "right" ? "right-3" : "left-3",
         shownBusy ? "text-[var(--ui-foreground)]" : "text-[var(--ui-muted-foreground)]")}>
       {shownBusy

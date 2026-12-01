@@ -13,11 +13,12 @@ pub fn read_file_chunk(path: String, pos: u64, len: u64) -> Result<String, Strin
     let mut f = std::fs::File::open(&path).map_err(|e| e.to_string())?;
     f.seek(SeekFrom::Start(pos)).map_err(|e| e.to_string())?;
     let mut buf = Vec::new();
-    if len == 0 {
-        f.read_to_end(&mut buf).map_err(|e| e.to_string())?;
+    let read_result = if len == 0 {
+        f.read_to_end(&mut buf)
     } else {
-        f.take(len).read_to_end(&mut buf).map_err(|e| e.to_string())?;
-    }
+        f.take(len).read_to_end(&mut buf)
+    };
+    read_result.map_err(|e| e.to_string())?;
     Ok(STANDARD.encode(buf))
 }
 

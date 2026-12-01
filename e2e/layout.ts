@@ -23,7 +23,9 @@ export async function layoutIssues(page: Page, where: string): Promise<string[]>
         for (const rr of range.getClientRects()) if (rr.width > 0) right = Math.max(right, rr.right);
       }
       const isContainer = e.querySelector("[style*='position: absolute']");
-      if (!isContainer && getComputedStyle(e).overflow !== "hidden" && right > r.right + 2) out.push(`[${where}] «${name(e)}» выходит за рамку на ${Math.round(right - r.right)}px`);
+      const clipsHorizontally = getComputedStyle(e).overflowX !== "visible";
+      if (clipsHorizontally) right = Math.min(right, r.right);
+      if (!isContainer && right > r.right + 2) out.push(`[${where}] «${name(e)}» выходит за рамку на ${Math.round(right - r.right)}px`);
       const interactive = e.matches("button,input,textarea,[role=combobox],[role=listbox]")
         || !!e.querySelector(":scope > button, :scope > input, :scope > [role=combobox], :scope > [role=group]");
       if (interactive) boxes.push({ e, r: new DOMRect(r.left, r.top, Math.max(r.width, right - r.left), r.height), n: name(e) });
